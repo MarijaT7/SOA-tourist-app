@@ -1,0 +1,53 @@
+package main
+
+import (
+	"database/sql"
+	"fmt"
+	"log"
+	_ "github.com/lib/pq"
+)
+
+func main(){
+	connStr := "user=admin1 password=admin dbname=soa_db sslmode=disable"
+
+	db, err := sql.Open("postgres", connStr)
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer db.Close()
+
+	err = db.Ping()
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	fmt.Println("Connected")
+	getUser(db)
+}
+
+func addUser(db *sql.DB, new_username, new_password string){
+	insertSQL := `insert into users (username, password) values ($1, $2)`
+
+	_, err := db.Exec(insertSQL, new_username, new_password)
+	if err != nil {
+		log.Fatalf("Failed to insert into users: %w", err)
+	}
+	fmt.Println("Registered successuffuly")
+}
+
+func getUser(db *sql.DB){
+	rows, err := db.Query("select * from users;")
+	if err != nil {
+		log.Fatalf("Failed to read users: %w", err)
+	}
+	defer rows.Close()
+
+	for rows.Next(){
+		var id int
+		var username, password string
+		if err := rows.Scan(&username, &password, &id); err != nil{
+			log.Fatal(err)
+		}
+		fmt.Println("ID: %d, username: %s, password: %s\n", id, username, password)
+	}
+}
