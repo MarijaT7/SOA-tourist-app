@@ -2,6 +2,7 @@ package main
 
 import "fmt"
 
-func main() {
+func testing() {
 	fmt.Println("Hello world")
+    test("Hello")
 }
