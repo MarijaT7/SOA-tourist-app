@@ -22,7 +22,7 @@ func main(){
 	}
 
 	fmt.Println("Connected")
-	getUser(db)
+	updateUser(db, 3, "test3", "test")
 }
 
 func addUser(db *sql.DB, new_username, new_password string){
@@ -50,4 +50,15 @@ func getUser(db *sql.DB){
 		}
 		fmt.Println("ID: %d, username: %s, password: %s\n", id, username, password)
 	}
+}
+
+func updateUser(db *sql.DB, user_id int, new_username, new_password string){
+	updateSQL := `update users set username = $2, password = $3 where id = $1;`
+
+	_, err := db.Exec(updateSQL, user_id, new_username, new_password)
+	if err != nil{
+		log.Fatalf("Failed to update user: %w", err)
+	}
+
+	fmt.Println("User updated")
 }

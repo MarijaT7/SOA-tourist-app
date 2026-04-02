@@ -2,4 +2,4 @@ module script.go
 
 go 1.22.2
 
-require github.com/lib/pq v1.12.1 // indirect
+require github.com/lib/pq v1.12.2 // indirect
