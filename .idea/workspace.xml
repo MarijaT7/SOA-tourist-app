@@ -5,7 +5,16 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="e2b21c26-79b6-4a01-88ce-a3bb2c4d82a2" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/stakeholders/stakeholders_service/src/main/resources/data.sql" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/stakeholders/stakeholders_service/src/main/java/com/example/stakeholders_service/Config/SecurityConfig.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/stakeholders/stakeholders_service/src/main/java/com/example/stakeholders_service/Controller/UserController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/stakeholders/stakeholders_service/src/main/java/com/example/stakeholders_service/Dto/UserProfileDTO.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/stakeholders/stakeholders_service/src/main/java/com/example/stakeholders_service/Exception/GlobalExceptionHandler.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/stakeholders/stakeholders_service/src/main/java/com/example/stakeholders_service/Exception/UserNotFoundException.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/stakeholders/stakeholders_service/src/main/java/com/example/stakeholders_service/Repository/UserRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/stakeholders/stakeholders_service/src/main/java/com/example/stakeholders_service/Service/UserService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/stakeholders/stakeholders_service/src/main/java/com/example/stakeholders_service/Model/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/stakeholders/stakeholders_service/src/main/java/com/example/stakeholders_service/Model/User.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/stakeholders/stakeholders_service/src/main/resources/data.sql" beforeDir="false" afterPath="$PROJECT_DIR$/stakeholders/stakeholders_service/src/main/resources/data.sql" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -15,8 +24,9 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="Class" />
         <option value="Enum" />
+        <option value="Interface" />
+        <option value="Class" />
       </list>
     </option>
   </component>
@@ -80,7 +90,8 @@
       <option name="presentableId" value="Default" />
       <updated>1775473947964</updated>
       <workItem from="1775473949128" duration="1225000" />
-      <workItem from="1775475546177" duration="2647000" />
+      <workItem from="1775475546177" duration="3255000" />
+      <workItem from="1775556964027" duration="5862000" />
     </task>
     <servers />
   </component>

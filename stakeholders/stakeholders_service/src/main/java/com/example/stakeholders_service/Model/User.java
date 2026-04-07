@@ -25,6 +25,19 @@ public class User {
     private String biography;
     private String motto;
 
+    // konstruktor
+    void User(String username, String password, String email, Role role, String firstName, String lastName, String profileImage, String biography, String motto){
+        this.username = username;
+        this.password = password;
+        this.email = email;
+        this.role = role;
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.profileImage = profileImage;
+        this.biography = biography;
+        this.motto = motto;
+    }
+
     // getteri i setteri
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
