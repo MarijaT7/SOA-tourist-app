@@ -11,7 +11,7 @@ SELECT 'marija', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LPVKOz/3YGi',
     WHERE NOT EXISTS (SELECT 1 FROM users WHERE username = 'marija');
 
 INSERT INTO users (username, password, email, role, first_name, last_name, profile_image, biography, motto)
-SELECT 'nenad', '$2a$10$Ei3PGEKkFoGBqJNn5VqVXuG5JmPwUOZJFoJHhxJETfXmtJpWpRlJy', 'nenad@example.com', 'GUIDE', 'Nenad', 'Lukic', null, null, null
+SELECT 'nenad', '$2a$10$Ei3PGEKkFoGBqJNn5VqVXuG5JmPwUOZJFoJHhxJETfXmtJpWpRlJy', 'nenad@example.com', 'ADMIN', 'Nenad', 'Lukic', null, null, null
     WHERE NOT EXISTS (SELECT 1 FROM users WHERE username = 'nenad');
 
 INSERT INTO users (username, password, email, role, first_name, last_name, profile_image, biography, motto)
