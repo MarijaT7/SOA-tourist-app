@@ -34,4 +34,30 @@ public class UserService {
                 user.getMotto()
         );
     }
+
+    //metoda za menjanje profila korisnika
+    public UserProfileDTO modifyProfile(Long id, UserProfileDTO userProfileDTO){
+        //trazeni korisnik
+        User user = userRepository.findById(id).orElseThrow(() -> new UserNotFoundException(id));
+        //ne dozvoljavam adminu da menja profil koji nema!
+        if (user.getRole() == Role.ADMIN) {
+            throw new AdminProfileAccessException();
+        }
+        //menjanje samih podataka
+        user.setFirstName(userProfileDTO.getFirstName());
+        user.setLastName(userProfileDTO.getLastName());
+        user.setProfileImage(userProfileDTO.getProfileImage());
+        user.setBiography(userProfileDTO.getBiography());
+        user.setMotto(userProfileDTO.getMotto());
+        //cuvanje u bazi
+        userRepository.save(user);
+        //vracam userProfilDto kakav postji u bazi
+        return new UserProfileDTO(
+                user.getFirstName(),
+                user.getLastName(),
+                user.getProfileImage(),
+                user.getBiography(),
+                user.getMotto()
+        );
+    }
 }
