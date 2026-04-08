@@ -20,7 +20,7 @@ func CheckPassword(password, hash string) bool {
 }
 
 func ValidatePassword(password string) error {
-	if len(passowrd) < 6 {
+	if len(password) < 6 {
 		return errors.New("Password must be at least 6 characters long")
 	}
 

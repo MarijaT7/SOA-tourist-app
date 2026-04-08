@@ -1,7 +1,6 @@
 package models
 
 import (
-	"time"
 	"errors"
 )
 
@@ -12,18 +11,18 @@ type User struct {
 }
 
 type UserLogin struct {
-	Username	string	`json:"username" binding:"required,username"`
+	Username	string	`json:"username" binding:"required"`
 	Password	string	`json:"password" binding:"required,min=6"`
 }
 
 type UserRegister struct{
-	Username	string	`json:"username" binding:"required,username"`
+	Username	string	`json:"username" binding:"required"`
 	Password	string	`json:"password" binding:"required,min=6"`
-	PasswordC	string	`json:"password" binding:"required,min=6"`
+	PasswordC	string	`json:"password_c" binding:"required,min=6"`
 }
 
 func (u* UserRegister) Validate() error {
-	if u.Password.MatchString(u.PasswordC){
+	if u.Password != u.PasswordC {
 		return errors.New("Password mismatch")
 	}
 

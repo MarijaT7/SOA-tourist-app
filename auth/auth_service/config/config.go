@@ -1,6 +1,7 @@
 package config
 
 import (
+	"fmt"
 	"os"
 	"time"
 	"github.com/joho/godotenv"
@@ -66,8 +67,8 @@ func (c *Config) GetDSN() string{
 		c.Database.Host,
 		c.Database.Port,
 		c.Database.User,
-		c.Database.Password
+		c.Database.Password,
 		c.Database.DBName,
-		c.Database.SSLMode
+		c.Database.SSLMode,
 	)
 }

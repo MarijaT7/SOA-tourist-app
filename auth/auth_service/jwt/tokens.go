@@ -1,4 +1,4 @@
-package JWT
+package jwt
 
 import (
 	"net/http"
@@ -19,7 +19,7 @@ func AuthMiddleware(jwtSecret []byte) gin.HandlerFunc{
 	
 	
 		parts := strings.Split(authHeader, " ")
-		if len(parts != 2) || parts[0] != "Bearer"{
+		if len(parts) != 2 || parts[0] != "Bearer"{
 			c.JSON(http.StatusUnauthorized, gin.H{"error": "Invalid authorization format"})
 			c.Abort()
 			return
@@ -35,12 +35,18 @@ func AuthMiddleware(jwtSecret []byte) gin.HandlerFunc{
 		})
 
 		if err != nil {
-			if err == jwt.ErrSignatureInvalid{
+			if err == jwt.ErrSignatureInvalid {
 				c.JSON(http.StatusUnauthorized, gin.H{"error": "Invalid token signiture"})
-			}
-			else{
+			} else {
 				c.JSON(http.StatusUnauthorized, gin.H{"error": "Invalid or expired token"})
 			}
+			c.Abort()
+			return
+		}
+
+		claims, ok := token.Claims.(jwt.MapClaims)
+		if !ok || !token.Valid{
+			c.JSON(http.StatusUnauthorized, gin.H{"error": "Invalid token claims"})
 			c.Abort()
 			return
 		}
