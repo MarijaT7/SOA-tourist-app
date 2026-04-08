@@ -4,7 +4,7 @@ services:
     ports:
       - "8079:8079"
     environment:
-      - JWT_SECRET=your-secure-secret-key
+      - JWT_SECRET=your-secure-secret-key-which-is-so-lovely
       - DB_HOST=postgres
       - DB_PORT=5432
       - DB_USER=admin1
