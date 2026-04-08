@@ -1,5 +1,6 @@
 ﻿using BlogService.Dto;
 using BlogService.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BlogService.Controllers
@@ -13,12 +14,13 @@ namespace BlogService.Controllers
         {
             this.service = service;
         }
+        [Authorize]
         [HttpGet]
         public IActionResult Get()
         {
             return Ok(service.GetAll());
         }
-
+        [Authorize]
         [HttpPost]
         public IActionResult Create(BlogPostDto dto)
         {

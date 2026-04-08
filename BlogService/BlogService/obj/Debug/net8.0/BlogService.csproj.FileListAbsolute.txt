@@ -112,3 +112,11 @@ D:\My Documents\GitHub\pr\SOA-tourist-app\BlogService\BlogService\obj\Debug\net8
 D:\My Documents\GitHub\pr\SOA-tourist-app\BlogService\BlogService\obj\Debug\net8.0\BlogService.pdb
 D:\My Documents\GitHub\pr\SOA-tourist-app\BlogService\BlogService\obj\Debug\net8.0\BlogService.genruntimeconfig.cache
 D:\My Documents\GitHub\pr\SOA-tourist-app\BlogService\BlogService\obj\Debug\net8.0\ref\BlogService.dll
+D:\My Documents\GitHub\pr\SOA-tourist-app\BlogService\BlogService\bin\Debug\net8.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+D:\My Documents\GitHub\pr\SOA-tourist-app\BlogService\BlogService\bin\Debug\net8.0\Microsoft.IdentityModel.Abstractions.dll
+D:\My Documents\GitHub\pr\SOA-tourist-app\BlogService\BlogService\bin\Debug\net8.0\Microsoft.IdentityModel.JsonWebTokens.dll
+D:\My Documents\GitHub\pr\SOA-tourist-app\BlogService\BlogService\bin\Debug\net8.0\Microsoft.IdentityModel.Logging.dll
+D:\My Documents\GitHub\pr\SOA-tourist-app\BlogService\BlogService\bin\Debug\net8.0\Microsoft.IdentityModel.Protocols.dll
+D:\My Documents\GitHub\pr\SOA-tourist-app\BlogService\BlogService\bin\Debug\net8.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+D:\My Documents\GitHub\pr\SOA-tourist-app\BlogService\BlogService\bin\Debug\net8.0\Microsoft.IdentityModel.Tokens.dll
+D:\My Documents\GitHub\pr\SOA-tourist-app\BlogService\BlogService\bin\Debug\net8.0\System.IdentityModel.Tokens.Jwt.dll
