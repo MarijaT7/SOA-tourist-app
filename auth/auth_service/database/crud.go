@@ -5,24 +5,33 @@ import (
 	"fmt"
 	"log"
 	_ "github.com/lib/pq"
+	"time"
 )
 
-func main(){
-	connStr := "user=admin1 password=admin dbname=soa_db sslmode=disable"
+type Database struct{
+	DB *sql.DB
+}
 
+func NewDatabase(connStr string) (*Database, error){
 	db, err := sql.Open("postgres", connStr)
 	if err != nil {
 		log.Fatal(err)
+		return nil,err
 	}
 	defer db.Close()
+
+	db.SetMaxOpenConns(25)
+	db.SetMaxIdleConns(5)
+	db.SetConnMaxLifetime(5 * time.Minute)
 
 	err = db.Ping()
 	if err != nil {
 		log.Fatal(err)
+		return nil, err
 	}
 
 	fmt.Println("Connected")
-	updateUser(db, 3, "test3", "t")
+	return &Database{DB: db}, nil
 }
 
 func addUser(db *sql.DB, new_username, new_password string){
