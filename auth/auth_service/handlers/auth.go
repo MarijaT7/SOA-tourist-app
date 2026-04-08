@@ -125,3 +125,10 @@ func (h *AuthHandler) Login(c *gin.Context){
 		"token_type": "Bearer",
 	})
 }
+
+func (h *AuthHandler) Logout(c *gin.Context){
+	c.JSON(http.StatusOK, gin.H{
+		"message": "successfully logged out"
+	})
+}
+
