@@ -8,6 +8,7 @@ import (
 	"auth-service/utils"
 	"github.com/gin-gonic/gin"
 	"github.com/golang-jwt/jwt/v5"
+	"auth-service/database"
 )
 
 type AuthHandler struct{
@@ -42,7 +43,7 @@ func (h *AuthHandler) Register(c *gin.Context) {
 	}
 
 	var exists bool
-	err ;= h.db.DB.QueryRow("SELECT EXISTS(SELECT 1 FROM users WHERE username = $1)", user.Username).Scan(&exists)
+	err := h.db.DB.QueryRow("SELECT EXISTS(SELECT 1 FROM users WHERE username = $1)", user.Username).Scan(&exists)
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Database error"})
 		return
@@ -61,14 +62,14 @@ func (h *AuthHandler) Register(c *gin.Context) {
 		return
 	}
 	
-	err = tx.QueryRow(`INSERT INTO users (username, password) VALUES ($1, $2)`, user.Username, user.Password)
+	_, err = tx.Exec(`INSERT INTO users (username, password) VALUES ($1, $2)`, user.Username, hashedPassword)
 	if err != nil {
 		tx.Rollback()
-		c.JSON(http.StatusInternalServerError, gin,H{"error": "Transaction failed to create user"})
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Transaction failed to create user"})
 		return
 	}
 
-	if err = tx.Commit(); err != nill{
+	if err = tx.Commit(); err != nil{
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Transaction failed to commit"})
 		return
 	}
@@ -87,9 +88,9 @@ func (h *AuthHandler) Login(c *gin.Context){
 	}
 
 	var user models.User
-	err := h.db.DB.QueryRow(`SELECT username, password FROM users WHERE username = $1`, login.Username).Scan(&user.ID, &user.Username, &user.Password)
+	err := h.db.DB.QueryRow(`SELECT id, username, password FROM users WHERE username = $1`, login.Username).Scan(&user.ID, &user.Username, &user.Password)
 
-	if err = sql.ErrNoRows{
+	if err == sql.ErrNoRows{
 		c.JSON(http.StatusUnauthorized, gin.H{"error": "Invalid credentials"})
 		return
 	}
@@ -128,7 +129,7 @@ func (h *AuthHandler) Login(c *gin.Context){
 
 func (h *AuthHandler) Logout(c *gin.Context){
 	c.JSON(http.StatusOK, gin.H{
-		"message": "successfully logged out"
+		"message": "successfully logged out",
 	})
 }
 
