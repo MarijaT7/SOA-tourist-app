@@ -18,7 +18,6 @@ func NewDatabase(connStr string) (*Database, error){
 		log.Fatal(err)
 		return nil,err
 	}
-	defer db.Close()
 
 	db.SetMaxOpenConns(25)
 	db.SetMaxIdleConns(5)
