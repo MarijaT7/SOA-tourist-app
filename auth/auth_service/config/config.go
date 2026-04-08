@@ -1,6 +1,6 @@
 package config
 
-import(
+import (
 	"os"
 	"time"
 	"github.com/joho/godotenv"
