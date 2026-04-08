@@ -79,3 +79,49 @@ func (h *AuthHandler) Register(c *gin.Context) {
 
 }
 
+func (h *AuthHandler) Login(c *gin.Context){
+	var login models.UserLogin
+	if err := c.ShouldBindJSON(&login); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid login data"})
+		return
+	}
+
+	var user models.User
+	err := h.db.DB.QueryRow(`SELECT username, password FROM users WHERE username = $1`, login.Username).Scan(&user.ID, &user.Username, &user.Password)
+
+	if err = sql.ErrNoRows{
+		c.JSON(http.StatusUnauthorized, gin.H{"error": "Invalid credentials"})
+		return
+	}
+
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Login failed"})
+		return
+	}
+
+	if !utils.CheckPassword(login.Password, user.Password) {
+		c.JSON(http.StatusUnauthorized, gin.H{"error": "Invalid credentials"})
+		return
+	}
+
+	now := time.Now()
+	claims := jwt.MapClaims{
+		"user_id" : user.ID,
+		"username": user.Username,
+		"iat": now.Unix(),
+		"exp": now.Add(h.tokenExpiration).Unix(),
+	}
+
+	token := jwt.NewWithClaims(jwt.SigningMethodHS256, claims)
+	tokenString, err := token.SignedString(h.jwtSecret)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Token generation failed"})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"token": tokenString,
+		"expires_in": h.tokenExpiration.Seconds(),
+		"token_type": "Bearer",
+	})
+}
