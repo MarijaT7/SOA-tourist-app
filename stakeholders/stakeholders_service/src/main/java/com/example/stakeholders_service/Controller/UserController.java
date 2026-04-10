@@ -61,7 +61,7 @@ public class UserController {
     }
 
     // 5. Izmena profila
-    @PutMapping("/profile")
+    @PatchMapping("/profile")
     public ResponseEntity<UserProfileDTO> modifyProfile(@RequestHeader("Authorization") String authHeader , @RequestBody UserProfileDTO userProfileDTO){
         String token = authHeader.replace("Bearer ", " ");
         Long userId = jwtUtil.extractUserId(token);

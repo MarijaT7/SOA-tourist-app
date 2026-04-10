@@ -121,13 +121,24 @@ public class UserService {
             //korisnici ne mogu menjati nalog ako je blokiran
             throw new BlockedProfileAccessException();
         }
-        //menjanje samih podataka
-        user.setFirstName(userProfileDTO.getFirstName());
-        user.setLastName(userProfileDTO.getLastName());
-        user.setProfileImage(userProfileDTO.getProfileImage());
-        user.setBiography(userProfileDTO.getBiography());
-        user.setMotto(userProfileDTO.getMotto());
-        user.setBlocked(false);
+
+        // menja samo polja koja su poslata (nisu null)
+        if (userProfileDTO.getFirstName() != null) {
+            user.setFirstName(userProfileDTO.getFirstName());
+        }
+        if (userProfileDTO.getLastName() != null) {
+            user.setLastName(userProfileDTO.getLastName());
+        }
+        if (userProfileDTO.getProfileImage() != null) {
+            user.setProfileImage(userProfileDTO.getProfileImage());
+        }
+        if (userProfileDTO.getBiography() != null) {
+            user.setBiography(userProfileDTO.getBiography());
+        }
+        if (userProfileDTO.getMotto() != null) {
+            user.setMotto(userProfileDTO.getMotto());
+        }
+
         //cuvanje u bazi
         userRepository.save(user);
         //vracam userProfilDto kakav postji u bazi
