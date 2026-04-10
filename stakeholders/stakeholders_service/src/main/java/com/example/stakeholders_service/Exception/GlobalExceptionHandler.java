@@ -17,4 +17,29 @@ public class GlobalExceptionHandler {
     public ResponseEntity<String> handleAdminProfileAccess(AdminProfileAccessException ad){
         return ResponseEntity.status(HttpStatus.FORBIDDEN).body(ad.getMessage());
     }
+
+    @ExceptionHandler(AdminBlocksOtherAdminException.class)
+    public ResponseEntity<String> handleAdminBlocksOtherAdmin(AdminBlocksOtherAdminException ex) {
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(ex.getMessage());
+    }
+
+    @ExceptionHandler(BlockedProfileBlockingException.class)
+    public ResponseEntity<String> handleBlockedProfileBlocking(BlockedProfileBlockingException ex) {
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(ex.getMessage());
+    }
+
+    @ExceptionHandler(BlockedProfileAccessException.class)
+    public ResponseEntity<String> handleBlockedProfileAccess(BlockedProfileAccessException ex) {
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(ex.getMessage());
+    }
+
+    @ExceptionHandler(NonAdminProfileAccessException.class)
+    public ResponseEntity<String> handleUserNotFound(NonAdminProfileAccessException ex) {
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(ex.getMessage());
+    }
+
+    @ExceptionHandler(NonAdminProfileBlockingException.class)
+    public ResponseEntity<String> handleUserNotFound(NonAdminProfileBlockingException ex) {
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(ex.getMessage());
+    }
 }
