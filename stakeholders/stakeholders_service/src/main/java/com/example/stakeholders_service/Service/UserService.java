@@ -39,6 +39,10 @@ public class UserService {
     // koristi se kako bi admin video samo jedan specifican nalog
     public AdminUserProfileDTO getProfileForAdmin(Long adminId, Long userId){
         User adminUser = userRepository.findById(adminId).orElseThrow(() -> new UserNotFoundException(adminId));
+        if(adminUser.getRole() != Role.ADMIN){
+            //samo admini mogu da vide druge profile
+            throw new NonAdminProfileAccessException();
+        }
 
         User user = userRepository.findById(userId).orElseThrow(() -> new UserNotFoundException(userId));
         if(user.getRole() == Role.ADMIN || Objects.equals(userId, adminId)){
