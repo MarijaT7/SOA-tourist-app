@@ -2,6 +2,7 @@ package models
 
 import (
 	"errors"
+	"regexp"
 )
 
 type User struct {
@@ -18,12 +19,23 @@ type UserLogin struct {
 type UserRegister struct{
 	Username	string	`json:"username" binding:"required"`
 	Password	string	`json:"password" binding:"required,min=6"`
-	PasswordC	string	`json:"password_c" binding:"required,min=6"`
+	PasswordC	string	`json:"password_c" binding:"required,min=6",eqfield=Password`
+	Email	string	`json:"email" binding:"required"`
+	Role    string  `json:"role" binding:"required,oneof=admin tourist guide"`
 }
 
 func (u* UserRegister) Validate() error {
 	if u.Password != u.PasswordC {
 		return errors.New("Password mismatch")
+	}
+
+	emailRegex := regexp.MustCompile(`^[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,4}$`)
+	if !emailRegex.MatchString(u.Email){
+		return errors.New("Invalid email format")
+	}
+
+	if u.Role == ""{
+		return errors.New("Invalid role")
 	}
 
 	return nil

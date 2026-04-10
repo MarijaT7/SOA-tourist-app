@@ -49,6 +49,12 @@ func (h *AuthHandler) Register(c *gin.Context) {
 		return
 	}
 
+	err = h.db.DB.QueryRow("SELECT EXISTS(SELECT 1 FROM users WHERE email = $1)", user.Email).Scan(&exists)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Database error"})
+		return
+	}
+
 	hashedPassword, err := utils.HashPassword(user.Password)
 	if err != nil{
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Password hashing error"})
@@ -62,7 +68,7 @@ func (h *AuthHandler) Register(c *gin.Context) {
 		return
 	}
 	
-	_, err = tx.Exec(`INSERT INTO users (username, password) VALUES ($1, $2)`, user.Username, hashedPassword)
+	_, err = tx.Exec(`INSERT INTO users (username, password, email, role) VALUES ($1, $2, $3, $4)`, user.Username, hashedPassword, user.Email, user.Role)
 	if err != nil {
 		tx.Rollback()
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Transaction failed to create user"})

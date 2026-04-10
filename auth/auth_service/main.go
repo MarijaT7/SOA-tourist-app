@@ -69,6 +69,10 @@ func main() {
 	}
 }
 
+func viewUsers(){
+
+}
+
 func getUserContext(c *gin.Context) {
 	userID, _ := c.Get("user_id")
 	username, _ := c.Get("username")
