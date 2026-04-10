@@ -1,5 +1,6 @@
 package com.example.stakeholders_service.Controller;
 
+import com.example.stakeholders_service.Dto.AdminUserProfileDTO;
 import com.example.stakeholders_service.Dto.UserProfileDTO;
 import com.example.stakeholders_service.Service.UserService;
 import com.example.stakeholders_service.Utils.JwtUtil;
@@ -26,19 +27,27 @@ public class UserController {
 
     // 2. Pregledanje svih naloga od strane admina
     @GetMapping("/all")
-    public ResponseEntity<List<UserProfileDTO>> getAllProfiles(@RequestHeader("Authorization") String authHeader ) {
+    public ResponseEntity<List<AdminUserProfileDTO>> getAllProfiles(@RequestHeader("Authorization") String authHeader ) {
         String token = authHeader.replace("Bearer ", " ");
         Long userId = jwtUtil.extractUserId(token);
-        List<UserProfileDTO> profiles = userService.getAllProfiles(userId);
+        List<AdminUserProfileDTO> profiles = userService.getAllProfiles(userId);
         return ResponseEntity.ok(profiles);
+    }
+
+    @GetMapping("/all/{userId}")
+    public ResponseEntity<AdminUserProfileDTO> getAllProfiles(@RequestHeader("Authorization") String authHeader, @PathVariable Long userId) {
+        String token = authHeader.replace("Bearer ", " ");
+        Long adminId = jwtUtil.extractUserId(token);
+        AdminUserProfileDTO profile = userService.getProfileForAdmin(adminId, userId);
+        return ResponseEntity.ok(profile);
     }
 
     // 3. Blokiranje korisnika od strane admina
     @PatchMapping("/block/{userId}")
-    public ResponseEntity<UserProfileDTO> blockProfile(@RequestHeader("Authorization") String authHeader , @PathVariable Long userId){
+    public ResponseEntity<AdminUserProfileDTO> blockProfile(@RequestHeader("Authorization") String authHeader, @PathVariable Long userId){
         String token = authHeader.replace("Bearer ", " ");
         Long adminId = jwtUtil.extractUserId(token);
-        UserProfileDTO updatedProfile = userService.blockProfile(adminId, userId);
+        AdminUserProfileDTO updatedProfile = userService.blockProfile(adminId, userId);
         return ResponseEntity.ok(updatedProfile);
     }
 

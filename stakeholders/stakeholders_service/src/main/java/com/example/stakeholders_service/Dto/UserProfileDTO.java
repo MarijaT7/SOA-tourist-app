@@ -9,28 +9,14 @@ public class UserProfileDTO {
     private String profileImage;
     private String biography;
     private String motto;
-    private Boolean isBlocked;
 
     //konstruktor
-    public UserProfileDTO(String firstName, String lastName, String profileImage, String biography, String motto, Boolean isBlocked){
+    public UserProfileDTO(String firstName, String lastName, String profileImage, String biography, String motto){
         this.firstName = firstName;
         this.lastName = lastName;
         this.profileImage = profileImage;
         this.biography = biography;
         this.motto = motto;
-        this.isBlocked = isBlocked;
-    }
-
-    //korisna metoda
-    public static UserProfileDTO fromUser(User user) {
-        return new UserProfileDTO(
-                user.getFirstName(),
-                user.getLastName(),
-                user.getProfileImage(),
-                user.getBiography(),
-                user.getMotto(),
-                user.isBlocked()
-        );
     }
 
     //seteri i geteri
@@ -44,6 +30,4 @@ public class UserProfileDTO {
     public void setBiography(String biography) { this.biography = biography; }
     public String getMotto() { return motto; }
     public void setMotto(String motto) { this.motto = motto; }
-    public Boolean isBlocked() { return isBlocked; }
-    public void setBlocked(boolean blocked) { isBlocked = blocked; }
 }

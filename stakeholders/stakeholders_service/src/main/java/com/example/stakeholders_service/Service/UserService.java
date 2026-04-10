@@ -1,5 +1,6 @@
 package com.example.stakeholders_service.Service;
 
+import com.example.stakeholders_service.Dto.AdminUserProfileDTO;
 import com.example.stakeholders_service.Dto.UserProfileDTO;
 import com.example.stakeholders_service.Exception.*;
 import com.example.stakeholders_service.Model.Role;
@@ -8,6 +9,7 @@ import com.example.stakeholders_service.Repository.UserRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
@@ -21,7 +23,7 @@ public class UserService {
     }
 
     //metoda kojom admin mogu da vide sve profile korisnika osim drugih admina
-    public List<UserProfileDTO> getAllProfiles(Long id){
+    public List<AdminUserProfileDTO> getAllProfiles(Long id){
         User user = userRepository.findById(id).orElseThrow(() -> new UserNotFoundException(id));
         if(user.getRole() != Role.ADMIN){
             //samo admini mogu da vide sve profile odjednom
@@ -30,12 +32,32 @@ public class UserService {
 
         List<User> profiles = userRepository.findByRoleNot(Role.ADMIN);
         return profiles.stream()
-                .map(UserProfileDTO::fromUser)
+                .map(AdminUserProfileDTO::fromUser)
                 .collect(Collectors.toList());
     }
 
+    // koristi se kako bi admin video samo jedan specifican nalog
+    public AdminUserProfileDTO getProfileForAdmin(Long adminId, Long userId){
+        User adminUser = userRepository.findById(adminId).orElseThrow(() -> new UserNotFoundException(adminId));
+
+        User user = userRepository.findById(userId).orElseThrow(() -> new UserNotFoundException(userId));
+        if(user.getRole() == Role.ADMIN || Objects.equals(userId, adminId)){
+            //admini ne mogu da gledaju svoj profil
+            throw new AdminProfileAccessException();
+        }
+
+        return new AdminUserProfileDTO(
+                user.getFirstName(),
+                user.getLastName(),
+                user.getProfileImage(),
+                user.getBiography(),
+                user.getMotto(),
+                user.isBlocked()
+        );
+    }
+
     //metoda kojom admini mogu da blokiraju korisnike
-    public UserProfileDTO blockProfile(Long adminId, Long userId){
+    public AdminUserProfileDTO blockProfile(Long adminId, Long userId){
         User adminUser = userRepository.findById(adminId).orElseThrow(() -> new UserNotFoundException(adminId));
         if(adminUser.getRole() != Role.ADMIN){
             //samo admini mogu da blokiraju profile
@@ -57,7 +79,7 @@ public class UserService {
         //cuvanje u bazi
         userRepository.save(userToBlock);
 
-        return new UserProfileDTO(
+        return new AdminUserProfileDTO(
                 userToBlock.getFirstName(),
                 userToBlock.getLastName(),
                 userToBlock.getProfileImage(),
@@ -83,8 +105,7 @@ public class UserService {
                 user.getLastName(),
                 user.getProfileImage(),
                 user.getBiography(),
-                user.getMotto(),
-                user.isBlocked()
+                user.getMotto()
         );
     }
 
@@ -115,8 +136,7 @@ public class UserService {
                 user.getLastName(),
                 user.getProfileImage(),
                 user.getBiography(),
-                user.getMotto(),
-                user.isBlocked()
+                user.getMotto()
         );
     }
 }
