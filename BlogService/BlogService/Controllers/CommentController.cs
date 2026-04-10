@@ -19,5 +19,12 @@ namespace BlogService.Controllers
         public IActionResult Create(CommentDto dto) {
             return Ok(commentServiceI.Create(dto));
         }
+        [HttpPut("{id}")]
+        public IActionResult Update(int id, UpdateCommentDto dto) { 
+            var result= commentServiceI.Update(id, dto.Text);
+            if(result== null)
+                return NotFound();
+            return Ok(result);
+        } 
     }
 }

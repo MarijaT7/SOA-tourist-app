@@ -11,7 +11,8 @@ namespace BlogService.Services
         {
             this.repoI = repoI;
         }
-        public Comment Create(CommentDto dto) {
+        public Comment Create(CommentDto dto)
+        {
             var comment = new Comment
             {
                 Username = dto.Username,
@@ -20,6 +21,20 @@ namespace BlogService.Services
                 CreatedAt = DateTime.UtcNow
             };
             return repoI.Add(comment);
+        }
+
+        public Comment Update(int id, string newText)
+        {
+            var existing = repoI.GetById(id);
+            if (existing == null)
+            {
+                return null;
+            }
+            existing.Text = newText;
+            existing.UpdatedAt = DateTime.UtcNow;
+
+            return repoI.Update(existing);
+
         }
     }
 }

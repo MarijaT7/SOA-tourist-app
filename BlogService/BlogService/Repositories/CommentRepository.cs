@@ -16,5 +16,14 @@ namespace BlogService.Repositories
             dbContext.SaveChanges();
             return comment;
         }
+
+        public Comment Update(Comment comment) {
+            dbContext.Comments.Update(comment);
+            dbContext.SaveChanges();
+            return comment;
+        }
+        public Comment GetById(int id) {
+            return dbContext.Comments.FirstOrDefault(c => c.Id == id);
+        }
     }
 }

@@ -5,5 +5,7 @@ namespace BlogService.Repositories
     public interface CommentRepoI
     {
         Comment Add(Comment comment);
+        Comment Update(Comment comment);
+        Comment GetById(int id);
     }
 }
