@@ -1,0 +1,141 @@
+package handlers
+
+import (
+	"net/http"
+	"time"
+	"database/sql"
+	"auth-service/models"
+	"auth-service/utils"
+	"github.com/gin-gonic/gin"
+	"github.com/golang-jwt/jwt/v5"
+	"auth-service/database"
+)
+
+type AuthHandler struct{
+	db	*database.Database
+	jwtSecret	[]byte
+	tokenExpiration	time.Duration
+}
+
+func NewAuthHandler(db *database.Database, jwtSecret []byte) *AuthHandler {
+	return &AuthHandler{
+		db:	db,
+		jwtSecret: jwtSecret,
+		tokenExpiration: 24 * time.Hour,
+	}
+}
+
+func (h *AuthHandler) Register(c *gin.Context) {
+	var user models.UserRegister
+
+	//Validations
+	if err := c.ShouldBindJSON(&user); err != nil {
+			c.JSON(http.StatusBadRequest, gin.H{
+			"error": "Invalid input format",
+			"details": err.Error(),
+		})
+		return
+	}
+
+	if err := user.Validate(); err != nil{
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		return
+	}
+
+	var exists bool
+	err := h.db.DB.QueryRow("SELECT EXISTS(SELECT 1 FROM users WHERE username = $1)", user.Username).Scan(&exists)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Database error"})
+		return
+	}
+
+	err = h.db.DB.QueryRow("SELECT EXISTS(SELECT 1 FROM users WHERE email = $1)", user.Email).Scan(&exists)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Database error"})
+		return
+	}
+
+	hashedPassword, err := utils.HashPassword(user.Password)
+	if err != nil{
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Password hashing error"})
+		return
+	}
+
+	//Transaction
+	tx, err := h.db.DB.Begin()
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Transaction failed to start"})
+		return
+	}
+	
+	_, err = tx.Exec(`INSERT INTO users (username, password, email, role) VALUES ($1, $2, $3, $4)`, user.Username, hashedPassword, user.Email, user.Role)
+	if err != nil {
+		tx.Rollback()
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Transaction failed to create user"})
+		return
+	}
+
+	if err = tx.Commit(); err != nil{
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Transaction failed to commit"})
+		return
+	}
+
+	c.JSON(http.StatusCreated, gin.H{
+		"message": "User registered successfully",
+	})
+
+}
+
+func (h *AuthHandler) Login(c *gin.Context){
+	var login models.UserLogin
+	if err := c.ShouldBindJSON(&login); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid login data"})
+		return
+	}
+
+	var user models.User
+	err := h.db.DB.QueryRow(`SELECT id, username, password FROM users WHERE username = $1`, login.Username).Scan(&user.ID, &user.Username, &user.Password)
+
+	if err == sql.ErrNoRows{
+		c.JSON(http.StatusUnauthorized, gin.H{"error": "Invalid credentials"})
+		return
+	}
+
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Login failed"})
+		return
+	}
+
+	if !utils.CheckPassword(login.Password, user.Password) {
+		c.JSON(http.StatusUnauthorized, gin.H{"error": "Invalid credentials"})
+		return
+	}
+
+	now := time.Now()
+	claims := jwt.MapClaims{
+		"user_id" : user.ID,
+		"username": user.Username,
+		"iat": now.Unix(),
+		"exp": now.Add(h.tokenExpiration).Unix(),
+	}
+
+	token := jwt.NewWithClaims(jwt.SigningMethodHS256, claims)
+	tokenString, err := token.SignedString(h.jwtSecret)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Token generation failed"})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"token": tokenString,
+		"expires_in": h.tokenExpiration.Seconds(),
+		"token_type": "Bearer",
+	})
+}
+
+func (h *AuthHandler) Logout(c *gin.Context){
+	c.JSON(http.StatusOK, gin.H{
+		"message": "successfully logged out",
+	})
+}
+

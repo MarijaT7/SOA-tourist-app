@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS users (
+    id       SERIAL PRIMARY KEY,
+    username VARCHAR(32) UNIQUE NOT NULL,
+    password TEXT NOT NULL,
+    email VARCHAR(32) UNIQUE NOT NULL,
+    role VARCHAR(32) NOT NULL
+);
