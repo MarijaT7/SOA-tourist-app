@@ -1,10 +1,21 @@
---privremeno resenje>>> radim ciscenje na pocetku sql skripte jer bi pri svakom pokretanju aplikacije data.sql pokusao
--- da ubaci iste podatke u bazu gde imam problem sa ogranicenjem jedinstvenosti nekih kolona...
-DELETE FROM users;
-ALTER SEQUENCE users_id_seq RESTART WITH 1;
+-- Ovo ce biti pokrenuto samo ako 
 
 --lozinke su hashovane BCryptom jer Spring Security to ocekuje
 --zapravo su : marija marija123, nenad nenad123, teodora teodora123, srdjan srdjan123
+
+CREATE TABLE IF NOT EXISTS users (
+    id            BIGSERIAL PRIMARY KEY,
+    username      VARCHAR(255) UNIQUE NOT NULL,
+    password      VARCHAR(255) NOT NULL,
+    email         VARCHAR(255) UNIQUE NOT NULL,
+    role          VARCHAR(50),
+    first_name    VARCHAR(255),
+    last_name     VARCHAR(255),
+    profile_image VARCHAR(255),
+    biography     TEXT,
+    motto         VARCHAR(255),
+    is_blocked    BOOLEAN NOT NULL DEFAULT false
+);
 
 INSERT INTO users (username, password, email, role, first_name, last_name, profile_image, biography, motto, is_blocked)
 SELECT 'marija', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LPVKOz/3YGi', 'marija@example.com', 'TOURIST', 'Marija', 'Todorovic', null, null, null, false
