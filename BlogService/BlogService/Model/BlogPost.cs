@@ -8,6 +8,7 @@ namespace BlogService.Model
 
         [Required]
         public string Title { get; set; }
+        [Required]
         public string Description { get; set; }
         public DateTime CreatedDate { get; set; }
         public string? ImageUrl { get; set; }
