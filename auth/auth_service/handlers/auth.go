@@ -115,6 +115,7 @@ func (h *AuthHandler) Login(c *gin.Context){
 	claims := jwt.MapClaims{
 		"user_id" : user.ID,
 		"username": user.Username,
+    "iss": "AuthService",
 		"iat": now.Unix(),
 		"exp": now.Add(h.tokenExpiration).Unix(),
 	}

@@ -15,12 +15,16 @@ namespace BlogService.Services
       BlogPost? blogPost = repository.GetBlogById(blogID);
       if(blogPost == null)
         return false;
+      
+      var likes = new HashSet<int>(blogPost.Likes ?? new List<int>());
 
-      if(blogPost.Likes.Contains(userID))
-        blogPost.Likes.Remove(userID);
+      if(likes.Contains(userID))
+        likes.Remove(userID);
       else
-        blogPost.Likes.Add(userID);
-
+        likes.Add(userID);
+      
+      blogPost.Likes = likes.ToList();
+      repository.Update(blogPost);
       return true;
     }
 
@@ -29,7 +33,7 @@ namespace BlogService.Services
       if(blogPost == null)
         return 0;
 
-      return blogPost.Likes.Count;
+      return blogPost.Likes?.Count ?? 0;
     }
     
   }

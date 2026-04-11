@@ -19,12 +19,12 @@ builder.Services.AddAuthentication(options =>
         options.TokenValidationParameters = new TokenValidationParameters
         {
             ValidateIssuer = true,
-            ValidateAudience = true,
+            ValidateAudience = false,
             ValidateLifetime = true,
             ValidateIssuerSigningKey = true,
 
             ValidIssuer = jwtSettings["Issuer"],
-            ValidAudience = jwtSettings["Audience"],
+            //ValidAudience = jwtSettings["Audience"],
             IssuerSigningKey = new SymmetricSecurityKey(
                 Encoding.UTF8.GetBytes(jwtSettings["Key"]))
         };
@@ -46,7 +46,7 @@ builder.Services.AddDbContext<BlogDbContext>(options => options.UseNpgsql(builde
 
 builder.Services.AddScoped<BlogRepositoryI, BlogRepository>();
 builder.Services.AddScoped<CommentRepoI, CommentRepository>();
-
+builder.Services.AddScoped<BlogLikeServiceI, BlogLikeService>();
 builder.Services.AddScoped<BlogPostServiceI, BlogPostService>();
 builder.Services.AddScoped<CommentServiceI, CommentService>();
 

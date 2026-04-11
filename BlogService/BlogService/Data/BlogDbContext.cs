@@ -9,5 +9,6 @@ namespace BlogService.Data
 
         public DbSet<BlogPost> BlogPosts { get; set; }
         public DbSet<Comment> Comments { get; set; }
+
     }
 }

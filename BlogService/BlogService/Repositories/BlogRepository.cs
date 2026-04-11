@@ -24,7 +24,12 @@ namespace BlogService.Repositories
         }
 
         public BlogPost? GetBlogById(int blogID){
-            return dbContext.BlogPosts.Include(b => b.Likes).FirstOrDefault(b => b.Id == blogID);
+            return dbContext.BlogPosts.FirstOrDefault(b => b.Id == blogID);
+        }
+
+        public void Update(BlogPost blog){
+            dbContext.BlogPosts.Update(blog);
+            dbContext.SaveChanges();
         }  
     }
 }
