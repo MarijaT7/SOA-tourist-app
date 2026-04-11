@@ -1,6 +1,6 @@
 services:
   auth-service:
-    build: .
+    build: auth/
     ports:
       - "8079:8079"
     environment:

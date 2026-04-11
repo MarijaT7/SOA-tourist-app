@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.Collections.Generic;
 
 namespace BlogService.Model
 {
@@ -12,7 +13,8 @@ namespace BlogService.Model
         public string Description { get; set; }
         public DateTime CreatedDate { get; set; }
         public string? ImageUrl { get; set; }
-        public int LikesCount { get; set; } = 0;
+        //public int LikesCount { get; set; } = 0;
+        public HashSet<int> Likes;
         public List<Comment> Comments { get; set; }
         // dodati userId ko je napravio post
     }

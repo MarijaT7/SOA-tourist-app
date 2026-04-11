@@ -20,7 +20,7 @@ namespace BlogService.Services
                 Description = dto.Description,
                 ImageUrl = dto.ImageUrla,
                 CreatedDate = DateTime.UtcNow,
-                LikesCount = 0
+                Likes = {}
             };
             return repository.Add(blogPost);
         }
