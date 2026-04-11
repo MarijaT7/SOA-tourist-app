@@ -83,7 +83,7 @@ services:
       - POSTGRES_PASSWORD=admin
       - POSTGRES_DB=soa_db
     volumes:
-      - stakeholder-pgdata:/var/lib/postgres/data
+      - stakeholder-pgdata:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U admin1 -d soa_db"]
       interval: 5s
