@@ -1,0 +1,157 @@
+package com.example.stakeholders_service.Service;
+
+import com.example.stakeholders_service.Dto.AdminUserProfileDTO;
+import com.example.stakeholders_service.Dto.UserProfileDTO;
+import com.example.stakeholders_service.Exception.*;
+import com.example.stakeholders_service.Model.Role;
+import com.example.stakeholders_service.Model.User;
+import com.example.stakeholders_service.Repository.UserRepository;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.stream.Collectors;
+
+@Service
+public class UserService {
+    public final UserRepository userRepository;
+
+    //konstruktor
+    public UserService(UserRepository userRepository) {
+        this.userRepository = userRepository;
+    }
+
+    //metoda kojom admin mogu da vide sve profile korisnika osim drugih admina
+    public List<AdminUserProfileDTO> getAllProfiles(Long id){
+        User user = userRepository.findById(id).orElseThrow(() -> new UserNotFoundException(id));
+        if(user.getRole() != Role.ADMIN){
+            //samo admini mogu da vide sve profile odjednom
+            throw new NonAdminProfileAccessException();
+        }
+
+        List<User> profiles = userRepository.findByRoleNot(Role.ADMIN);
+        return profiles.stream()
+                .map(AdminUserProfileDTO::fromUser)
+                .collect(Collectors.toList());
+    }
+
+    // koristi se kako bi admin video samo jedan specifican nalog
+    public AdminUserProfileDTO getProfileForAdmin(Long adminId, Long userId){
+        User adminUser = userRepository.findById(adminId).orElseThrow(() -> new UserNotFoundException(adminId));
+        if(adminUser.getRole() != Role.ADMIN){
+            //samo admini mogu da vide druge profile
+            throw new NonAdminProfileAccessException();
+        }
+
+        User user = userRepository.findById(userId).orElseThrow(() -> new UserNotFoundException(userId));
+        if(user.getRole() == Role.ADMIN || Objects.equals(userId, adminId)){
+            //admini ne mogu da gledaju svoj profil
+            throw new AdminProfileAccessException();
+        }
+
+        return new AdminUserProfileDTO(
+                user.getFirstName(),
+                user.getLastName(),
+                user.getProfileImage(),
+                user.getBiography(),
+                user.getMotto(),
+                user.isBlocked()
+        );
+    }
+
+    //metoda kojom admini mogu da blokiraju korisnike
+    public AdminUserProfileDTO blockProfile(Long adminId, Long userId){
+        User adminUser = userRepository.findById(adminId).orElseThrow(() -> new UserNotFoundException(adminId));
+        if(adminUser.getRole() != Role.ADMIN){
+            //samo admini mogu da blokiraju profile
+            throw new NonAdminProfileBlockingException();
+        }
+
+        User userToBlock = userRepository.findById(userId).orElseThrow(() -> new UserNotFoundException(userId));
+        if(userToBlock.getRole() == Role.ADMIN){
+            //admini ne mogu da se blokiraju medjusobno, dakle samo se blokiraju obicni korisnici
+            throw new AdminBlocksOtherAdminException();
+        }
+        if(userToBlock.isBlocked()){
+            //ako je vec blokiran baci exception
+            throw new BlockedProfileBlockingException();
+        }
+
+        //menjanje samih podataka
+        userToBlock.setBlocked(true);
+        //cuvanje u bazi
+        userRepository.save(userToBlock);
+
+        return new AdminUserProfileDTO(
+                userToBlock.getFirstName(),
+                userToBlock.getLastName(),
+                userToBlock.getProfileImage(),
+                userToBlock.getBiography(),
+                userToBlock.getMotto(),
+                userToBlock.isBlocked()
+        );
+    }
+
+    //metoda za pregled profila korisnika
+    public UserProfileDTO getProfile(Long id){
+        User user = userRepository.findById(id).orElseThrow(() -> new UserNotFoundException(id));
+        if(user.getRole() == Role.ADMIN){
+            //admini ne mogu da gledaju svoj profil
+            throw new AdminProfileAccessException();
+        }
+        if(user.isBlocked()){
+            //korisnici ne mogu videti nalog ako je blokiran
+            throw new BlockedProfileAccessException();
+        }
+        return new UserProfileDTO(
+                user.getFirstName(),
+                user.getLastName(),
+                user.getProfileImage(),
+                user.getBiography(),
+                user.getMotto()
+        );
+    }
+
+    //metoda za menjanje profila korisnika
+    public UserProfileDTO modifyProfile(Long id, UserProfileDTO userProfileDTO){
+        //trazeni korisnik
+        User user = userRepository.findById(id).orElseThrow(() -> new UserNotFoundException(id));
+        //ne dozvoljavam adminu da menja profil koji nema!
+        if (user.getRole() == Role.ADMIN) {
+            throw new AdminProfileAccessException();
+        }
+        if(user.isBlocked()){
+            //korisnici ne mogu menjati nalog ako je blokiran
+            throw new BlockedProfileAccessException();
+        }
+
+        // menja samo polja koja su poslata (nisu null)
+        if (userProfileDTO.getFirstName() != null) {
+            user.setFirstName(userProfileDTO.getFirstName());
+        }
+        if (userProfileDTO.getLastName() != null) {
+            user.setLastName(userProfileDTO.getLastName());
+        }
+        if (userProfileDTO.getProfileImage() != null) {
+            user.setProfileImage(userProfileDTO.getProfileImage());
+        }
+        if (userProfileDTO.getBiography() != null) {
+            user.setBiography(userProfileDTO.getBiography());
+        }
+        if (userProfileDTO.getMotto() != null) {
+            user.setMotto(userProfileDTO.getMotto());
+        }
+
+        //cuvanje u bazi
+        userRepository.save(user);
+        //vracam userProfilDto kakav postji u bazi
+        return new UserProfileDTO(
+                user.getFirstName(),
+                user.getLastName(),
+                user.getProfileImage(),
+                user.getBiography(),
+                user.getMotto()
+        );
+    }
+}
