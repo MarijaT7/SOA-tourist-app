@@ -4,7 +4,7 @@ namespace BlogService.Services
 {
     public interface BlogLikeServiceI
     {
-        bool ToggleLike();
-        int GetLikeCount();
+        bool ToggleLike(int blogID, int userID);
+        int GetLikeCount(int blogID);
     }
 }

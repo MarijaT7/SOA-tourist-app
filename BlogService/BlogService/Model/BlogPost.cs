@@ -14,7 +14,7 @@ namespace BlogService.Model
         public DateTime CreatedDate { get; set; }
         public string? ImageUrl { get; set; }
         //public int LikesCount { get; set; } = 0;
-        public HashSet<int> Likes;
+        public HashSet<int>? Likes { get; set; }
         public List<Comment> Comments { get; set; }
         // dodati userId ko je napravio post
     }

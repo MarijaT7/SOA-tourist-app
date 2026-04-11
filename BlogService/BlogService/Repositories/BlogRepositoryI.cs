@@ -6,6 +6,6 @@ namespace BlogService.Repositories
     {
         List<BlogPost> GetAll();
         BlogPost Add(BlogPost blog);
-        
+        BlogPost? GetBlogById(int blogID);    
     }
 }
