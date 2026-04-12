@@ -1,0 +1,241 @@
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/appsettings.Development.json
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/appsettings.json
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/BlogService.staticwebassets.endpoints.json
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/BlogService.exe
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/BlogService.deps.json
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/BlogService.runtimeconfig.json
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/BlogService.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/BlogService.pdb
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Humanizer.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Microsoft.Bcl.AsyncInterfaces.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Microsoft.CodeAnalysis.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Microsoft.CodeAnalysis.CSharp.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Microsoft.CodeAnalysis.CSharp.Workspaces.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Microsoft.CodeAnalysis.Workspaces.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.Abstractions.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.Design.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.Relational.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Microsoft.Extensions.Caching.Memory.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Microsoft.Extensions.DependencyInjection.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Microsoft.Extensions.DependencyModel.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Microsoft.Extensions.Logging.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Microsoft.Extensions.Logging.Abstractions.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Microsoft.Extensions.Options.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Microsoft.OpenApi.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Mono.TextTemplating.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Npgsql.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Npgsql.EntityFrameworkCore.PostgreSQL.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Swashbuckle.AspNetCore.Swagger.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Swashbuckle.AspNetCore.SwaggerGen.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Swashbuckle.AspNetCore.SwaggerUI.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/System.CodeDom.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/System.Composition.AttributedModel.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/System.Composition.Convention.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/System.Composition.Hosting.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/System.Composition.Runtime.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/System.Composition.TypedParts.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/cs/Microsoft.CodeAnalysis.resources.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/de/Microsoft.CodeAnalysis.resources.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/es/Microsoft.CodeAnalysis.resources.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/fr/Microsoft.CodeAnalysis.resources.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/it/Microsoft.CodeAnalysis.resources.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/ja/Microsoft.CodeAnalysis.resources.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/ko/Microsoft.CodeAnalysis.resources.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/pl/Microsoft.CodeAnalysis.resources.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/pt-BR/Microsoft.CodeAnalysis.resources.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/ru/Microsoft.CodeAnalysis.resources.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/tr/Microsoft.CodeAnalysis.resources.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/zh-Hans/Microsoft.CodeAnalysis.resources.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/zh-Hant/Microsoft.CodeAnalysis.resources.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/cs/Microsoft.CodeAnalysis.CSharp.resources.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/de/Microsoft.CodeAnalysis.CSharp.resources.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/es/Microsoft.CodeAnalysis.CSharp.resources.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/fr/Microsoft.CodeAnalysis.CSharp.resources.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/it/Microsoft.CodeAnalysis.CSharp.resources.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/ja/Microsoft.CodeAnalysis.CSharp.resources.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/ko/Microsoft.CodeAnalysis.CSharp.resources.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/pl/Microsoft.CodeAnalysis.CSharp.resources.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/pt-BR/Microsoft.CodeAnalysis.CSharp.resources.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/ru/Microsoft.CodeAnalysis.CSharp.resources.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/tr/Microsoft.CodeAnalysis.CSharp.resources.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/zh-Hans/Microsoft.CodeAnalysis.CSharp.resources.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/zh-Hant/Microsoft.CodeAnalysis.CSharp.resources.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/cs/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/de/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/es/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/fr/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/it/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/ja/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/ko/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/pl/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/pt-BR/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/ru/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/tr/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/zh-Hans/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/zh-Hant/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/cs/Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/de/Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/es/Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/fr/Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/it/Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/ja/Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/ko/Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/pl/Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/pt-BR/Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/ru/Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/tr/Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/zh-Hans/Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/zh-Hant/Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/obj/Debug/net8.0/BlogService.csproj.AssemblyReference.cache
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/obj/Debug/net8.0/rpswa.dswa.cache.json
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/obj/Debug/net8.0/BlogService.GeneratedMSBuildEditorConfig.editorconfig
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/obj/Debug/net8.0/BlogService.AssemblyInfoInputs.cache
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/obj/Debug/net8.0/BlogService.AssemblyInfo.cs
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/obj/Debug/net8.0/BlogService.csproj.CoreCompileInputs.cache
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/obj/Debug/net8.0/BlogService.MvcApplicationPartsAssemblyInfo.cs
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/obj/Debug/net8.0/BlogService.MvcApplicationPartsAssemblyInfo.cache
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/obj/Debug/net8.0/BlogService.sourcelink.json
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/obj/Debug/net8.0/rjimswa.dswa.cache.json
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/obj/Debug/net8.0/rjsmrazor.dswa.cache.json
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/obj/Debug/net8.0/rjsmcshtml.dswa.cache.json
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/obj/Debug/net8.0/scopedcss/bundle/BlogService.styles.css
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/obj/Debug/net8.0/staticwebassets.build.json
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/obj/Debug/net8.0/staticwebassets.build.json.cache
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/obj/Debug/net8.0/staticwebassets.development.json
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/obj/Debug/net8.0/staticwebassets.build.endpoints.json
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/obj/Debug/net8.0/staticwebassets.upToDateCheck.txt
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/obj/Debug/net8.0/BlogServ.38B4F3BE.Up2Date
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/obj/Debug/net8.0/BlogService.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/obj/Debug/net8.0/refint/BlogService.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/obj/Debug/net8.0/BlogService.pdb
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/obj/Debug/net8.0/BlogService.genruntimeconfig.cache
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/obj/Debug/net8.0/ref/BlogService.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Microsoft.AspNetCore.Authentication.JwtBearer.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Microsoft.IdentityModel.Abstractions.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Microsoft.IdentityModel.JsonWebTokens.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Microsoft.IdentityModel.Logging.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Microsoft.IdentityModel.Protocols.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Microsoft.IdentityModel.Tokens.dll
+D:/My Documents/GitHub/pr/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/System.IdentityModel.Tokens.Jwt.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/obj/Debug/net8.0/BlogService.csproj.AssemblyReference.cache
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/obj/Debug/net8.0/BlogService.GeneratedMSBuildEditorConfig.editorconfig
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/obj/Debug/net8.0/BlogService.AssemblyInfoInputs.cache
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/obj/Debug/net8.0/BlogService.AssemblyInfo.cs
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/obj/Debug/net8.0/BlogService.csproj.CoreCompileInputs.cache
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/obj/Debug/net8.0/BlogService.MvcApplicationPartsAssemblyInfo.cs
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/obj/Debug/net8.0/BlogService.MvcApplicationPartsAssemblyInfo.cache
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/obj/Debug/net8.0/BlogService.sourcelink.json
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/obj/Debug/net8.0/BlogService.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/obj/Debug/net8.0/refint/BlogService.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/obj/Debug/net8.0/BlogService.pdb
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/appsettings.Development.json
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/appsettings.json
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/BlogService
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/BlogService.deps.json
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/BlogService.runtimeconfig.json
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/BlogService.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/BlogService.pdb
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Humanizer.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Microsoft.AspNetCore.Authentication.JwtBearer.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Microsoft.Bcl.AsyncInterfaces.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Microsoft.CodeAnalysis.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Microsoft.CodeAnalysis.CSharp.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Microsoft.CodeAnalysis.CSharp.Workspaces.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Microsoft.CodeAnalysis.Workspaces.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.Abstractions.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.Design.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Microsoft.EntityFrameworkCore.Relational.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Microsoft.Extensions.Caching.Memory.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Microsoft.Extensions.DependencyInjection.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Microsoft.Extensions.DependencyModel.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Microsoft.Extensions.Logging.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Microsoft.Extensions.Logging.Abstractions.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Microsoft.Extensions.Options.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Microsoft.IdentityModel.Abstractions.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Microsoft.IdentityModel.JsonWebTokens.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Microsoft.IdentityModel.Logging.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Microsoft.IdentityModel.Protocols.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Microsoft.IdentityModel.Tokens.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Microsoft.OpenApi.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Mono.TextTemplating.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Npgsql.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Npgsql.EntityFrameworkCore.PostgreSQL.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Swashbuckle.AspNetCore.Swagger.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Swashbuckle.AspNetCore.SwaggerGen.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/Swashbuckle.AspNetCore.SwaggerUI.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/System.CodeDom.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/System.Composition.AttributedModel.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/System.Composition.Convention.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/System.Composition.Hosting.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/System.Composition.Runtime.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/System.Composition.TypedParts.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/System.IdentityModel.Tokens.Jwt.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/cs/Microsoft.CodeAnalysis.resources.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/de/Microsoft.CodeAnalysis.resources.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/es/Microsoft.CodeAnalysis.resources.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/fr/Microsoft.CodeAnalysis.resources.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/it/Microsoft.CodeAnalysis.resources.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/ja/Microsoft.CodeAnalysis.resources.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/ko/Microsoft.CodeAnalysis.resources.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/pl/Microsoft.CodeAnalysis.resources.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/pt-BR/Microsoft.CodeAnalysis.resources.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/ru/Microsoft.CodeAnalysis.resources.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/tr/Microsoft.CodeAnalysis.resources.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/zh-Hans/Microsoft.CodeAnalysis.resources.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/zh-Hant/Microsoft.CodeAnalysis.resources.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/cs/Microsoft.CodeAnalysis.CSharp.resources.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/de/Microsoft.CodeAnalysis.CSharp.resources.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/es/Microsoft.CodeAnalysis.CSharp.resources.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/fr/Microsoft.CodeAnalysis.CSharp.resources.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/it/Microsoft.CodeAnalysis.CSharp.resources.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/ja/Microsoft.CodeAnalysis.CSharp.resources.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/ko/Microsoft.CodeAnalysis.CSharp.resources.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/pl/Microsoft.CodeAnalysis.CSharp.resources.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/pt-BR/Microsoft.CodeAnalysis.CSharp.resources.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/ru/Microsoft.CodeAnalysis.CSharp.resources.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/tr/Microsoft.CodeAnalysis.CSharp.resources.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/zh-Hans/Microsoft.CodeAnalysis.CSharp.resources.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/zh-Hant/Microsoft.CodeAnalysis.CSharp.resources.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/cs/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/de/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/es/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/fr/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/it/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/ja/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/ko/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/pl/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/pt-BR/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/ru/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/tr/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/zh-Hans/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/zh-Hant/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/cs/Microsoft.CodeAnalysis.Workspaces.resources.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/de/Microsoft.CodeAnalysis.Workspaces.resources.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/es/Microsoft.CodeAnalysis.Workspaces.resources.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/fr/Microsoft.CodeAnalysis.Workspaces.resources.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/it/Microsoft.CodeAnalysis.Workspaces.resources.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/ja/Microsoft.CodeAnalysis.Workspaces.resources.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/ko/Microsoft.CodeAnalysis.Workspaces.resources.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/pl/Microsoft.CodeAnalysis.Workspaces.resources.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/pt-BR/Microsoft.CodeAnalysis.Workspaces.resources.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/ru/Microsoft.CodeAnalysis.Workspaces.resources.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/tr/Microsoft.CodeAnalysis.Workspaces.resources.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/zh-Hans/Microsoft.CodeAnalysis.Workspaces.resources.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/bin/Debug/net8.0/zh-Hant/Microsoft.CodeAnalysis.Workspaces.resources.dll
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/obj/Debug/net8.0/staticwebassets.build.json
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/obj/Debug/net8.0/staticwebassets.development.json
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/obj/Debug/net8.0/staticwebassets/msbuild.BlogService.Microsoft.AspNetCore.StaticWebAssets.props
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/obj/Debug/net8.0/staticwebassets/msbuild.build.BlogService.props
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/obj/Debug/net8.0/staticwebassets/msbuild.buildMultiTargeting.BlogService.props
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/obj/Debug/net8.0/staticwebassets/msbuild.buildTransitive.BlogService.props
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/obj/Debug/net8.0/staticwebassets.pack.json
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/obj/Debug/net8.0/scopedcss/bundle/BlogService.styles.css
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/obj/Debug/net8.0/BlogService.csproj.CopyComplete
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/obj/Debug/net8.0/BlogService.genruntimeconfig.cache
+/home/wartoffe/Desktop/projects/SOA-tourist-app/BlogService/BlogService/obj/Debug/net8.0/ref/BlogService.dll

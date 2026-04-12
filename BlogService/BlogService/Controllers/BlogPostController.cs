@@ -1,0 +1,45 @@
+﻿using BlogService.Dto;
+using BlogService.Services;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+
+namespace BlogService.Controllers
+{
+    [ApiController]
+    [Route("api/[controller]")]
+    public class BlogPostController : ControllerBase
+    {
+        private readonly BlogPostServiceI service;
+        private readonly BlogLikeServiceI likeService;
+
+        public BlogPostController(BlogPostServiceI service, BlogLikeServiceI likeService)
+        {
+            this.service = service;
+            this.likeService = likeService;
+        }
+        [Authorize]
+        [HttpGet]
+        public IActionResult Get()
+        {
+            return Ok(service.GetAll());
+        }
+        [Authorize]
+        [HttpPost]
+        public IActionResult Create(BlogPostDto dto)
+        {
+            return Ok(service.Create(dto));
+        }
+        [HttpGet("likes/{id}")]
+        public IActionResult GetLikeCount(int id)
+        {
+            return Ok(likeService.GetLikeCount(id));
+        }
+        [Authorize]
+        [HttpPut("{id}")]
+        public IActionResult ToggleLike(int id)
+        {
+            var userId = int.Parse(User.FindFirst("user_id")?.Value!);
+            return Ok(likeService.ToggleLike(id, userId));
+        }
+    }
+}

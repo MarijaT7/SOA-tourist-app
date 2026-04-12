@@ -1,0 +1,101 @@
+services:
+  auth-service:
+    build: auth/
+    ports:
+      - "8079:8079"
+    environment:
+      - JWT_SECRET=your-secure-secret-key-which-is-so-lovely
+      - DB_HOST=auth-db
+      - DB_PORT=5432
+      - DB_USER=admin1
+      - DB_PASSWORD=admin
+      - DB_NAME=soa_db
+    depends_on:
+      auth-db:
+        condition: service_healthy
+
+  blog-service:
+    build: 
+      context: BlogService/
+      dockerfile: BlogService/Dockerfile
+    ports:
+      - "5116:8080"
+    environment:
+      - ConnectionStrings__DefaultConnection=Host=blog-db;Port=5432;Database=soa_db;Username=admin1;Password=admin
+      - Jwt__Key=your-secure-secret-key-which-is-so-lovely
+      - Jwt__Issuer=AuthService
+      - Jwt__Audience=BlogSrrvice
+    depends_on:
+      blog-db:
+        condition: service_healthy
+
+  stakeholder-service:
+    build: stakeholders_service/
+    ports:
+      - "8081:8081"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://stakeholder-db:5432/soa_db
+      - SPRING_DATASOURCE_USERNAME=admin1
+      - SPRING_DATASOURCE_PASSWORD=admin
+    depends_on:
+      stakeholder-db:
+        condition: service_healthy
+
+  auth-db:
+    image: postgres:16-alpine
+    environment:
+      - POSTGRES_USER=admin1
+      - POSTGRES_PASSWORD=admin
+      - POSTGRES_DB=soa_db
+    volumes:
+      - auth-pgdata:/var/lib/postgresql/data
+      - ./auth/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin1 -d soa_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    ports:
+      - "5434:5432"
+
+  blog-db:
+    image: postgres:16-alpine
+    environment:
+      - POSTGRES_USER=admin1
+      - POSTGRES_PASSWORD=admin
+      - POSTGRES_DB=soa_db
+    volumes:
+      - blog-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin1 -d soa_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    ports:
+      - "5433:5432"
+
+  stakeholder-db:
+    image: postgres:16-alpine
+    environment:
+      - POSTGRES_USER=admin1
+      - POSTGRES_PASSWORD=admin
+      - POSTGRES_DB=soa_db
+    volumes:
+      - stakeholder-pgdata:/var/lib/postgresql/data
+      - ./stakeholders_service/src/main/resources/data.sql:/docker-entrypoint-initdb.d/data.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin1 -d soa_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    ports:
+      - "5435:5432"
+
+volumes:
+  auth-pgdata:
+  blog-pgdata:
+  stakeholder-pgdata:
+
