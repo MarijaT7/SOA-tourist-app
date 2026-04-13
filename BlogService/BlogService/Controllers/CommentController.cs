@@ -2,6 +2,7 @@
 using BlogService.Repositories;
 using BlogService.Services;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 
 namespace BlogService.Controllers
 {
@@ -17,7 +18,10 @@ namespace BlogService.Controllers
         }
         [HttpPost]
         public IActionResult Create(CommentDto dto) {
-            return Ok(commentServiceI.Create(dto));
+            var username=User.FindFirst("username")?.Value;
+            if(username==null) return Unauthorized();
+
+            return Ok(commentServiceI.Create(dto, username));
         }
         [HttpPut("{id}")]
         public IActionResult Update(int id, UpdateCommentDto dto) { 
