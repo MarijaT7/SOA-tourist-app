@@ -11,11 +11,11 @@ namespace BlogService.Services
         {
             this.repoI = repoI;
         }
-        public Comment Create(CommentDto dto)
+        public Comment Create(CommentDto dto, string username)
         {
             var comment = new Comment
             {
-                Username = dto.Username,
+                Username = username,
                 Text = dto.Text,
                 BlogPostId = dto.BlogPostId,
                 CreatedAt = DateTime.UtcNow

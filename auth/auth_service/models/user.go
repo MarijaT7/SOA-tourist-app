@@ -21,7 +21,7 @@ type UserRegister struct{
 	Password	string	`json:"password" binding:"required,min=6"`
 	PasswordC	string	`json:"password_c" binding:"required,min=6",eqfield=Password`
 	Email	string	`json:"email" binding:"required"`
-	Role    string  `json:"role" binding:"required,oneof=admin tourist guide"`
+	Role    string  `json:"role" binding:"required,oneof=tourist guide"`
 }
 
 func (u* UserRegister) Validate() error {

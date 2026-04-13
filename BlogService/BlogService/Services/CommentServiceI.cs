@@ -5,7 +5,7 @@ namespace BlogService.Services
 {
     public interface CommentServiceI
     {
-        Comment Create(CommentDto dto);
+        Comment Create(CommentDto dto, string username);
         Comment Update(int id, string newText);
     }
 }
