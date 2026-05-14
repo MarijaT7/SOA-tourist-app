@@ -1,6 +1,7 @@
 ﻿using BlogService.Dto;
 using BlogService.Model;
 using BlogService.Repositories;
+using Microsoft.Extensions.Configuration.UserSecrets;
 
 namespace BlogService.Services
 {
@@ -13,14 +14,15 @@ namespace BlogService.Services
         public List<BlogPost> GetAll() { 
             return repository.GetAll();
         }
-        public BlogPost Create(BlogPostDto dto) {
+        public BlogPost Create(BlogPostDto dto, int userId) {
             var blogPost = new BlogPost
             {
                 Title = dto.Title,
                 Description = dto.Description,
                 ImageUrl = dto.ImageUrla,
                 CreatedDate = DateTime.UtcNow,
-                Likes = {}
+                Likes = {},
+                UserId=userId
             };
             return repository.Add(blogPost);
         }

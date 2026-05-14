@@ -27,7 +27,8 @@ namespace BlogService.Controllers
         [HttpPost]
         public IActionResult Create(BlogPostDto dto)
         {
-            return Ok(service.Create(dto));
+            var userId = int.Parse(User.FindFirst("user_id")?.Value!);
+            return Ok(service.Create(dto, userId));
         }
         [HttpGet("likes/{id}")]
         public IActionResult GetLikeCount(int id)

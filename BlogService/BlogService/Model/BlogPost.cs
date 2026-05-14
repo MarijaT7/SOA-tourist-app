@@ -16,6 +16,6 @@ namespace BlogService.Model
         //public int LikesCount { get; set; } = 0;
         public List<int>? Likes { get; set; }
         public List<Comment> Comments { get; set; }
-        // dodati userId ko je napravio post
+        public int UserId { get; set; }
     }
 }

@@ -6,6 +6,6 @@ namespace BlogService.Services
     public interface BlogPostServiceI
     {
         List<BlogPost> GetAll();
-        BlogPost Create(BlogPostDto dto);
+        BlogPost Create(BlogPostDto dto, int userId);
     }
 }
