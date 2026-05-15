@@ -1,0 +1,31 @@
+CREATE TABLE IF NOT EXISTS tours (
+    id BIGSERIAL PRIMARY KEY,
+    author_id BIGINT NOT NULL,
+    title VARCHAR(255) NOT NULL,
+    description TEXT,
+    difficulty VARCHAR(50) NOT NULL,
+    status VARCHAR(50) NOT NULL DEFAULT 'DRAFT',
+    price DOUBLE PRECISION NOT NULL DEFAULT 0,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+    );
+
+CREATE TABLE IF NOT EXISTS tags (
+    id BIGSERIAL PRIMARY KEY,
+    tag_name VARCHAR(100) NOT NULL
+    );
+
+CREATE TABLE IF NOT EXISTS tour_tags (
+    tour_id BIGINT NOT NULL REFERENCES tours(id) ON DELETE CASCADE,
+    tag_id BIGINT NOT NULL REFERENCES tags(id) ON DELETE CASCADE,
+    PRIMARY KEY (tour_id, tag_id)
+    );
+
+CREATE TABLE IF NOT EXISTS key_points (
+    id BIGSERIAL PRIMARY KEY,
+    tour_id BIGINT NOT NULL REFERENCES tours(id) ON DELETE CASCADE,
+    name VARCHAR(255) NOT NULL,
+    description TEXT,
+    image_url VARCHAR(500),
+    latitude DOUBLE PRECISION NOT NULL,
+    longitude DOUBLE PRECISION NOT NULL
+    );
