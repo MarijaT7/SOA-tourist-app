@@ -27,7 +27,11 @@ public class JwtUtil {
     }
 
     public Long getUserId(String token) {
-        return parseToken(token).get("userId", Long.class);
+        Object id = parseToken(token).get("user_id");
+        if (id instanceof Number) {
+            return ((Number) id).longValue(); // Ovo bezbedno pretvara i Integer i Long u Long
+        }
+        return null;
     }
 
     public String getUsername(String token) {

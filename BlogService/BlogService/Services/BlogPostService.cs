@@ -26,5 +26,8 @@ namespace BlogService.Services
             };
             return repository.Add(blogPost);
         }
+        public List<BlogPost> GetPostsByUser(int userId) { 
+            return repository.GetByUserId(userId);
+        }
     }
 }

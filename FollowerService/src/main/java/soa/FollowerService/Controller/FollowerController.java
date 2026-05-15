@@ -18,6 +18,7 @@ public class FollowerController {
         this.jwtUtil = jwtUtil;
         this.followerService = followerService;
     }
+
     @PostMapping("/follow/{id}")
     public void follow(@PathVariable Long id,
                        @RequestHeader("Authorization") String authHeader) {
@@ -27,7 +28,7 @@ public class FollowerController {
         Long userId = jwtUtil.getUserId(token);
         String username = jwtUtil.getUsername(token);
 
-        followerService.follow(userId, id);
+        followerService.follow(userId, username, id);
     }
 
     @GetMapping("/recommendations")
@@ -44,7 +45,7 @@ public class FollowerController {
         return followerService.recommend(userId);
     }
 
-    @GetMapping("/is-following/{id}")
+   @GetMapping("/is-following/{id}")
     public boolean isFollowing(@PathVariable Long id,
                                @RequestHeader("Authorization") String authHeader) {
 

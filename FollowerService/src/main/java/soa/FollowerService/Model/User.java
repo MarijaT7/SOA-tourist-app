@@ -1,21 +1,23 @@
 package soa.FollowerService.Model;
 
-import org.springframework.data.neo4j.core.schema.Id;
-import org.springframework.data.neo4j.core.schema.Node;
-import org.springframework.data.neo4j.core.schema.Relationship;
+import org.springframework.data.neo4j.core.schema.*;
 
 import java.util.ArrayList;
 import java.util.List;
 
 @Node("User")
 public class User {
-    @Id
+    @Id @GeneratedValue
     private Long id;
 
+    @Property(name="userId")
+    private Long userId;
     private String username;
 
-    @Relationship(type="FOLLOWS")
+    @Relationship(type="FOLLOWS", direction = Relationship.Direction.OUTGOING)
     private List<User> following= new ArrayList<>();
+
+    public User(){}
 
     public Long getId() {
         return id;
@@ -39,5 +41,13 @@ public class User {
 
     public void setFollowing(List<User> following) {
         this.following = following;
+    }
+
+    public Long getUserId() {
+        return userId;
+    }
+
+    public void setUserId(Long userId) {
+        this.userId = userId;
     }
 }

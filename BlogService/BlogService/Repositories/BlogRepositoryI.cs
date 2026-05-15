@@ -7,6 +7,8 @@ namespace BlogService.Repositories
         List<BlogPost> GetAll();
         BlogPost Add(BlogPost blog);
         BlogPost? GetBlogById(int blogID);
-        void Update(BlogPost blog);    
+        void Update(BlogPost blog);
+
+        List<BlogPost> GetByUserId(int userId);
     }
 }

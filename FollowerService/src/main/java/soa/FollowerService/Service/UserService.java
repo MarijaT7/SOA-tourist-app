@@ -1,5 +1,6 @@
 package soa.FollowerService.Service;
 
+import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 import soa.FollowerService.Model.User;
 import soa.FollowerService.Repository.UserRepository;
@@ -15,11 +16,22 @@ public class UserService {
         this.userRepository=userRepository;
     }
 
-    public void follow(Long followerId, Long followeeId){
-        User follower = userRepository.findById(followerId).orElseThrow();
-        User followee = userRepository.findById(followeeId).orElseThrow();
-        follower.getFollowing().add(followee);
-        userRepository.save(follower);
+    @Transactional
+    public void follow(Long followerId, String username, Long followeeId) {
+        // Kreira followera ako ne postoji
+        userRepository.findUserByCustomId(followerId)
+                .orElseGet(() -> {
+                    User u = new User();
+                    u.setUserId(followerId);
+                    u.setUsername(username);
+                    return userRepository.save(u);
+                });
+
+        // Proveri da followee postoji
+        userRepository.findUserByCustomId(followeeId)
+                .orElseThrow(() -> new RuntimeException("Followee not found"));
+
+        userRepository.createFollowRelationship(followerId, followeeId);
     }
 
     public boolean isFollowing(Long followerId, Long followeeId) {

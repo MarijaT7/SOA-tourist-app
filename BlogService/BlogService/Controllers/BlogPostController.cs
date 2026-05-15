@@ -42,5 +42,16 @@ namespace BlogService.Controllers
             var userId = int.Parse(User.FindFirst("user_id")?.Value!);
             return Ok(likeService.ToggleLike(id, userId));
         }
+
+        [HttpGet("user/{userId}")]
+        public IActionResult GetPostsByUser(int userId)
+        {
+            var posts = service.GetPostsByUser(userId);
+
+            if (posts == null || !posts.Any())
+                return NotFound();
+
+            return Ok(posts);
+        }
     }
 }

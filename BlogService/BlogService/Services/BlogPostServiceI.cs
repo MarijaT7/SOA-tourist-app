@@ -7,5 +7,6 @@ namespace BlogService.Services
     {
         List<BlogPost> GetAll();
         BlogPost Create(BlogPostDto dto, int userId);
+        List<BlogPost> GetPostsByUser(int userId);
     }
 }
