@@ -18,7 +18,6 @@ public class UserService {
 
     @Transactional
     public void follow(Long followerId, String username, Long followeeId) {
-        // Kreira followera ako ne postoji
         userRepository.findUserByCustomId(followerId)
                 .orElseGet(() -> {
                     User u = new User();
@@ -27,7 +26,7 @@ public class UserService {
                     return userRepository.save(u);
                 });
 
-        // Proveri da followee postoji
+        // izmeniti kad budem mogla da pristupim bazi korisnika
         userRepository.findUserByCustomId(followeeId)
                 .orElseThrow(() -> new RuntimeException("Followee not found"));
 
@@ -35,10 +34,10 @@ public class UserService {
     }
 
     public boolean isFollowing(Long followerId, Long followeeId) {
-        return userRepository.existsById(followerId) &&
+        return userRepository.findUserByCustomId(followerId).isPresent() &&
                 userRepository.findFollowing(followerId)
                         .stream()
-                        .anyMatch(u -> u.getId().equals(followeeId));
+                        .anyMatch(u -> u.getUserId().equals(followeeId));
     }
 
     public List<User> recommend(Long userId) {
