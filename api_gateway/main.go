@@ -8,6 +8,7 @@ import (
 	"strconv"
 
 	"github.com/gorilla/mux"
+	"github.com/rs/cors"
 )
 
 type Service struct {
@@ -89,5 +90,13 @@ func main(){
 	_, rc := http.DefaultClient, router
 	SetupRouting(rc, services)
 
-	log.Fatal(http.ListenAndServe(":8078", router))
+	c := cors.New(cors.Options{
+		AllowedOrigins:	[]string{"http://localhost:5173"},
+		AllowedMethods:	[]string{"GET", "POST", "PUT", "DELETE", "OPTIONS"},
+		AllowedHeaders:	[]string{"X-Requested-With", "Content-Type", "Authorization"},
+		ExposedHeaders:	[]string{"Content-Length"},
+		MaxAge:	43200, //12h
+	})
+
+	log.Fatal(http.ListenAndServe(":8078", c.Handler(router)))
 }
