@@ -8,6 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.Optional;
 
 @RestController
@@ -31,5 +32,17 @@ public class TourController {
         }
         Optional<Tour> tour = tourService.createTour(userId, role, createTourDto);
         return ResponseEntity.ok(tour);
+    }
+
+    @GetMapping("/getMyTours")
+    public ResponseEntity<?> getMyTours(@RequestHeader("Authorization") String authHeader){
+        String token = authHeader.substring(7);
+        Long userId = jwtUtil.extractUserId(token);
+        String role = jwtUtil.extractRole(token);
+        if (!"guide".equalsIgnoreCase(role)) {
+            return ResponseEntity.status(403).body("Samo vodiči mogu da pregledaju svoje ture.");
+        }
+        List<Tour> tours = tourService.getMyTours(userId);
+        return ResponseEntity.ok(tours);
     }
 }

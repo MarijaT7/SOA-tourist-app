@@ -1,4 +1,5 @@
 package com.example.tour_service.Model;
+import com.fasterxml.jackson.annotation.JsonIgnore;       //kako ne bi isao u krug i ispisivao sve ture ya svaki tag
 
 import jakarta.persistence.*;
 
@@ -7,6 +8,7 @@ import java.util.Set;
 
 @Entity
 public class Tag {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -15,6 +17,7 @@ public class Tag {
     private String tagName;
 
     @ManyToMany(fetch = FetchType.LAZY, mappedBy = "tags")
+    @JsonIgnore
     private Set<Tour> tours = new HashSet<>();
 
     public Tag() {
