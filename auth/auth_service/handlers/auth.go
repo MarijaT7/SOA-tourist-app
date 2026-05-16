@@ -94,7 +94,7 @@ func (h *AuthHandler) Login(c *gin.Context){
 	}
 
 	var user models.User
-	err := h.db.DB.QueryRow(`SELECT id, username, password FROM users WHERE username = $1`, login.Username).Scan(&user.ID, &user.Username, &user.Password)
+	err := h.db.DB.QueryRow(`SELECT id, username, password, role FROM users WHERE username = $1`, login.Username).Scan(&user.ID, &user.Username, &user.Password, &user.Role)
 
 	if err == sql.ErrNoRows{
 		c.JSON(http.StatusUnauthorized, gin.H{"error": "Invalid credentials"})
@@ -115,6 +115,7 @@ func (h *AuthHandler) Login(c *gin.Context){
 	claims := jwt.MapClaims{
 		"user_id" : user.ID,
 		"username": user.Username,
+        "role": user.Role,
     "iss": "AuthService",
 		"iat": now.Unix(),
 		"exp": now.Add(h.tokenExpiration).Unix(),
