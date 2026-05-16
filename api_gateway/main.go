@@ -1,0 +1,75 @@
+package main
+
+import (
+	"log"
+	"net/http"
+	"net/http/httputil"
+	"net/url"
+	"strconv"
+
+	"github.com/gorilla/mux"
+)
+
+type Service struct {
+	Name	string
+	URL	string
+	Port	int
+	Enabled	bool
+}
+
+var services = map[string]Service{
+	"auth-service": {
+		Name:	"auth-service",
+		URL:	"172.17.0.1", //temp
+		Port:	8079,
+		Enabled:	true,
+	},
+}
+
+func SetupRouting(router *mux.Router, services map[string]Service) *mux.Router{
+	for _, service := range services {
+		if ! service.Enabled{
+			continue
+		}
+
+		path := "/" + service.Name + "/{everything:.*}"
+        svc := service
+
+		router.Path(path).Methods("GET", "POST", "PUT", "DELETE", "OPTIONS").HandlerFunc(func(w http.ResponseWriter, r *http.Request){
+			vars := mux.Vars(r)
+			tail := vars["everything"]
+
+			target := &url.URL{
+				Scheme: "http",
+				Host: svc.URL + ":" + strconv.Itoa(svc.Port),
+				Path: "/" + tail,
+			}
+
+            log.Printf("gateway got %s %s from %s", r.Method, r.URL.Path, r.RemoteAddr)
+            log.Printf("forwarding to %s", target.String())
+			proxy(w, r, target)
+		}).Name(svc.Name)
+	}
+
+	return router
+}
+
+func proxy(w http.ResponseWriter, r *http.Request, target *url.URL) {
+	p := httputil.NewSingleHostReverseProxy(target)
+    p.Director = func(req *http.Request) {
+        req.URL.Scheme = target.Scheme
+        req.URL.Host = target.Host
+        req.URL.Path = target.Path
+        req.Host = target.Host
+    }
+    p.ServeHTTP(w, r)
+}
+
+func main(){
+	router := mux.NewRouter()
+	
+	_, rc := http.DefaultClient, router
+	SetupRouting(rc, services)
+
+	log.Fatal(http.ListenAndServe(":8078", router))
+}
