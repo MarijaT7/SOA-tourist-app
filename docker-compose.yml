@@ -64,6 +64,36 @@ services:
     depends_on:
       stakeholder-db:
         condition: service_healthy
+  
+  tour-service:
+    build: tour_service/
+    ports:
+      - "8083:8083"
+    environment:
+      - SPRING_DATASOURCE_URL_TOUR=jdbc:postgresql://tour-db:5432/soa_db
+      - SPRING_DATASOURCE_USERNAME_TOUR=admin1
+      - SPRING_DATASOURCE_PASSWORD_TOUR=admin
+    depends_on:
+      tour-db:
+        condition: service_healthy
+
+  tour-db:
+    image: postgres:16-alpine
+    environment:
+      - POSTGRES_USER=admin1
+      - POSTGRES_PASSWORD=admin
+      - POSTGRES_DB=soa_db
+    volumes:
+      - tour-pgdata:/var/lib/postgresql/data
+      - ./tour_service/src/main/resources/data.sql:/docker-entrypoint-initdb.d/data.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin1 -d soa_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    ports:
+      - "5436:5432"
 
   auth-db:
     image: postgres:16-alpine
@@ -123,4 +153,5 @@ volumes:
   auth-pgdata:
   blog-pgdata:
   stakeholder-pgdata:
+  tour-pgdata:
 
