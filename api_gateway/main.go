@@ -43,6 +43,12 @@ var services = map[string]Service{
 		Port:	8081,
 		Enabled:	true,
 	},
+	"tour-service": {
+		Name:	"tour-service",
+		URL:	"localhost",
+		Port:	8083,
+		Enabled:	true,
+	},
 }
 
 func SetupRouting(router *mux.Router, services map[string]Service) *mux.Router{
