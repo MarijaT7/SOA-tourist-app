@@ -2,6 +2,7 @@ package com.example.tour_service.Service;
 
 import com.example.tour_service.Dto.CreateTourDto;
 import com.example.tour_service.Enum.Status;
+import com.example.tour_service.Exception.NonGuideCreatingTourException;
 import com.example.tour_service.Model.Tag;
 import com.example.tour_service.Model.Tour;
 import com.example.tour_service.Repository.TagRepository;
@@ -23,7 +24,7 @@ public class TourService {
         this.tagRepository = tagRepository;
     }
 
-    public Optional<Tour> createTour(Long userId, CreateTourDto createTourDto){
+    public Optional<Tour> createTour(Long userId, String role, CreateTourDto createTourDto){
         Tour tour = new Tour();
         tour.setAuthorId(userId);
         tour.setTitle(createTourDto.getTitle());
@@ -51,5 +52,4 @@ public class TourService {
         tour.setTags(tagEntities);
         return Optional.of(tourRepository.save(tour));
     }
-
 }

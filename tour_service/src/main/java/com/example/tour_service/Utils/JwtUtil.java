@@ -29,6 +29,15 @@ public class JwtUtil {
         return Long.valueOf(claims.get("user_id").toString());
     }
 
+    public String extractRole(String token) {
+        Claims claims = extractClaims(token);
+        Object role = claims.get("role");
+        if (role == null) {
+            return null;
+        }
+        return role.toString();
+    }
+
     public boolean isTokenValid(String token) {
         try {
             extractClaims(token); // baca exception ako nije validan

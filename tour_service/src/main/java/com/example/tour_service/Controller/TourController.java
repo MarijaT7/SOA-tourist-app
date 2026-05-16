@@ -23,9 +23,13 @@ public class TourController {
 
     @PostMapping("/create")
     public ResponseEntity<?> createTour(@RequestHeader("Authorization") String authHeader, @RequestBody CreateTourDto createTourDto){
-        String token = authHeader.replace("Bearer ", " ");
+        String token = authHeader.substring(7);
         Long userId = jwtUtil.extractUserId(token);
-        Optional<Tour> tour = tourService.createTour(userId, createTourDto);
+        String role = jwtUtil.extractRole(token);
+        if (!"guide".equalsIgnoreCase(role)) {
+            return ResponseEntity.status(403).body("Samo vodiči mogu da kreiraju ture.");
+        }
+        Optional<Tour> tour = tourService.createTour(userId, role, createTourDto);
         return ResponseEntity.ok(tour);
     }
 }
