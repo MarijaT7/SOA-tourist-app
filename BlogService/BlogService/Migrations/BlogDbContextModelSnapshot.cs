@@ -41,12 +41,15 @@ namespace BlogService.Migrations
                     b.Property<string>("ImageUrl")
                         .HasColumnType("text");
 
-                    b.Property<HashSet<int>>("Likes")
+                    b.Property<List<int>>("Likes")
                         .HasColumnType("integer[]");
 
                     b.Property<string>("Title")
                         .IsRequired()
                         .HasColumnType("text");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer");
 
                     b.HasKey("Id");
 
