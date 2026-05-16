@@ -12,190 +12,163 @@ const go = (path) => {
 <template>
   <div class="app">
 
+    <!-- HEADER -->
     <header class="header">
-      <div class="logo">
-        <h2>TouristApp</h2>
-      </div>
-
+      <div class="logo">TourApp</div>
       <div class="auth-buttons">
-        <button class="btn-ghost" @click="go('/login')">Login</button>
-        <button class="btn-solid" @click="go('/register')">Register</button>
+        <button class="outline" @click="go('/login')">Login</button>
+        <button class="filled" @click="go('/register')">Registracija</button>
       </div>
     </header>
 
-    <main class="content">
-      <router-view v-slot="{ Component }">
-          <component :is="Component" />
-      </router-view>
-    </main>
 
+    <template v-if="route.path === '/'">
+
+      <section class="info">
+        <h2>Dobrodošli!</h2>
+        <p>
+          Ovde ćete pronaći inspiraciju za putovanja, upoznati nove ljude
+          i deliti svoja iskustva.
+        </p>
+      </section>
+
+    </template>
+
+    <router-view />
+
+    <!-- BOTTOM NAV -->
     <footer class="bottom-nav">
-      <button
-        class="nav-item"
-        :class="{ active: route.path === '/' }"
-        @click="go('/')"
-      >
-        <span class="nav-icon">🏠</span>
-        <span class="nav-label">Home</span>
-      </button>
-      <button
-        class="nav-item"
-        :class="{ active: route.path === '/users' }"
-        @click="go('/users')"
-      >
-        <span class="nav-icon">🧑‍🤝‍🧑</span>
-        <span class="nav-label">Users</span>
-      </button>
-      <button
-        class="nav-item"
-        :class="{ active: route.path === '/profile' }"
-        @click="go('/profile')"
-      >
-        <span class="nav-icon">👤</span>
-        <span class="nav-label">Profile</span>
-      </button>
+      <button @click="go('/')">Početna</button>
+      <button @click="go('/users')">Preporučeni</button>
+      <button @click="go('/profile')">Profil</button>
     </footer>
 
   </div>
 </template>
 
 <style>
+
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-:root {
-  --navy:    #2F3A55;
-  --slate:   #5C6B8A;
-  --muted:   #6E6F73;
-  --stone:   #E7E2DE;
-  --cream:   #F5F6F3;
-  --white:   #ffffff;
-
-  --header-h: 62px;
-  --footer-h: 64px;
-}
-
-body {
-  font-family: Arial, sans-serif;
-  background: var(--cream);
-  color: var(--navy);
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
 }
 
 .app {
+  font-family: Arial, sans-serif;
+  background-color: #F5F6F3;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
-  height: 100vh;
-  overflow: hidden;
 }
 
+/* HEADER */
 .header {
-  height: var(--header-h);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0 24px;
-  background: var(--navy);
-  box-shadow: var(--shadow-md);
-  flex-shrink: 0;
+  padding: 15px 30px;
+  background-color: #2F3A55;
+  color: #F5F6F3;
 }
-
 
 .logo {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-
-.logo h2 {
-  font-size: 1.25rem;
-  font-weight: 400;
-  color: var(--cream);
-}
-
-.auth-buttons {
-  display: flex;
-  gap: 10px;
-}
-
-.btn-ghost {
-  background: transparent;
-  border: 1.5px solid rgba(231,226,222,0.35);
-  padding: 7px 18px;
-  color: var(--stone);
-  font-family: 'DM Sans', sans-serif;
-  font-size: 0.85rem;
-  font-weight: 500;
-  letter-spacing: 0.03em;
-  border-radius: var(--radius);
-  cursor: pointer;
-  transition: background 0.18s, border-color 0.18s;
-}
-
-
-.btn-solid {
-  background: var(--slate);
-  border: 1.5px solid var(--slate);
-  padding: 7px 18px;
-  color: var(--white);
-  font-family: 'DM Sans', sans-serif;
-  font-size: 0.85rem;
-  font-weight: 500;
-  letter-spacing: 0.03em;
-  border-radius: var(--radius);
-  cursor: pointer;
-  transition: background 0.18s, transform 0.12s;
-}
-
-
-.content {
-  flex: 1;
-  overflow-y: auto;
-  padding: 28px 24px;
-  background: var(--cream);
-}
-
-
-.bottom-nav {
-  height: var(--footer-h);
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  background: var(--navy);
-  box-shadow: 0 -2px 12px rgba(47,58,85,0.15);
-  flex-shrink: 0;
-}
-
-
-.nav-item {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  padding: 5px 0;
-}
-
-.nav-icon {
-  font-size: 1.2rem;
-  color: var(--muted);
-}
-
-.nav-label {
-  font-size: 0.68rem;
-  color: var(--muted);
-}
-
-.nav-item.active .nav-icon,
-.nav-item.active .nav-label {
-  color: var(--stone);
+  font-size: 20px;
   font-weight: bold;
 }
 
+.auth-buttons button {
+  margin-left: 10px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.outline {
+  background: transparent;
+  border: 1px solid #E7E2DE;
+  color: #E7E2DE;
+}
+
+.filled {
+  background-color: #5C6B8A;
+  border: none;
+  color: white;
+}
+
+/* NASLOV IZNAD SLIKE */
+.hero-text {
+  background-color: #2F3A55;
+  color: white;
+  padding: 40px 80px;
+}
+
+.hero-text h1 {
+  font-size: 48px;
+  margin-bottom: 10px;
+}
+
+.hero-text p {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.cta {
+  width: 220px;
+  padding: 12px;
+  background-color: #5C6B8A;
+  border: none;
+  color: white;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+
+.info {
+  text-align: center;
+  padding: 40px;
+  background-color: #E7E2DE;
+  color: #2F3A55;
+}
+
+.info h2 {
+  margin-bottom: 10px;
+}
+
+/* BOTTOM NAV */
+.bottom-nav {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 0;
+  background-color: #2F3A55;
+}
+
+.bottom-nav button {
+  background: none;
+  border: none;
+  color: #F5F6F3;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 10px 40px;       
+  border-radius: 8px;
+  width: 100%;              
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.bottom-nav button:hover {
+  background-color: #5C6B8A;
+  color: #ffffff;
+}
+
+.bottom-nav button:active {
+  background-color: #3e4f6e;
+}
 </style>
