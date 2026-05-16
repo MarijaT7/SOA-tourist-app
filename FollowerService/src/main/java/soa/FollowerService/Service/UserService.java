@@ -26,10 +26,13 @@ public class UserService {
                     return userRepository.save(u);
                 });
 
-        // izmeniti kad budem mogla da pristupim bazi korisnika
         userRepository.findUserByCustomId(followeeId)
-                .orElseThrow(() -> new RuntimeException("Followee not found"));
-
+                .orElseGet(() -> {
+                    User drugi = new User();
+                    drugi.setUserId(followeeId);
+                    drugi.setUsername(null); // or "unknown", or leave empty
+                    return userRepository.save(drugi);
+                });
         userRepository.createFollowRelationship(followerId, followeeId);
     }
 
