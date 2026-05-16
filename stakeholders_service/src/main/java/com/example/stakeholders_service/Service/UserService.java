@@ -24,7 +24,7 @@ public class UserService {
 
     //metoda kojom admin mogu da vide sve profile korisnika osim drugih admina
     public List<AdminUserProfileDTO> getAllProfiles(Long id){
-        User user = userRepository.findById(id).orElseThrow(() -> new UserNotFoundException(id));
+        User user = userRepository.findByUserId(id).orElseThrow(() -> new UserNotFoundException(id));
         if(user.getRole() != Role.ADMIN){
             //samo admini mogu da vide sve profile odjednom
             throw new NonAdminProfileAccessException();
@@ -38,13 +38,13 @@ public class UserService {
 
     // koristi se kako bi admin video samo jedan specifican nalog
     public AdminUserProfileDTO getProfileForAdmin(Long adminId, Long userId){
-        User adminUser = userRepository.findById(adminId).orElseThrow(() -> new UserNotFoundException(adminId));
+        User adminUser = userRepository.findByUserId(adminId).orElseThrow(() -> new UserNotFoundException(adminId));
         if(adminUser.getRole() != Role.ADMIN){
             //samo admini mogu da vide druge profile
             throw new NonAdminProfileAccessException();
         }
 
-        User user = userRepository.findById(userId).orElseThrow(() -> new UserNotFoundException(userId));
+        User user = userRepository.findByUserId(userId).orElseThrow(() -> new UserNotFoundException(userId));
         if(user.getRole() == Role.ADMIN || Objects.equals(userId, adminId)){
             //admini ne mogu da gledaju svoj profil
             throw new AdminProfileAccessException();
@@ -62,13 +62,13 @@ public class UserService {
 
     //metoda kojom admini mogu da blokiraju korisnike
     public AdminUserProfileDTO blockProfile(Long adminId, Long userId){
-        User adminUser = userRepository.findById(adminId).orElseThrow(() -> new UserNotFoundException(adminId));
+        User adminUser = userRepository.findByUserId(adminId).orElseThrow(() -> new UserNotFoundException(adminId));
         if(adminUser.getRole() != Role.ADMIN){
             //samo admini mogu da blokiraju profile
             throw new NonAdminProfileBlockingException();
         }
 
-        User userToBlock = userRepository.findById(userId).orElseThrow(() -> new UserNotFoundException(userId));
+        User userToBlock = userRepository.findByUserId(userId).orElseThrow(() -> new UserNotFoundException(userId));
         if(userToBlock.getRole() == Role.ADMIN){
             //admini ne mogu da se blokiraju medjusobno, dakle samo se blokiraju obicni korisnici
             throw new AdminBlocksOtherAdminException();
@@ -95,7 +95,7 @@ public class UserService {
 
     //metoda za pregled profila korisnika
     public UserProfileDTO getProfile(Long id){
-        User user = userRepository.findById(id).orElseThrow(() -> new UserNotFoundException(id));
+        User user = userRepository.findByUserId(id).orElseThrow(() -> new UserNotFoundException(id));
         if(user.getRole() == Role.ADMIN){
             //admini ne mogu da gledaju svoj profil
             throw new AdminProfileAccessException();
@@ -116,7 +116,7 @@ public class UserService {
     //metoda za menjanje profila korisnika
     public UserProfileDTO modifyProfile(Long id, UserProfileDTO userProfileDTO){
         //trazeni korisnik
-        User user = userRepository.findById(id).orElseThrow(() -> new UserNotFoundException(id));
+        User user = userRepository.findByUserId(id).orElseThrow(() -> new UserNotFoundException(id));
         //ne dozvoljavam adminu da menja profil koji nema!
         if (user.getRole() == Role.ADMIN) {
             throw new AdminProfileAccessException();

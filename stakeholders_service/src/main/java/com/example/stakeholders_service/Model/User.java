@@ -1,40 +1,37 @@
 package com.example.stakeholders_service.Model;
-import jakarta.persistence.*;
-@Entity
-@Table(name = "users")
+
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.index.Indexed;
+import org.springframework.data.mongodb.core.mapping.Document;
+
+@Document(collection = "user")
 public class User {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private String id;
 
-    @Column(unique = true, nullable = false)
+    @Indexed(unique = true)
+    private Long userId;        // ID iz auth servisa / JWT-a
+
+    @Indexed(unique = true)
     private String username;
 
-    @Column(nullable = false)
     private String password;
 
-    @Column(unique = true, nullable = false)
+    @Indexed(unique = true)
     private String email;
 
-    @Enumerated(EnumType.STRING)
     private Role role;
 
-    @Column()
     private String firstName;
 
-    @Column()
     private String lastName;
 
-    @Column()
     private String profileImage;
 
-    @Column()
     private String biography;
 
-    @Column()
     private String motto;
 
-    @Column(nullable = false)
     private Boolean isBlocked;
 
     // konstruktori
@@ -54,8 +51,10 @@ public class User {
     }
 
     // getteri i setteri
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
+    public String getId() { return id; }
+    public void setId(String id) { this.id = id; }
+    public Long getUserId() { return userId; }
+    public void setUserId(Long userId) { this.userId = userId; }
     public String getUsername() { return username; }
     public void setUsername(String username) { this.username = username; }
     public String getPassword() { return password; }
