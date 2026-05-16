@@ -20,8 +20,26 @@ type Service struct {
 var services = map[string]Service{
 	"auth-service": {
 		Name:	"auth-service",
-		URL:	"172.17.0.1", //temp
+		URL:	"localhost",
 		Port:	8079,
+		Enabled:	true,
+	},
+	"follower-service": {
+		Name:	"follower-service",
+		URL:	"localhost",
+		Port:	8082,
+		Enabled:	true,
+	},
+	"blog-service": {
+		Name:	"blog-service",
+		URL:	"localhost",
+		Port:	5116,
+		Enabled:	true,
+	},
+	"stakeholder-service": {
+		Name:	"stakeholder-service",
+		URL:	"localhost",
+		Port:	8081,
 		Enabled:	true,
 	},
 }
