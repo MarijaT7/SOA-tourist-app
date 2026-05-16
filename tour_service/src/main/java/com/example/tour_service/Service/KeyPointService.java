@@ -32,6 +32,7 @@ public class KeyPointService {
         return keyPointRepository.save(kp);
     }
 
+    //ovo ako mi ikad budu trebale kljucne tacke za neku specificnu turu
     public List<KeyPoint> getKeyPointsForTour(Long tourId) {
         return keyPointRepository.findByTourId(tourId);
     }

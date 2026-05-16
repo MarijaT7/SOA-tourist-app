@@ -1,5 +1,4 @@
 package com.example.tour_service.Controller;
-
 import com.example.tour_service.Dto.CreateKeyPointDto;
 import com.example.tour_service.Model.KeyPoint;
 import com.example.tour_service.Model.Tour;
@@ -7,9 +6,7 @@ import com.example.tour_service.Repository.TourRepository;
 import com.example.tour_service.Service.KeyPointService;
 import com.example.tour_service.Utils.JwtUtil;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
-
 import java.util.Optional;
 
 @RestController
@@ -25,6 +22,7 @@ public class KeyPointController {
         this.tourRepository = tourRepository;
     }
 
+    //kreiranje kljucnih tacki
     @PostMapping("/create")
     public ResponseEntity<?> createKeyPoint(@RequestHeader("Authorization") String authHeader,
                                             @RequestBody CreateKeyPointDto dto){
