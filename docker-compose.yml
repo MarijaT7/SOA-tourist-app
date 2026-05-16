@@ -44,7 +44,7 @@ services:
   tour-service:
     build: tour_service/
     ports:
-      - "8082:8082"
+      - "8083:8083"
     environment:
       - SPRING_DATASOURCE_URL_TOUR=jdbc:postgresql://tour-db:5432/soa_db
       - SPRING_DATASOURCE_USERNAME_TOUR=admin1
