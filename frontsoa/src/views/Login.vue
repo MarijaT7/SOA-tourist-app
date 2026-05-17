@@ -3,7 +3,7 @@
     <div class="login-card">
       <div class="brand">
         <h1>Dobrodošli</h1>
-        <p class="subtitle">Sign in to continue</p>
+        <p class="subtitle">Prijavite se kako biste nastavili u aplikaciju</p>
       </div>
 
       <div class="form">
