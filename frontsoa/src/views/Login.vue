@@ -2,18 +2,18 @@
   <div class="login-wrapper">
     <div class="login-card">
       <div class="brand">
-        <h1>Welcome back</h1>
+        <h1>Dobrodošli</h1>
         <p class="subtitle">Sign in to continue</p>
       </div>
 
       <div class="form">
         <div class="field" :class="{ error: errors.username }">
-          <label for="username">Username</label>
+          <label for="username">Korisničko ime</label>
           <input
             id="username"
             v-model="form.username"
             type="text"
-            placeholder="Enter your username"
+            placeholder="Unesite Vaše korisničko ime"
             autocomplete="username"
             @keyup.enter="login"
           />
@@ -21,18 +21,52 @@
         </div>
 
         <div class="field" :class="{ error: errors.password }">
-          <label for="password">Password</label>
+          <label for="password">Lozinka</label>
           <div class="input-wrap">
             <input
               id="password"
               v-model="form.password"
               :type="showPassword ? 'text' : 'password'"
-              placeholder="Enter your password"
+              placeholder="Unesite Vašu lozinku"
               autocomplete="current-password"
               @keyup.enter="login"
             />
-            <button class="toggle-pw" type="button" @click="showPassword = !showPassword" tabindex="-1">
-              {{ showPassword ? 'Hide' : 'Show' }}
+            <button
+              class="toggle-pw"
+              type="button"
+              @click="showPassword = !showPassword"
+              :aria-label="showPassword ? 'Sakrij lozinku' : 'Prikaži lozinku'"
+              :title="showPassword ? 'Sakrij lozinku' : 'Prikaži lozinku'"
+              tabindex="-1"
+            >
+              <svg
+                v-if="!showPassword"
+                viewBox="-2 -2 28 28"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z" />
+                <circle cx="12" cy="12" r="3.2" />
+              </svg>
+              <svg
+                v-else
+                viewBox="-2 -2 28 28"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 4 20 20" />
+                <path d="M9.4 9.1a3.5 3.5 0 0 0 4.8 4.8" />
+                <path d="M5 7.5C3.2 9.2 2 12 2 12s3.5 6 10 6c2.1 0 3.9-.5 5.4-1.3" />
+                <path d="M14.6 6.6A9.8 9.8 0 0 0 12 6c-2.1 0-3.9.5-5.4 1.3" />
+              </svg>
             </button>
           </div>
           <span v-if="errors.password" class="error-msg">{{ errors.password }}</span>
@@ -41,7 +75,7 @@
         <p v-if="serverError" class="server-error">{{ serverError }}</p>
 
         <button class="btn-login" @click="login" :disabled="loading">
-          <span v-if="!loading">Sign In</span>
+          <span v-if="!loading">Prijava</span>
           <span v-else class="spinner"></span>
         </button>
       </div>
@@ -135,10 +169,11 @@ export default {
 }
 
 .login-wrapper {
-  min-height: 100vh;
+  min-height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 32px 16px;
   background: #0d0d0d;
   background-image:
     radial-gradient(ellipse 60% 50% at 70% 20%, rgba(255, 90, 30, 0.12) 0%, transparent 70%),
@@ -223,6 +258,10 @@ input:focus {
   border-color: #ff4d4d;
 }
 
+.field.error .input-wrap {
+  border-color: #ff4d4d;
+}
+
 .error-msg {
   font-size: 12px;
   color: #ff4d4d;
@@ -230,26 +269,56 @@ input:focus {
 
 /* Password toggle */
 .input-wrap {
-  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 6px 0 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  transition: border-color 0.2s, background 0.2s;
 }
 
 .input-wrap input {
-  padding-right: 44px;
+  flex: 1;
+  background: transparent;
+  border: none;
+  padding: 13px 8px;
+}
+
+.input-wrap input:focus {
+  background: transparent;
+}
+
+.input-wrap:focus-within {
+  border-color: #ff5a1e;
+  background: rgba(255, 90, 30, 0.05);
 }
 
 .toggle-pw {
-  position: absolute;
-  right: 12px;
-  top: 50%;
-  transform: translateY(-50%);
+  position: static;
   background: none;
   border: none;
   cursor: pointer;
   font-size: 16px;
   line-height: 1;
-  padding: 0;
+  padding: 6px;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
   opacity: 0.5;
   transition: opacity 0.15s;
+}
+
+.toggle-pw svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+  overflow: visible;
 }
 
 .toggle-pw:hover {

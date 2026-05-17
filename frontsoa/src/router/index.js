@@ -5,30 +5,46 @@ import Login from '../views/Login.vue'
 import Register from '../views/Register.vue'
 import Profile from '../views/Profile.vue'
 import Users from '../views/Users.vue'
-
-const isAuthenticated = false // ZA SAD statički
+import Tours from '../views/Tours.vue'
+import { isGuide, isLoggedIn } from '../utils/auth'
 
 const router = createRouter({
   history: createWebHistory(),
   routes: [
     { path: '/', component: Home },
-    { path: '/login', component: Login },
-    { path: '/register', component: Register },
-    { 
-      path: '/profile', 
+    { path: '/login', component: Login, meta: { guestOnly: true } },
+    { path: '/register', component: Register, meta: { guestOnly: true } },
+    {
+      path: '/profile',
       component: Profile,
-      beforeEnter: () => {
-        if (!isAuthenticated) return '/login'
-      }
+      meta: { requiresAuth: true },
     },
-    { 
-      path: '/users', 
+    {
+      path: '/users',
       component: Users,
-      beforeEnter: () => {
-        if (!isAuthenticated) return '/login'
-      }
-    }
-  ]
+      meta: { requiresAuth: true },
+    },
+    {
+      path: '/tours',
+      component: Tours,
+      meta: { requiresAuth: true, requiresGuide: true },
+    },
+  ],
+})
+
+router.beforeEach((to) => {
+  if (to.meta?.guestOnly && isLoggedIn()) {
+    return '/profile'
+  }
+
+  if (to.meta?.requiresGuide) {
+    if (!isLoggedIn()) return '/login'
+    if (!isGuide()) return '/'
+  }
+
+  if (to.meta?.requiresAuth && !isLoggedIn()) {
+    return '/login'
+  }
 })
 
 export default router
