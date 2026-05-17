@@ -1,6 +1,7 @@
 package soa.FollowerService.Controller;
 
 import org.springframework.web.bind.annotation.*;
+import soa.FollowerService.DTO.RecommendedUserDTO;
 import soa.FollowerService.Model.User;
 import soa.FollowerService.Service.UserService;
 import soa.FollowerService.Utils.JwtUtil;
@@ -32,13 +33,14 @@ public class FollowerController {
     }
 
     @GetMapping("/recommendations")
-    public List<User> recommend(@RequestHeader("Authorization") String authHeader) {
+    public List<RecommendedUserDTO> recommend(@RequestHeader("Authorization") String authHeader) {
+
 
         if (authHeader == null || !authHeader.startsWith("Bearer ")) {
             throw new RuntimeException("Missing or invalid Authorization header");
         }
 
-        String token = authHeader.substring(7);
+        String token = authHeader.replace("Bearer ", "").trim();
 
         Long userId = jwtUtil.getUserId(token);
 

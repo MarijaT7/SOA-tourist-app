@@ -27,7 +27,7 @@ public interface UserRepository extends Neo4jRepository<User, Long> {
     @Query("""
         MATCH (u:User {userId:$userId})-[:FOLLOWS]->(f)-[:FOLLOWS]->(rec)
         WHERE NOT (u)-[:FOLLOWS]->(rec) AND u <> rec
-        RETURN DISTINCT rec
+        RETURN DISTINCT rec.userId
     """)
-    List<User> recommendUsers(Long userId);
+    List<Long> recommendUserIds(Long userId);
 }
