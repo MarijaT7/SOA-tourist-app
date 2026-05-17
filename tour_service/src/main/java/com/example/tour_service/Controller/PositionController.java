@@ -11,7 +11,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/tour-executions")
+@RequestMapping("/api/positions")
 public class PositionController {
     private final PositionService positionService;
     private final JwtUtil jwtUtil;
