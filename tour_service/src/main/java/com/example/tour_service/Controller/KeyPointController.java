@@ -1,5 +1,6 @@
 package com.example.tour_service.Controller;
 import com.example.tour_service.Dto.CreateKeyPointDto;
+import com.example.tour_service.Dto.KeyPointDto;
 import com.example.tour_service.Model.KeyPoint;
 import com.example.tour_service.Model.Tour;
 import com.example.tour_service.Repository.TourRepository;
@@ -50,5 +51,23 @@ public class KeyPointController {
 
         KeyPoint kp = keyPointService.createKeyPoint(userId, dto);
         return ResponseEntity.ok(kp);
+    }
+
+    /*
+    Omogućiti crtanje ture na mapi. Tura se na mapi crta na osnovu njenih ključnih tačaka. Takođe, treba omogućiti kreiranje novih ključnih tačaka na mapi,
+    kao i izmenu ili brisanje postojećih. Proces kreiranja i izmene mora da obuhvati korak u kojem se selektuje određena pozicija na mapi koja će predstavljati
+    novu koordinatu određene ključne tačke.
+     */
+    @PutMapping("/{keyPointId}")
+    public ResponseEntity<KeyPointDto> updateKeyPoint() {
+
+        KeyPointDto keyPointDto;
+        return ResponseEntity.ok(null);
+    }
+
+    @DeleteMapping("/{keyPointId}")
+    public ResponseEntity<KeyPointDto> deleteKeyPoint() {
+        KeyPointDto keyPointDto;
+        return ResponseEntity.ok(null);
     }
 }
