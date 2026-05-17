@@ -41,7 +41,7 @@ public class SecurityConfig {
         http.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)); // nema session, samo JWT
         http.exceptionHandling(ex -> ex.authenticationEntryPoint(unauthorizedEntryPoint()));
         http.authorizeHttpRequests(auth -> auth
-                        // .requestMatchers("").permitAll() // rute koje ne treba da stite
+                        .requestMatchers("/internal/users/**").permitAll() // rute koje ne treba da stite
                         .anyRequest().authenticated()
                 );
         http.addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
