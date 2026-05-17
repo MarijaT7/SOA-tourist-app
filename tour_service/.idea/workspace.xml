@@ -5,8 +5,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="9e63f387-489e-458a-bae9-01c7cec88592" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/tour_service/Controller/ReviewController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../stakeholders_service/src/main/java/com/example/stakeholders_service/Controller/UserController.java" beforeDir="false" afterPath="$PROJECT_DIR$/../stakeholders_service/src/main/java/com/example/stakeholders_service/Controller/UserController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../stakeholders_service/src/main/java/com/example/stakeholders_service/Service/UserService.java" beforeDir="false" afterPath="$PROJECT_DIR$/../stakeholders_service/src/main/java/com/example/stakeholders_service/Service/UserService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/tour_service/Dto/TouristProfileDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/tour_service/Dto/TouristProfileDto.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/application.properties" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
