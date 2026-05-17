@@ -14,6 +14,8 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
+import com.example.stakeholders_service.Dto.AuthSyncDTO;
+
 @Service
 public class UserService {
     public final UserRepository userRepository;

@@ -18,6 +18,8 @@ type UserLogin struct {
 }
 
 type UserRegister struct{
+    Firstname   string  `json:"firstname"`
+    Lastname    string  `json:"lastname"`
 	Username	string	`json:"username" binding:"required"`
 	Password	string	`json:"password" binding:"required,min=6"`
 	PasswordC	string	`json:"password_c" binding:"required,min=6",eqfield=Password`

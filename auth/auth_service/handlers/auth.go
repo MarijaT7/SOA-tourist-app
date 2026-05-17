@@ -1,14 +1,18 @@
 package handlers
 
 import (
-	"net/http"
-	"time"
-	"database/sql"
-	"auth-service/models"
-	"auth-service/utils"
-	"github.com/gin-gonic/gin"
-	"github.com/golang-jwt/jwt/v5"
-	"auth-service/database"
+    "bytes"
+    "database/sql"
+    "encoding/json"
+    "io"
+    "log"
+    "net/http"
+    "time"
+    "auth-service/database"
+    "auth-service/models"
+    "auth-service/utils"
+    "github.com/gin-gonic/gin"
+    "github.com/golang-jwt/jwt/v5"
 )
 
 type AuthHandler struct{

@@ -13,6 +13,9 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+import com.example.stakeholders_service.Dto.AuthSyncDTO;
+import org.springframework.http.HttpStatus;
+
 @RestController
 public class UserController {
 
