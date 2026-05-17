@@ -54,6 +54,7 @@ public class UserService {
         }
 
         return new AdminUserProfileDTO(
+                user.getUserId(),
                 user.getFirstName(),
                 user.getLastName(),
                 user.getProfileImage(),
@@ -87,6 +88,7 @@ public class UserService {
         userRepository.save(userToBlock);
 
         return new AdminUserProfileDTO(
+                userToBlock.getUserId(),
                 userToBlock.getFirstName(),
                 userToBlock.getLastName(),
                 userToBlock.getProfileImage(),

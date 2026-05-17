@@ -1,5 +1,8 @@
 package com.example.tour_service.Controller;
 import com.example.tour_service.Dto.CreateKeyPointDto;
+import com.example.tour_service.Dto.KeyPointDto;
+import com.example.tour_service.Exception.NonGuideDeletingKeyPointException;
+import com.example.tour_service.Exception.NonGuideUpdatingKeyPointException;
 import com.example.tour_service.Model.KeyPoint;
 import com.example.tour_service.Model.Tour;
 import com.example.tour_service.Repository.TourRepository;
@@ -50,5 +53,31 @@ public class KeyPointController {
 
         KeyPoint kp = keyPointService.createKeyPoint(userId, dto);
         return ResponseEntity.ok(kp);
+    }
+
+    @PutMapping("/{keyPointId}")
+    public ResponseEntity<KeyPointDto> updateKeyPoint(@RequestHeader("Authorization") String authHeader, @PathVariable Long keyPointId, @RequestBody KeyPointDto modifiedKeyPoint) {
+        String token = authHeader.replace("Bearer ", "");
+        Long userId = jwtUtil.extractUserId(token);
+        String role = jwtUtil.extractRole(token);
+        if (!"guide".equalsIgnoreCase(role)) {
+            throw new NonGuideUpdatingKeyPointException();
+        }
+
+        KeyPointDto keyPointDto = keyPointService.updateKeyPoint(userId, keyPointId, modifiedKeyPoint);
+        return ResponseEntity.ok(keyPointDto);
+    }
+
+    @DeleteMapping("/{keyPointId}")
+    public ResponseEntity<KeyPointDto> deleteKeyPoint(@RequestHeader("Authorization") String authHeader, @PathVariable Long keyPointId) {
+        String token = authHeader.replace("Bearer ", "");
+        Long userId = jwtUtil.extractUserId(token);
+        String role = jwtUtil.extractRole(token);
+        if (!"guide".equalsIgnoreCase(role)) {
+            throw new NonGuideDeletingKeyPointException();
+        }
+
+        KeyPointDto keyPointDto = keyPointService.deleteKeyPoint(userId, keyPointId);
+        return ResponseEntity.ok(keyPointDto);
     }
 }
