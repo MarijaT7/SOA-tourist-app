@@ -10,6 +10,8 @@ import com.example.tour_service.Service.KeyPointService;
 import com.example.tour_service.Utils.JwtUtil;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 import java.util.Optional;
 
 @RestController
@@ -79,5 +81,15 @@ public class KeyPointController {
 
         KeyPointDto keyPointDto = keyPointService.deleteKeyPoint(userId, keyPointId);
         return ResponseEntity.ok(keyPointDto);
+    }
+
+    @GetMapping("/all/{tourId}")
+    public ResponseEntity<List<KeyPointDto>> getKeyPoints(@RequestHeader("Authorization") String authHeader, @PathVariable Long tourId) {
+        String token = authHeader.replace("Bearer ", "");
+        Long userId = jwtUtil.extractUserId(token);
+        String role = jwtUtil.extractRole(token);
+
+        List<KeyPointDto> keyPointDtos = keyPointService.getKeyPointsForTour(userId, tourId);
+        return ResponseEntity.ok(keyPointDtos);
     }
 }

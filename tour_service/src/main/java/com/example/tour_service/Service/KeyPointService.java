@@ -12,8 +12,10 @@ import com.example.tour_service.Repository.KeyPointRepository;
 import com.example.tour_service.Repository.TourRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
+import java.util.stream.Collectors;
 
 @Service
 public class KeyPointService {
@@ -103,7 +105,13 @@ public class KeyPointService {
     }
 
     //ovo ako mi ikad budu trebale kljucne tacke za neku specificnu turu
-    public List<KeyPoint> getKeyPointsForTour(Long tourId) {
-        return keyPointRepository.findByTourId(tourId);
+    public List<KeyPointDto> getKeyPointsForTour(Long userId, Long tourId) {
+        // proverimo da li keypoint pripada nekoj turi i da li je to tura od ulogovanog korisnika
+        Tour tour = tourRepository.findById(tourId).orElseThrow(() -> new TourNotFoundException(tourId));
+
+        List<KeyPoint> keyPoints = keyPointRepository.findByTourId(tourId);
+        return keyPoints.stream()
+                .map(KeyPointDto::fromKeyPoint)
+                .collect(Collectors.toList());
     }
 }

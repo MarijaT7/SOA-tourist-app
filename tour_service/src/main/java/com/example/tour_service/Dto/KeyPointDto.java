@@ -1,5 +1,7 @@
 package com.example.tour_service.Dto;
 
+import com.example.tour_service.Model.KeyPoint;
+
 public class KeyPointDto {
     private Long id;
     private Long tourId;
@@ -20,6 +22,18 @@ public class KeyPointDto {
         this.imageUrl = imageUrl;
         this.latitude = latitude;
         this.longitude = longitude;
+    }
+
+    public static KeyPointDto fromKeyPoint(KeyPoint keyPoint) {
+        return new KeyPointDto(
+                keyPoint.getId(),
+                keyPoint.getTourId(),
+                keyPoint.getName(),
+                keyPoint.getDescription(),
+                keyPoint.getImageUrl(),
+                keyPoint.getLatitude(),
+                keyPoint.getLongitude()
+        );
     }
 
     public Long getId() {
