@@ -6,7 +6,8 @@ import Register from '../views/Register.vue'
 import Profile from '../views/Profile.vue'
 import Users from '../views/Users.vue'
 import Tours from '../views/Tours.vue'
-import { isGuide, isLoggedIn } from '../utils/auth'
+import PositionSimulator from '../views/PositionSimulator.vue'
+import { isGuide, isLoggedIn, isTourist } from '../utils/auth'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -29,6 +30,11 @@ const router = createRouter({
       component: Tours,
       meta: { requiresAuth: true, requiresGuide: true },
     },
+    {
+      path: '/simulator',
+      component: PositionSimulator,
+      meta: { requiresAuth: true, requiresTourist: true },
+    },
   ],
 })
 
@@ -40,6 +46,11 @@ router.beforeEach((to) => {
   if (to.meta?.requiresGuide) {
     if (!isLoggedIn()) return '/login'
     if (!isGuide()) return '/'
+  }
+
+  if (to.meta?.requiresTourist) {
+    if (!isLoggedIn()) return '/login'
+    if (!isTourist()) return '/'
   }
 
   if (to.meta?.requiresAuth && !isLoggedIn()) {

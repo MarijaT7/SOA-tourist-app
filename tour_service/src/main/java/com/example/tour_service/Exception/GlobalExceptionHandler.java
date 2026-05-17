@@ -37,23 +37,23 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.FORBIDDEN).body(ex.getMessage());
     }
 
-    @ExceptionHandler(TourExecutionNotFoundException.class)
-    public ResponseEntity<String> handleTourExecutionNotFound(TourExecutionNotFoundException ex) {
+    @ExceptionHandler(PositionNotFoundException.class)
+    public ResponseEntity<String> handleTourExecutionNotFound(PositionNotFoundException ex) {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ex.getMessage());
     }
 
-    @ExceptionHandler(TouristCanNotSeeOthersTourExecutionsException.class)
-    public ResponseEntity<String> handleTouristCanNoSeeOthersTourExecutions(TouristCanNotSeeOthersTourExecutionsException ex) {
+    @ExceptionHandler(TouristCanNotSeeOthersPositionsException.class)
+    public ResponseEntity<String> handleTouristCanNoSeeOthersTourExecutions(TouristCanNotSeeOthersPositionsException ex) {
         return ResponseEntity.status(HttpStatus.FORBIDDEN).body(ex.getMessage());
     }
 
-    @ExceptionHandler(NonTouristExecutesTourException.class)
-    public ResponseEntity<String> handleNonTouristExecutesTour(NonTouristExecutesTourException ex) {
+    @ExceptionHandler(NonTouristPositionException.class)
+    public ResponseEntity<String> handleNonTouristExecutesTour(NonTouristPositionException ex) {
         return ResponseEntity.status(HttpStatus.FORBIDDEN).body(ex.getMessage());
     }
 
-    @ExceptionHandler(TouristCanNotUpdateOthersTourExecutionsException.class)
-    public ResponseEntity<String> handleTouristCanNotUpdateOtherTourExecutions(TouristCanNotUpdateOthersTourExecutionsException ex) {
+    @ExceptionHandler(TouristCanNotUpdateOthersPositionsException.class)
+    public ResponseEntity<String> handleTouristCanNotUpdateOtherTourExecutions(TouristCanNotUpdateOthersPositionsException ex) {
         return ResponseEntity.status(HttpStatus.FORBIDDEN).body(ex.getMessage());
     }
 }

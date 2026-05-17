@@ -1,4 +1,5 @@
 const TOKEN_KEY = 'bearer_token';
+const POSITION_KEY_PREFIX = 'tour_execution_id_';
 
 const decodeBase64Url = (value) => {
   if (!value) return '';
@@ -27,7 +28,12 @@ export const parseJwt = (token) => {
 
 export const getToken = () => sessionStorage.getItem(TOKEN_KEY);
 
-export const clearToken = () => sessionStorage.removeItem(TOKEN_KEY);
+export const clearToken = () => {
+  sessionStorage.removeItem(TOKEN_KEY);
+  Object.keys(sessionStorage)
+    .filter((key) => key.startsWith(POSITION_KEY_PREFIX))
+    .forEach((key) => sessionStorage.removeItem(key));
+};
 
 export const getUserRoles = (token = getToken()) => {
   const payload = parseJwt(token);
@@ -47,6 +53,8 @@ export const isLoggedIn = () => Boolean(getToken());
 
 export const isGuide = () => getUserRoles().includes('guide');
 
+export const isTourist = () => getUserRoles().includes('tourist');
+
 export const getAuthState = () => {
   const token = getToken();
   const roles = getUserRoles(token);
@@ -56,6 +64,7 @@ export const getAuthState = () => {
     roles,
     isLoggedIn: Boolean(token),
     isGuide: roles.includes('guide'),
+    isTourist: roles.includes('tourist'),
   };
 };
 

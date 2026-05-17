@@ -1,25 +1,35 @@
 package com.example.tour_service.Dto;
 
-public class CreateTourExecutionDto {
-    private Long tourId;
+public class PositionDto {
+    private Long id;
+    private Long touristId;
     private Double currentLongitude;
     private Double currentLatitude;
 
-    public CreateTourExecutionDto() {
+    public PositionDto() {
     }
 
-    public CreateTourExecutionDto(Long tourId, Double currentLongitude, Double currentLatitude) {
-        this.tourId = tourId;
+    public PositionDto(Long id, Long touristId, Double currentLongitude, Double currentLatitude) {
+        this.id = id;
+        this.touristId = touristId;
         this.currentLongitude = currentLongitude;
         this.currentLatitude = currentLatitude;
     }
 
-    public Long getTourId() {
-        return tourId;
+    public Long getId() {
+        return id;
     }
 
-    public void setTourId(Long tourId) {
-        this.tourId = tourId;
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public Long getTouristId() {
+        return touristId;
+    }
+
+    public void setTouristId(Long touristId) {
+        this.touristId = touristId;
     }
 
     public Double getCurrentLongitude() {

@@ -30,9 +30,8 @@ CREATE TABLE IF NOT EXISTS key_point (
     longitude DOUBLE PRECISION NOT NULL
     );
 
-CREATE TABLE IF NOT EXISTS tour_execution (
+CREATE TABLE IF NOT EXISTS position (
     id BIGSERIAL PRIMARY KEY,
-    tour_id BIGINT NOT NULL REFERENCES tour(id) ON DELETE CASCADE,
     tourist_id BIGINT NOT NULL,
     current_latitude DOUBLE PRECISION,
     current_longitude DOUBLE PRECISION
