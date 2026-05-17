@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+<<<<<<< HEAD:.idea/modules.xml
+      <module fileurl="file://$PROJECT_DIR$/.idea/SOA-tourist-app.iml" filepath="$PROJECT_DIR$/.idea/SOA-tourist-app.iml" />
+=======
+      <module fileurl="file://$PROJECT_DIR$/.idea/api_gateway.iml" filepath="$PROJECT_DIR$/.idea/api_gateway.iml" />
+>>>>>>> 26401d47c225a8393b9391f7fbbff61d515c9513:api_gateway/.idea/modules.xml
+    </modules>
+  </component>
+</project>
