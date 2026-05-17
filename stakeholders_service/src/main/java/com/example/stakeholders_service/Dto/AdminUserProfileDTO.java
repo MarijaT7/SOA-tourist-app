@@ -3,6 +3,7 @@ package com.example.stakeholders_service.Dto;
 import com.example.stakeholders_service.Model.User;
 
 public class AdminUserProfileDTO {
+    private Long userId;
     private String firstName;
     private String lastName;
     private String profileImage;
@@ -11,7 +12,8 @@ public class AdminUserProfileDTO {
     private Boolean isBlocked;
 
     //konstruktor
-    public AdminUserProfileDTO(String firstName, String lastName, String profileImage, String biography, String motto, Boolean isBlocked){
+    public AdminUserProfileDTO(Long userId, String firstName, String lastName, String profileImage, String biography, String motto, Boolean isBlocked){
+        this.userId = userId;
         this.firstName = firstName;
         this.lastName = lastName;
         this.profileImage = profileImage;
@@ -23,6 +25,7 @@ public class AdminUserProfileDTO {
     //korisna metoda
     public static AdminUserProfileDTO fromUser(User user) {
         return new AdminUserProfileDTO(
+                user.getUserId(),
                 user.getFirstName(),
                 user.getLastName(),
                 user.getProfileImage(),
@@ -33,6 +36,15 @@ public class AdminUserProfileDTO {
     }
 
     //seteri i geteri
+
+    public Long getUserId() {
+        return userId;
+    }
+
+    public void setUserId(Long userId) {
+        this.userId = userId;
+    }
+
     public String getFirstName() { return firstName; }
     public void setFirstName(String firstName) { this.firstName = firstName; }
     public String getLastName() { return lastName; }
@@ -43,6 +55,10 @@ public class AdminUserProfileDTO {
     public void setBiography(String biography) { this.biography = biography; }
     public String getMotto() { return motto; }
     public void setMotto(String motto) { this.motto = motto; }
-    public Boolean isBlocked() { return isBlocked; }
-    public void setBlocked(boolean blocked) { isBlocked = blocked; }
+    public Boolean getBlocked() {
+        return isBlocked;
+    }
+    public void setBlocked(Boolean blocked) {
+        isBlocked = blocked;
+    }
 }

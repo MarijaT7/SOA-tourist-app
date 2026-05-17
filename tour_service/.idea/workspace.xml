@@ -4,11 +4,24 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="9e63f387-489e-458a-bae9-01c7cec88592" name="Changes" comment="" />
+    <list default="true" id="9e63f387-489e-458a-bae9-01c7cec88592" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/tour_service/Dto/KeyPointDto.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../stakeholders_service/src/main/java/com/example/stakeholders_service/Dto/AdminUserProfileDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/../stakeholders_service/src/main/java/com/example/stakeholders_service/Dto/AdminUserProfileDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../stakeholders_service/src/main/java/com/example/stakeholders_service/Service/UserService.java" beforeDir="false" afterPath="$PROJECT_DIR$/../stakeholders_service/src/main/java/com/example/stakeholders_service/Service/UserService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/tour_service/Controller/KeyPointController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/tour_service/Controller/KeyPointController.java" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+      </list>
+    </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
@@ -28,21 +41,21 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Maven.tour_service [clean].executor": "Run",
-    "RunOnceActivity.OpenProjectViewOnStart": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "git-widget-placeholder": "dev",
-    "kotlin-language-version-configured": "true",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Maven.tour_service [clean].executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;dev&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager">
     <configuration name="TourServiceApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
       <module name="tour_service" />
@@ -70,6 +83,7 @@
       <workItem from="1778874506673" duration="2791000" />
       <workItem from="1778948953860" duration="6000" />
       <workItem from="1778948976929" duration="109000" />
+      <workItem from="1779011909867" duration="2025000" />
     </task>
     <servers />
   </component>
