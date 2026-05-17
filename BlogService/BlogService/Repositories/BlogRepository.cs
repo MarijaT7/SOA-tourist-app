@@ -30,6 +30,10 @@ namespace BlogService.Repositories
         public void Update(BlogPost blog){
             dbContext.BlogPosts.Update(blog);
             dbContext.SaveChanges();
-        }  
+        }
+        public List<BlogPost> GetByUserId(int userId)
+        {
+            return dbContext.BlogPosts.Where(p => p.UserId == userId).ToList();
+        }
     }
 }

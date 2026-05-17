@@ -1,4 +1,46 @@
 services:
+
+  api-gateway:
+    build: api_gateway/
+    ports:
+      - "8078:8078"
+    depends_on:
+      auth-service:
+        condition: service_started
+      blog-service:
+        condition: service_started
+      stakeholder-service:
+        condition: service_started
+      tour-service:
+        condition: service_started
+      follower-service:
+        condition: service_started
+      
+  
+  neo4j:
+    image: neo4j:5
+    container_name: neo4j
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    environment:
+      NEO4J_AUTH: neo4j/testtest
+    volumes:
+      - neo4j_data:/data
+
+  follower-service:
+    build: FollowerService/
+    container_name: follower-service
+    ports:
+      - "8082:8082"
+    environment:
+      SPRING_NEO4J_URI: bolt://neo4j:7687
+      SPRING_NEO4J_AUTHENTICATION_USERNAME: neo4j
+      SPRING_NEO4J_AUTHENTICATION_PASSWORD: testtest
+      JWT_SECRET: your-secure-secret-key-which-is-so-lovely
+    depends_on:
+      - neo4j 
+
   auth-service:
     build: auth/
     ports:
@@ -34,12 +76,40 @@ services:
     ports:
       - "8081:8081"
     environment:
-      - SPRING_DATASOURCE_URL=jdbc:postgresql://stakeholder-db:5432/soa_db
-      - SPRING_DATASOURCE_USERNAME=admin1
-      - SPRING_DATASOURCE_PASSWORD=admin
+      - SPRING_DATA_MONGODB_URI=mongodb://admin1:admin@stakeholder-db:27017/soa_db?authSource=admin
     depends_on:
       stakeholder-db:
         condition: service_healthy
+  
+  tour-service:
+    build: tour_service/
+    ports:
+      - "8083:8083"
+    environment:
+      - SPRING_DATASOURCE_URL_TOUR=jdbc:postgresql://tour-db:5432/soa_db
+      - SPRING_DATASOURCE_USERNAME_TOUR=admin1
+      - SPRING_DATASOURCE_PASSWORD_TOUR=admin
+    depends_on:
+      tour-db:
+        condition: service_healthy
+
+  tour-db:
+    image: postgres:16-alpine
+    environment:
+      - POSTGRES_USER=admin1
+      - POSTGRES_PASSWORD=admin
+      - POSTGRES_DB=soa_db
+    volumes:
+      - tour-pgdata:/var/lib/postgresql/data
+      - ./tour_service/src/main/resources/data.sql:/docker-entrypoint-initdb.d/data.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin1 -d soa_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    ports:
+      - "5436:5432"
 
   auth-db:
     image: postgres:16-alpine
@@ -77,25 +147,45 @@ services:
       - "5433:5432"
 
   stakeholder-db:
-    image: postgres:16-alpine
+    image: mongo:7
     environment:
-      - POSTGRES_USER=admin1
-      - POSTGRES_PASSWORD=admin
-      - POSTGRES_DB=soa_db
+      MONGO_INITDB_ROOT_USERNAME: admin1
+      MONGO_INITDB_ROOT_PASSWORD: admin
+      MONGO_INITDB_DATABASE: soa_db
     volumes:
-      - stakeholder-pgdata:/var/lib/postgresql/data
-      - ./stakeholders_service/src/main/resources/data.sql:/docker-entrypoint-initdb.d/data.sql
+      - mongo_store:/data/db
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U admin1 -d soa_db"]
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
       interval: 5s
       timeout: 5s
       retries: 10
       start_period: 30s
     ports:
-      - "5435:5432"
+      - "27017:27017"
+
+  mongo-express:
+    image: mongo-express
+    environment:
+      # hostname of mongo databse
+      - ME_CONFIG_MONGODB_SERVER=stakeholder-db
+      - ME_CONFIG_MONGODB_ADMINUSERNAME=admin1
+      - ME_CONFIG_MONGODB_ADMINPASSWORD=admin
+      - ME_CONFIG_BASICAUTH_USERNAME=admin1
+      - ME_CONFIG_BASICAUTH_PASSWORD=admin
+      - ME_CONFIG_MONGODB_URL=mongodb://admin1:admin@stakeholder-db:27017/soa_db?authSource=admin
+    depends_on:
+      stakeholder-db:
+        condition: service_healthy
+    ports:
+      - "8084:8081"
+    volumes:
+      - mongo_express_data:/data/db
 
 volumes:
+  neo4j_data:
   auth-pgdata:
   blog-pgdata:
   stakeholder-pgdata:
-
+  tour-pgdata:
+  mongo_store:
+  mongo_express_data:

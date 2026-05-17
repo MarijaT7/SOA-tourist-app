@@ -1,6 +1,7 @@
 package com.example.stakeholders_service.Controller;
 
 import com.example.stakeholders_service.Dto.AdminUserProfileDTO;
+import com.example.stakeholders_service.Dto.InternalUserProfileDTO;
 import com.example.stakeholders_service.Dto.UserProfileDTO;
 import com.example.stakeholders_service.Service.UserService;
 import com.example.stakeholders_service.Utils.JwtUtil;
@@ -12,8 +13,10 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+import com.example.stakeholders_service.Dto.AuthSyncDTO;
+import org.springframework.http.HttpStatus;
+
 @RestController
-@RequestMapping("/api/users")
 public class UserController {
 
     private final UserService userService;
@@ -26,7 +29,7 @@ public class UserController {
     }
 
     // 2. Pregledanje svih naloga od strane admina
-    @GetMapping("/all")
+    @GetMapping("/api/users/all")
     public ResponseEntity<List<AdminUserProfileDTO>> getAllProfiles(@RequestHeader("Authorization") String authHeader ) {
         String token = authHeader.replace("Bearer ", " ");
         Long userId = jwtUtil.extractUserId(token);
@@ -34,7 +37,7 @@ public class UserController {
         return ResponseEntity.ok(profiles);
     }
 
-    @GetMapping("/all/{userId}")
+    @GetMapping("/api/users/all/{userId}")
     public ResponseEntity<AdminUserProfileDTO> getAllProfiles(@RequestHeader("Authorization") String authHeader, @PathVariable Long userId) {
         String token = authHeader.replace("Bearer ", " ");
         Long adminId = jwtUtil.extractUserId(token);
@@ -43,8 +46,8 @@ public class UserController {
     }
 
     // 3. Blokiranje korisnika od strane admina
-    @PatchMapping("/block/{userId}")
-    public ResponseEntity<AdminUserProfileDTO> blockProfile(@RequestHeader("Authorization") String authHeader, @PathVariable Long userId){
+    @PatchMapping("/api/users/block/{userId}")
+    public ResponseEntity<AdminUserProfileDTO> blockProfile(@RequestHeader("Authorization") String authHeader, @PathVariable Long userId) {
         String token = authHeader.replace("Bearer ", " ");
         Long adminId = jwtUtil.extractUserId(token);
         AdminUserProfileDTO updatedProfile = userService.blockProfile(adminId, userId);
@@ -52,7 +55,7 @@ public class UserController {
     }
 
     // 4. Prikaz sopstvenog profila
-    @GetMapping("/profile")
+    @GetMapping("/api/users/profile")
     public ResponseEntity<UserProfileDTO> getProfile( @RequestHeader("Authorization") String authHeader ) {
         String token = authHeader.replace("Bearer ", " ");
         Long userId = jwtUtil.extractUserId(token);
@@ -61,11 +64,33 @@ public class UserController {
     }
 
     // 5. Izmena profila
-    @PatchMapping("/profile")
-    public ResponseEntity<UserProfileDTO> modifyProfile(@RequestHeader("Authorization") String authHeader , @RequestBody UserProfileDTO userProfileDTO){
+    @PatchMapping("/api/users/profile")
+    public ResponseEntity<UserProfileDTO> modifyProfile(@RequestHeader("Authorization") String authHeader, @RequestBody UserProfileDTO userProfileDTO) {
         String token = authHeader.replace("Bearer ", " ");
         Long userId = jwtUtil.extractUserId(token);
         UserProfileDTO updatedProfile = userService.modifyProfile(userId, userProfileDTO);
         return ResponseEntity.ok(updatedProfile);
+    }
+
+    // DODATAK: Prikaz svih turista iz baze
+    @GetMapping("/internal/users/tourists")
+    public ResponseEntity<List<InternalUserProfileDTO>> getTourists(@RequestHeader("Authorization") String authHeader) {
+        String token = authHeader.replace("Bearer ", " ");
+        Long userId = jwtUtil.extractUserId(token);
+        List<InternalUserProfileDTO> profiles = userService.getTouristsProfiles(userId);
+        return ResponseEntity.ok(profiles);
+    }
+
+    // DODATAK: Prikaz odredjenog turiste po id
+    @GetMapping("/internal/users/tourists/{touristId}")
+    public ResponseEntity<InternalUserProfileDTO> getTouristsProfile(@PathVariable Long touristId) {
+        InternalUserProfileDTO profile = userService.getTouristsProfileInternal(touristId);
+        return ResponseEntity.ok(profile);
+    }
+
+    @PostMapping("/api/users/internal/create")
+    public ResponseEntity<Void> createUserFromAuth(@RequestBody AuthSyncDTO dto) {
+        userService.createFromAuth(dto);
+        return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 }

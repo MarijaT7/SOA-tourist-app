@@ -1,14 +1,18 @@
 package handlers
 
 import (
-	"net/http"
-	"time"
-	"database/sql"
-	"auth-service/models"
-	"auth-service/utils"
-	"github.com/gin-gonic/gin"
-	"github.com/golang-jwt/jwt/v5"
-	"auth-service/database"
+    "bytes"
+    "database/sql"
+    "encoding/json"
+    "io"
+    "log"
+    "net/http"
+    "time"
+    "auth-service/database"
+    "auth-service/models"
+    "auth-service/utils"
+    "github.com/gin-gonic/gin"
+    "github.com/golang-jwt/jwt/v5"
 )
 
 type AuthHandler struct{
@@ -45,13 +49,13 @@ func (h *AuthHandler) Register(c *gin.Context) {
 	var exists bool
 	err := h.db.DB.QueryRow("SELECT EXISTS(SELECT 1 FROM users WHERE username = $1)", user.Username).Scan(&exists)
 	if err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": "Database error"})
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Database error, username already in use"})
 		return
 	}
 
 	err = h.db.DB.QueryRow("SELECT EXISTS(SELECT 1 FROM users WHERE email = $1)", user.Email).Scan(&exists)
 	if err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": "Database error"})
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Database error, email already in use"})
 		return
 	}
 
@@ -75,6 +79,33 @@ func (h *AuthHandler) Register(c *gin.Context) {
 		return
 	}
 
+    stakeholderPayload := map[string]interface{}{
+        "firstname":  user.Firstname,
+        "lastname":   user.Lastname,
+        "username":   user.Username,
+        "email":      user.Email,
+        "password":   hashedPassword,
+        "role":       user.Role,
+        "isBlocked":  false,
+    }
+
+    body, _ := json.Marshal(stakeholderPayload)
+    resp, err := http.Post(
+        "http://stakeholder-service:8081/api/users/internal/create",
+        "application/json",
+        bytes.NewBuffer(body),
+    )
+
+    if err != nil || resp.StatusCode != http.StatusCreated {
+        tx.Rollback()
+        c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to sync with stakeholder service, rolling back"})
+        return
+    }
+
+    log.Printf("Stakeholder response status: %d", resp.StatusCode)
+    bodyBytes, _ := io.ReadAll(resp.Body)
+    log.Printf("Stakeholder response body: %s", string(bodyBytes))
+
 	if err = tx.Commit(); err != nil{
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Transaction failed to commit"})
 		return
@@ -94,7 +125,7 @@ func (h *AuthHandler) Login(c *gin.Context){
 	}
 
 	var user models.User
-	err := h.db.DB.QueryRow(`SELECT id, username, password FROM users WHERE username = $1`, login.Username).Scan(&user.ID, &user.Username, &user.Password)
+	err := h.db.DB.QueryRow(`SELECT id, username, password, role FROM users WHERE username = $1`, login.Username).Scan(&user.ID, &user.Username, &user.Password, &user.Role)
 
 	if err == sql.ErrNoRows{
 		c.JSON(http.StatusUnauthorized, gin.H{"error": "Invalid credentials"})
@@ -115,6 +146,7 @@ func (h *AuthHandler) Login(c *gin.Context){
 	claims := jwt.MapClaims{
 		"user_id" : user.ID,
 		"username": user.Username,
+        "role": user.Role,
     "iss": "AuthService",
 		"iat": now.Unix(),
 		"exp": now.Add(h.tokenExpiration).Unix(),
