@@ -83,10 +83,8 @@ public class UserController {
 
     // DODATAK: Prikaz odredjenog turiste po id
     @GetMapping("/internal/users/tourists/{touristId}")
-    public ResponseEntity<InternalUserProfileDTO> getTouristsProfile(@RequestHeader("Authorization") String authHeader, @PathVariable Long touristId) {
-        String token = authHeader.replace("Bearer ", " ");
-        Long userId = jwtUtil.extractUserId(token);
-        InternalUserProfileDTO profile = userService.getTouristsProfile(userId, touristId);
+    public ResponseEntity<InternalUserProfileDTO> getTouristsProfile(@PathVariable Long touristId) {
+        InternalUserProfileDTO profile = userService.getTouristsProfileInternal(touristId);
         return ResponseEntity.ok(profile);
     }
 

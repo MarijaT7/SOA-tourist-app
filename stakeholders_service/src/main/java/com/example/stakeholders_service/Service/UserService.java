@@ -202,4 +202,10 @@ public class UserService {
         user.setBlocked(dto.getIsBlocked() != null ? dto.getIsBlocked() : false);
         userRepository.save(user);
     }
+
+    public InternalUserProfileDTO getTouristsProfileInternal(Long touristId) {
+        User user = userRepository.findByUserId(touristId)
+                .orElseThrow(() -> new UserNotFoundException(touristId));
+        return InternalUserProfileDTO.fromUser(user);
+    }
 }
