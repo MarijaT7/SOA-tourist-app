@@ -186,4 +186,16 @@ public class UserService {
                 user.getMotto()
         );
     }
+
+    public void createFromAuth(AuthSyncDTO dto) {
+        User user = new User();
+        user.setUsername(dto.getUsername());
+        user.setEmail(dto.getEmail());
+        user.setPassword(dto.getPassword());
+        user.setFirstName(dto.getFirstname());
+        user.setLastName(dto.getLastname());
+        user.setRole(Role.valueOf(dto.getRole().toUpperCase()));
+        user.setBlocked(dto.getIsBlocked() != null ? dto.getIsBlocked() : false);
+        userRepository.save(user);
+    }
 }

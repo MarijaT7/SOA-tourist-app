@@ -86,4 +86,10 @@ public class UserController {
         InternalUserProfileDTO profile = userService.getTouristsProfile(userId, touristId);
         return ResponseEntity.ok(profile);
     }
+
+    @PostMapping("/api/users/internal/create")
+    public ResponseEntity<Void> createUserFromAuth(@RequestBody AuthSyncDTO dto) {
+        userService.createFromAuth(dto);
+        return ResponseEntity.status(HttpStatus.CREATED).build();
+    }
 }

@@ -75,6 +75,33 @@ func (h *AuthHandler) Register(c *gin.Context) {
 		return
 	}
 
+    stakeholderPayload := map[string]interface{}{
+        "firstname":  user.Firstname,
+        "lastname":   user.Lastname,
+        "username":   user.Username,
+        "email":      user.Email,
+        "password":   hashedPassword,
+        "role":       user.Role,
+        "isBlocked":  false,
+    }
+
+    body, _ := json.Marshal(stakeholderPayload)
+    resp, err := http.Post(
+        "http://stakeholder-service:8081/api/users/internal/create",
+        "application/json",
+        bytes.NewBuffer(body),
+    )
+
+    log.Printf("Stakeholder response status: %d", resp.StatusCode)
+    bodyBytes, _ := io.ReadAll(resp.Body)
+    log.Printf("Stakeholder response body: %s", string(bodyBytes))
+
+    if err != nil || resp.StatusCode != http.StatusCreated {
+        tx.Rollback()
+        c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to sync with stakeholder service, rolling back"})
+        return
+    }
+
 	if err = tx.Commit(); err != nil{
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Transaction failed to commit"})
 		return
