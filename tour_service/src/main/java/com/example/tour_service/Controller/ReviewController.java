@@ -26,7 +26,7 @@ public class ReviewController {
             @RequestHeader("Authorization") String authHeader,
             @PathVariable Long tourId,
             @RequestBody CreateReviewDto dto) {
-
+        System.out.println("=== CONTROLLER REACHED ===");
         String token = authHeader.substring(7);
         Long userId = jwtUtil.extractUserId(token);
         String role = jwtUtil.extractRole(token);
@@ -49,7 +49,7 @@ public class ReviewController {
     public ResponseEntity<?> getReviews(
             @RequestHeader("Authorization") String authHeader,
             @PathVariable Long tourId) {
-
+        System.out.println("=== CONTROLLER REACHED ===");
         try {
             List<ReviewResponseDto> reviews = reviewService.getReviewsForTour(tourId);
             return ResponseEntity.ok(reviews);
