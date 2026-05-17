@@ -1,16 +1,24 @@
 package soa.FollowerService.Service;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
+import soa.FollowerService.DTO.RecommendedUserDTO;
 import soa.FollowerService.Model.User;
 import soa.FollowerService.Repository.UserRepository;
 
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
 import java.util.List;
 
 @Service
 public class UserService {
 
     private final UserRepository userRepository;
+    private final HttpClient httpClient = HttpClient.newHttpClient();
+    private final ObjectMapper objectMapper = new ObjectMapper();
 
     public UserService(UserRepository userRepository){
         this.userRepository=userRepository;
@@ -35,7 +43,26 @@ public class UserService {
                 });
         userRepository.createFollowRelationship(followerId, followeeId);
     }
+    private RecommendedUserDTO fetchUserProfile(Long userId) {
+        try {
+            HttpRequest request = HttpRequest.newBuilder()
+                    .uri(URI.create("http://stakeholder-service:8081/internal/users/tourists/" + userId))
+                    .GET()
+                    .build();
 
+            HttpResponse<String> response =
+                    httpClient.send(request, HttpResponse.BodyHandlers.ofString());
+
+            if (response.statusCode() != 200) {
+                throw new RuntimeException("Failed to fetch profile");
+            }
+
+            return objectMapper.readValue(response.body(), RecommendedUserDTO.class);
+
+        } catch (Exception e) {
+            throw new RuntimeException("Error calling stakeholder service: " + e.getMessage());
+        }
+    }
     public boolean isFollowing(Long followerId, Long followeeId) {
         return userRepository.findUserByCustomId(followerId).isPresent() &&
                 userRepository.findFollowing(followerId)
@@ -43,7 +70,24 @@ public class UserService {
                         .anyMatch(u -> u.getUserId().equals(followeeId));
     }
 
-    public List<User> recommend(Long userId) {
-        return userRepository.recommendUsers(userId);
+    public List<RecommendedUserDTO> recommend(Long userId) {
+        return userRepository.recommendUsers(userId)
+                .stream()
+                .map(user -> {
+                    RecommendedUserDTO profile = fetchUserProfile(user.getUserId());
+
+                    RecommendedUserDTO dto = new RecommendedUserDTO();
+                    dto.setUserId(user.getUserId());
+                    dto.setUsername(user.getUsername());
+
+                    dto.setFirstName(profile.getFirstName());
+                    dto.setLastName(profile.getLastName());
+                    dto.setProfileImage(profile.getProfileImage());
+                    dto.setBiography(profile.getBiography());
+                    dto.setMotto(profile.getMotto());
+
+                    return dto;
+                })
+                .toList();
     }
 }
