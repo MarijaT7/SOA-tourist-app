@@ -71,15 +71,15 @@ public class UserService {
     }
 
     public List<RecommendedUserDTO> recommend(Long userId) {
-        return userRepository.recommendUsers(userId)
+        return userRepository.recommendUserIds(userId)
                 .stream()
-                .map(user -> {
-                    RecommendedUserDTO profile = fetchUserProfile(user.getUserId());
+                .filter(id -> id != null)
+                .map(id -> {
+                    RecommendedUserDTO profile = fetchUserProfile(id);
 
                     RecommendedUserDTO dto = new RecommendedUserDTO();
-                    dto.setUserId(user.getUserId());
-                    dto.setUsername(user.getUsername());
-
+                    dto.setUserId(id);
+                    dto.setUsername(profile.getUsername());
                     dto.setFirstName(profile.getFirstName());
                     dto.setLastName(profile.getLastName());
                     dto.setProfileImage(profile.getProfileImage());

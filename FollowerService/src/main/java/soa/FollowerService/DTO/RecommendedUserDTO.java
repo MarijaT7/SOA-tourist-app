@@ -1,9 +1,16 @@
 package soa.FollowerService.DTO;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class RecommendedUserDTO {
     private Long userId;
+
+    @JsonProperty("userName")
     private String username;
 
+    
     private String firstName;
     private String lastName;
     private String profileImage;
@@ -65,4 +72,5 @@ public class RecommendedUserDTO {
     public void setMotto(String motto) {
         this.motto = motto;
     }
+
 }
