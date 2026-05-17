@@ -80,15 +80,23 @@ func SetupRouting(router *mux.Router, services map[string]Service) *mux.Router{
 }
 
 func proxy(w http.ResponseWriter, r *http.Request, target *url.URL) {
-	p := httputil.NewSingleHostReverseProxy(target)
+    p := httputil.NewSingleHostReverseProxy(target)
     p.Director = func(req *http.Request) {
         req.URL.Scheme = target.Scheme
         req.URL.Host = target.Host
         req.URL.Path = target.Path
         req.Host = target.Host
     }
+    p.ModifyResponse = func(resp *http.Response) error {
+        resp.Header.Del("Access-Control-Allow-Origin")
+        resp.Header.Del("Access-Control-Allow-Methods")
+        resp.Header.Del("Access-Control-Allow-Headers")
+        resp.Header.Del("Access-Control-Allow-Credentials")
+        return nil
+    }
     p.ServeHTTP(w, r)
 }
+
 
 func main(){
 	router := mux.NewRouter()
@@ -97,7 +105,7 @@ func main(){
 	SetupRouting(rc, services)
 
 	c := cors.New(cors.Options{
-		AllowedOrigins:	[]string{"http://localhost:5173"},
+		AllowedOrigins:	[]string{"*"},
 		AllowedMethods:	[]string{"GET", "POST", "PUT", "DELETE", "OPTIONS"},
 		AllowedHeaders:	[]string{"X-Requested-With", "Content-Type", "Authorization"},
 		ExposedHeaders:	[]string{"Content-Length"},

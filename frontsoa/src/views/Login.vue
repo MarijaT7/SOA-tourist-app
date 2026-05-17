@@ -113,8 +113,7 @@ export default {
         // Emit event so parent / router can react
         this.$emit('login-success', token);
 
-        // If using Vue Router, uncomment the line below:
-        // this.$router.push('/dashboard');
+        this.$router.push('/');
 
       } catch (err) {
         this.serverError = 'Network error — is the server running?';
