@@ -1,4 +1,22 @@
 services:
+
+  api-gateway:
+    build: api_gateway/
+    ports:
+      - "8078:8078"
+    depends_on:
+      auth-service:
+        condition: service_started
+      blog-service:
+        condition: service_started
+      stakeholder-service:
+        condition: service_started
+      tour-service:
+        condition: service_started
+      follower-service:
+        condition: service_started
+      
+  
   neo4j:
     image: neo4j:5
     container_name: neo4j
