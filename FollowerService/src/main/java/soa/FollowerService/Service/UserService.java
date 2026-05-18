@@ -38,7 +38,7 @@ public class UserService {
                 .orElseGet(() -> {
                     User drugi = new User();
                     drugi.setUserId(followeeId);
-                    drugi.setUsername(null); // or "unknown", or leave empty
+                    drugi.setUsername(null);
                     return userRepository.save(drugi);
                 });
         userRepository.createFollowRelationship(followerId, followeeId);
