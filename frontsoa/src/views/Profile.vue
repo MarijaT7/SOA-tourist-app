@@ -149,7 +149,7 @@ onMounted(() => {
           <div class="profile-grid">
             <div class="detail-item">
               <span class="detail-label">Korisničko ime</span>
-              <p class="detail-value">@{{ profile.username || '—' }}</p>
+              <p class="detail-value">{{ profile.username || '—' }}</p>
             </div>
 
             <div class="detail-item">
