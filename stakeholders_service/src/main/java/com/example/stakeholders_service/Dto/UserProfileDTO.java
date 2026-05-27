@@ -9,14 +9,21 @@ public class UserProfileDTO {
     private String profileImage;
     private String biography;
     private String motto;
+    private String username;
+    private String email;
 
-    //konstruktor
-    public UserProfileDTO(String firstName, String lastName, String profileImage, String biography, String motto){
+    //konstruktori
+    public UserProfileDTO() {
+    }
+
+    public UserProfileDTO(String firstName, String lastName, String profileImage, String biography, String motto, String username, String email) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.profileImage = profileImage;
         this.biography = biography;
         this.motto = motto;
+        this.username = username;
+        this.email = email;
     }
 
     //seteri i geteri
@@ -30,4 +37,20 @@ public class UserProfileDTO {
     public void setBiography(String biography) { this.biography = biography; }
     public String getMotto() { return motto; }
     public void setMotto(String motto) { this.motto = motto; }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
 }

@@ -41,6 +41,21 @@ const keypointsError = ref('')
 const selectedKeypoint = ref(null)
 const isCreateOpen = ref(false)
 const isEditOpen = ref(false)
+const isCreateTourOpen = ref(false)
+
+const tagInput = ref('')
+
+const createTourForm = ref({
+  title: '',
+  description: '',
+  difficulty: 'EASY',
+  tags: [],
+})
+
+const createTourError = ref('')
+const createTourSaving = ref(false)
+
+const difficulties = ['EASY', 'MEDIUM', 'HARD']
 const mode = ref('create')
 const isPickingLocation = ref(false)
 const hasPickedLocation = ref(false)
@@ -486,6 +501,112 @@ const deleteKeypoint = async () => {
   }
 }
 
+const addTag = () => {
+  const tag = tagInput.value.trim()
+
+  if (tag && !createTourForm.value.tags.includes(tag)) {
+    createTourForm.value.tags.push(tag)
+    tagInput.value = ''
+  }
+}
+
+const removeTag = (index) => {
+  createTourForm.value.tags.splice(index, 1)
+}
+
+const handleTagInputKeydown = (event) => {
+  if (event.key === 'Enter') {
+    event.preventDefault()
+    addTag()
+  }
+}
+
+const openCreateTourDialog = () => {
+  isCreateTourOpen.value = true
+
+  createTourForm.value = {
+    title: '',
+    description: '',
+    difficulty: 'EASY',
+    tags: [],
+  }
+
+  createTourError.value = ''
+  tagInput.value = ''
+}
+
+const closeCreateTourDialog = () => {
+  isCreateTourOpen.value = false
+
+  createTourForm.value = {
+    title: '',
+    description: '',
+    difficulty: 'EASY',
+    tags: [],
+  }
+
+  createTourError.value = ''
+  tagInput.value = ''
+}
+
+const validateCreateTourForm = () => {
+  if (!createTourForm.value.title.trim()) {
+    createTourError.value = 'Naslov ture je obavezan.'
+    return false
+  }
+
+  if (!createTourForm.value.description.trim()) {
+    createTourError.value = 'Opis ture je obavezan.'
+    return false
+  }
+
+  if (createTourForm.value.tags.length === 0) {
+    createTourError.value = 'Dodaj bar jedan tag.'
+    return false
+  }
+
+  return true
+}
+
+const submitCreateTour = async (event) => {
+  event.preventDefault()
+
+  createTourError.value = ''
+
+  if (!validateCreateTourForm()) return
+
+  createTourSaving.value = true
+
+  try {
+    const response = await fetch(`${baseUrl}/tour-service/api/tours/create`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        ...getAuthHeader(),
+      },
+      body: JSON.stringify(createTourForm.value),
+    })
+
+    if (!response.ok) {
+      const data = await response.json().catch(() => ({}))
+
+      createTourError.value =
+        data.message || `Greška pri kreiranju (${response.status})`
+
+      return
+    }
+
+    await fetchTours()
+
+    closeCreateTourDialog()
+  } catch (error) {
+    createTourError.value =
+      'Mrežna greška - server nije dostupan.'
+  } finally {
+    createTourSaving.value = false
+  }
+}
+
 onMounted(async () => {
   await nextTick()
   initMap()
@@ -511,6 +632,11 @@ onBeforeUnmount(() => {
       <div>
         <h1>Moje ture</h1>
         <p>Izaberi turu i upravljaj ključnim tačkama na mapi.</p>
+      </div>
+      <div>
+        <button class="btn solid" @click="openCreateTourDialog">
+        + Kreiraj novu turu
+        </button>
       </div>
     </header>
 
@@ -668,6 +794,136 @@ onBeforeUnmount(() => {
       </div>
     </div>
   </div>
+  <div
+  v-if="isCreateTourOpen"
+  class="modal-overlay"
+  @click="closeCreateTourDialog"
+>
+  <div class="modal" @click.stop>
+    <div class="modal-header">
+      <h2>Kreiraj novu turu</h2>
+
+      <button
+        class="modal-close"
+        @click="closeCreateTourDialog"
+      >
+        ×
+      </button>
+    </div>
+
+    <div
+      v-if="createTourError"
+      class="alert alert-error"
+    >
+      {{ createTourError }}
+    </div>
+
+    <form class="form" @submit.prevent="submitCreateTour">
+      <div class="field">
+        <label>Naslov ture *</label>
+
+        <input
+          v-model="createTourForm.title"
+          type="text"
+          placeholder="npr. Obilazak Beograda"
+          required
+        />
+      </div>
+
+      <div class="field">
+        <label>Opis ture *</label>
+
+        <textarea
+          v-model="createTourForm.description"
+          rows="5"
+          placeholder="Detaljno opišite turu..."
+          required
+        ></textarea>
+      </div>
+
+      <div class="field">
+        <label>Težina ture *</label>
+
+        <select
+          v-model="createTourForm.difficulty"
+          required
+        >
+          <option
+            v-for="diff in difficulties"
+            :key="diff"
+            :value="diff"
+          >
+            {{ formatDifficulty(diff) }}
+          </option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Tagovi *</label>
+
+        <div class="tag-input-group">
+          <input
+            v-model="tagInput"
+            type="text"
+            placeholder="Unesite tag"
+            @keydown="handleTagInputKeydown"
+          />
+
+          <button
+            type="button"
+            class="btn btn-tag"
+            @click="addTag"
+          >
+            Dodaj
+          </button>
+        </div>
+
+        <div
+          v-if="createTourForm.tags.length > 0"
+          class="tags-display"
+        >
+          <div
+            v-for="(tag, index) in createTourForm.tags"
+            :key="index"
+            class="tag-badge"
+          >
+            <span>{{ tag }}</span>
+
+            <button
+              type="button"
+              class="tag-remove"
+              @click="removeTag(index)"
+            >
+              ×
+            </button>
+          </div>
+        </div>
+
+        <div v-else class="tags-empty">
+          Nema dodatih tagova
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button
+          type="button"
+          class="btn ghost"
+          @click="closeCreateTourDialog"
+        >
+          Otkaži
+        </button>
+
+        <button
+          type="submit"
+          class="btn solid"
+          :disabled="createTourSaving"
+        >
+          {{ createTourSaving ? 'Kreiram...' : 'Kreiraj turu' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
 </template>
 
 <style scoped>
@@ -1107,4 +1363,122 @@ textarea:focus {
     align-items: flex-start;
   }
 }
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: grid;
+  place-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+}
+
+.modal {
+  width: min(520px, 92vw);
+  background: #111;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 24px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.modal-close {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  color: var(--accent);
+}
+
+.alert {
+  padding: 10px 12px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  font-size: 13px;
+}
+
+.alert-error {
+  background: rgba(255, 77, 77, 0.12);
+  border: 1px solid rgba(255, 77, 77, 0.25);
+  color: #ffb3b3;
+}
+
+.tag-input-group {
+  display: flex;
+  gap: 8px;
+}
+
+.tag-input-group input {
+  flex: 1;
+}
+
+.btn-tag {
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.tags-display {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.tag-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255, 90, 30, 0.14);
+  border: 1px solid rgba(255, 90, 30, 0.28);
+  font-size: 12px;
+  color: #ffb3a3;
+}
+
+.tag-remove {
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.tags-empty {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.modal-actions .btn {
+  flex: 1;
+}
+
 </style>

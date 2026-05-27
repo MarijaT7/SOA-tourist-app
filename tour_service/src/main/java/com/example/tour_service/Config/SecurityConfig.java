@@ -38,7 +38,6 @@ public class SecurityConfig {
                 .anyRequest().authenticated()
         );
         http.addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
-        // http.cors(cors -> cors.configure(http));
         return http.build();
     }
 }
