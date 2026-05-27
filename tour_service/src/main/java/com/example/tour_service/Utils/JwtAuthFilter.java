@@ -5,6 +5,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
@@ -41,14 +42,17 @@ public class JwtAuthFilter extends OncePerRequestFilter {
 
         try {
             boolean isValid = jwtUtil.isTokenValid(token);
+
             System.out.println("Token valid: " + isValid);
 
             if (isValid) {
                 Long userId = jwtUtil.extractUserId(token);
+                String role= jwtUtil.extractRole(token);
                 System.out.println("User ID extracted: " + userId);
 
                 UsernamePasswordAuthenticationToken authentication =
-                        new UsernamePasswordAuthenticationToken(userId, null, List.of());
+                        new UsernamePasswordAuthenticationToken(userId, null, List.of(new SimpleGrantedAuthority("ROLE_" + role.toUpperCase()))
+                        );
                 SecurityContextHolder.getContext().setAuthentication(authentication);
                 System.out.println("Authentication set in SecurityContext");
             }
