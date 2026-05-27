@@ -4,7 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e2b21c26-79b6-4a01-88ce-a3bb2c4d82a2" name="Changes" comment="" />
+    <list default="true" id="e2b21c26-79b6-4a01-88ce-a3bb2c4d82a2" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/FollowerService/src/main/java/soa/FollowerService/Service/UserService.java" beforeDir="false" afterPath="$PROJECT_DIR$/FollowerService/src/main/java/soa/FollowerService/Service/UserService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/stakeholders_service/src/main/java/com/example/stakeholders_service/Controller/UserController.java" beforeDir="false" afterPath="$PROJECT_DIR$/stakeholders_service/src/main/java/com/example/stakeholders_service/Controller/UserController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/stakeholders_service/src/main/java/com/example/stakeholders_service/Service/UserService.java" beforeDir="false" afterPath="$PROJECT_DIR$/stakeholders_service/src/main/java/com/example/stakeholders_service/Service/UserService.java" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -44,7 +49,7 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "Spring Boot.StakeholdersServiceApplication.executor": "Run",
-    "git-widget-placeholder": "dev",
+    "git-widget-placeholder": "teodorakt3",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "/home/wartoffe/Desktop/projects/SOA-tourist-app/tour_service",
     "node.js.detected.package.eslint": "true",
@@ -67,7 +72,7 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="jdk-21.0.1-openjdk-21.0.1-4caba194b151-23eed401" />
+        <option value="jdk-17.0.10-corretto-17.0.10-4caba194b151-5cd809f4" />
       </set>
     </attachedChunks>
   </component>

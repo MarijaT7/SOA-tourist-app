@@ -93,4 +93,10 @@ public class UserController {
         userService.createFromAuth(dto);
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
+
+    @GetMapping("/internal/users/username/{userId}")
+    public ResponseEntity<String> getUsername(@PathVariable Long userId) {
+        String username = userService.getUsernameById(userId);
+        return ResponseEntity.ok(username);
+    }
 }
