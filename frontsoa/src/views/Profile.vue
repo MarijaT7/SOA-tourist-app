@@ -26,7 +26,10 @@ const fetchProfile = async () => {
 
   try {
     const response = await fetch(`${baseUrl}/stakeholder-service/api/users/profile`, {
-      headers: getAuthHeader(),
+      headers: {
+        'Content-Type': 'application/json',
+        ...getAuthHeader(),
+      }
     })
 
     if (!response.ok) {

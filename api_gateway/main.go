@@ -60,7 +60,7 @@ func SetupRouting(router *mux.Router, services map[string]Service) *mux.Router{
 		path := "/" + service.Name + "/{everything:.*}"
         svc := service
 
-		router.Path(path).Methods("GET", "POST", "PUT", "DELETE", "OPTIONS").HandlerFunc(func(w http.ResponseWriter, r *http.Request){
+		router.Path(path).Methods("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS").HandlerFunc(func(w http.ResponseWriter, r *http.Request){
 			vars := mux.Vars(r)
 			tail := vars["everything"]
 
@@ -106,7 +106,7 @@ func main(){
 
 	c := cors.New(cors.Options{
 		AllowedOrigins:	[]string{"*"},
-		AllowedMethods:	[]string{"GET", "POST", "PUT", "DELETE", "OPTIONS"},
+		AllowedMethods:	[]string{"GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"},
 		AllowedHeaders:	[]string{"X-Requested-With", "Content-Type", "Authorization"},
 		ExposedHeaders:	[]string{"Content-Length"},
 		MaxAge:	43200, //12h

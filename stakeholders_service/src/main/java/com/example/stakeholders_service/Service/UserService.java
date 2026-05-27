@@ -114,7 +114,9 @@ public class UserService {
                 user.getLastName(),
                 user.getProfileImage(),
                 user.getBiography(),
-                user.getMotto()
+                user.getMotto(),
+                user.getUsername(),
+                user.getEmail()
         );
     }
 
@@ -156,7 +158,9 @@ public class UserService {
                 user.getLastName(),
                 user.getProfileImage(),
                 user.getBiography(),
-                user.getMotto()
+                user.getMotto(),
+                user.getUsername(),
+                user.getEmail()
         );
     }
 
