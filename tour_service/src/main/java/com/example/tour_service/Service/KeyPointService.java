@@ -10,6 +10,7 @@ import com.example.tour_service.Model.KeyPoint;
 import com.example.tour_service.Model.Tour;
 import com.example.tour_service.Repository.KeyPointRepository;
 import com.example.tour_service.Repository.TourRepository;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 
 import java.util.Collection;
@@ -22,10 +23,13 @@ public class KeyPointService {
 
     private final KeyPointRepository keyPointRepository;
     private final TourRepository tourRepository;
+    private  final  TourService tourService;
 
-    public KeyPointService(KeyPointRepository keyPointRepository, TourRepository tourRepository){
+
+    public KeyPointService(KeyPointRepository keyPointRepository, TourRepository tourRepository, @Lazy TourService tourService){
         this.keyPointRepository = keyPointRepository;
         this.tourRepository = tourRepository;
+        this.tourService=tourService;
     }
 
     public KeyPoint createKeyPoint(Long userId, CreateKeyPointDto dto) {
@@ -37,7 +41,15 @@ public class KeyPointService {
         kp.setLatitude(dto.getLatitude());
         kp.setLongitude(dto.getLongitude());
 
-        return keyPointRepository.save(kp);
+        KeyPoint saved= keyPointRepository.save(kp);
+        //cuvam duzinu ture posle svake tacke
+
+        long count= keyPointRepository.countByTourId(dto.getTourId());
+        if (count>=2){
+            tourService.recalculateTourLength(dto.getTourId());
+        }
+
+        return saved;
     }
 
     public KeyPointDto updateKeyPoint(Long userId, Long keyPointId, KeyPointDto modifiedKeyPoint) {

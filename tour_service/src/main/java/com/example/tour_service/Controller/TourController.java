@@ -1,6 +1,7 @@
 package com.example.tour_service.Controller;
 
 import com.example.tour_service.Dto.CreateTourDto;
+import com.example.tour_service.Dto.TourPreviewDto;
 import com.example.tour_service.Model.Tour;
 import com.example.tour_service.Service.TourService;
 import com.example.tour_service.Utils.JwtUtil;
@@ -43,6 +44,53 @@ public class TourController {
             return ResponseEntity.status(403).body("Samo vodiči mogu da pregledaju svoje ture.");
         }
         List<Tour> tours = tourService.getMyTours(userId);
+        return ResponseEntity.ok(tours);
+    }
+
+    @PutMapping("/{tourId}/publish")
+    public ResponseEntity<?> publishTour(@RequestHeader("Authorization") String authHeader,
+                                         @PathVariable Long tourId) {
+        String token = authHeader.substring(7);
+        Long userId = jwtUtil.extractUserId(token);
+        String role = jwtUtil.extractRole(token);
+        if (!"guide".equalsIgnoreCase(role)) {
+            return ResponseEntity.status(403).body("Samo vodiči mogu da objavljuju ture.");
+        }
+        Tour published = tourService.publishTour(userId, tourId);
+        return ResponseEntity.ok(published);
+    }
+    @PutMapping("/{tourId}/archive")
+    public ResponseEntity<?> archiveTour(@RequestHeader("Authorization") String authHeader,
+                                         @PathVariable Long tourId) {
+        String token = authHeader.substring(7);
+        Long userId = jwtUtil.extractUserId(token);
+        String role = jwtUtil.extractRole(token);
+        if (!"guide".equalsIgnoreCase(role)) {
+            return ResponseEntity.status(403).body("Samo vodiči mogu da arhiviraju ture.");
+        }
+        Tour archived = tourService.archiveTour(userId, tourId);
+        return ResponseEntity.ok(archived);
+    }
+    @PutMapping("/{tourId}/reactivate")
+    public ResponseEntity<?> reactivateTour(@RequestHeader("Authorization") String authHeader,
+                                            @PathVariable Long tourId) {
+        String token = authHeader.substring(7);
+        Long userId = jwtUtil.extractUserId(token);
+        String role = jwtUtil.extractRole(token);
+        if (!"guide".equalsIgnoreCase(role)) {
+            return ResponseEntity.status(403).body("Samo vodiči mogu da reaktiviraju ture.");
+        }
+        Tour reactivated = tourService.reactivateTour(userId, tourId);
+        return ResponseEntity.ok(reactivated);
+    }
+    @GetMapping("/published")
+    public ResponseEntity<?> getPublishedTours(@RequestHeader("Authorization") String authHeader) {
+        String token = authHeader.substring(7);
+        String role = jwtUtil.extractRole(token);
+        if (!"tourist".equalsIgnoreCase(role)) {
+            return ResponseEntity.status(403).body("Ovaj endpoint je namenjen turistima.");
+        }
+        List<TourPreviewDto> tours = tourService.getPublishedToursForTourist();
         return ResponseEntity.ok(tours);
     }
 }
