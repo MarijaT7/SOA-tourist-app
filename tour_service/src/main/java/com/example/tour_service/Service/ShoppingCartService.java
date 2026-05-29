@@ -32,7 +32,7 @@ public class ShoppingCartService {
     private final TourPurchaseTokenRepository tokenRepository;
     private final TourRepository tourRepository;
 
-    private static final java.lang.String JWT_SECRET = "your-secure-secret-key-which-is-so-lovely";
+    private static final java.lang.String JWT_SECRET = "your-secure-secret-key-which-is-so-lovely-this-secret-key-was-to-short-i-hope-now-its-not";
     private static final long TOKEN_EXPIRATION_DAYS = 365;
 
     public ShoppingCartService(ShoppingCartRepository shoppingCartRepository,

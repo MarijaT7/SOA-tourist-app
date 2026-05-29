@@ -44,6 +44,7 @@ public class TourService {
         tour.setPrice(0.0);
         tour.setCreatedAt(LocalDateTime.now());
         //moram da dodam
+        tour.setPrice(createTourDto.getPrice());
         tour.setLengthInKm(0.0);
 
         //obrada tagova mora na sledeci nacin
