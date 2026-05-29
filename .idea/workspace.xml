@@ -44,9 +44,9 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "Spring Boot.StakeholdersServiceApplication.executor": "Run",
-    "git-widget-placeholder": "dev",
+    "git-widget-placeholder": "teodorakt3",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/home/wartoffe/Desktop/projects/SOA-tourist-app/tour_service",
+    "last_opened_file_path": "D:/My Documents/GitHub/pr/SOA-tourist-app/tour_service",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -67,7 +67,7 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="jdk-21.0.1-openjdk-21.0.1-4caba194b151-23eed401" />
+        <option value="jdk-17.0.10-corretto-17.0.10-4caba194b151-5cd809f4" />
       </set>
     </attachedChunks>
   </component>

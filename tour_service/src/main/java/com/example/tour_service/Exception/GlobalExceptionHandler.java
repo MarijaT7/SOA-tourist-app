@@ -11,6 +11,10 @@ public class GlobalExceptionHandler {
     public ResponseEntity<String> handleNonGuideUpdatingKeyPoint(NonGuideUpdatingKeyPointException ex) {
         return ResponseEntity.status(HttpStatus.FORBIDDEN).body(ex.getMessage());
     }
+    @ExceptionHandler(TourPublishValidationException.class)
+    public ResponseEntity<String> handleTourNotValid(TourPublishValidationException ex){
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(ex.getMessage());
+    }
 
     @ExceptionHandler(KeyPointNotFoundException.class)
     public ResponseEntity<String> handleKeyPointNotFound(KeyPointNotFoundException ex) {
