@@ -6,7 +6,6 @@ import com.example.tour_service.Model.Tour;
 import com.example.tour_service.Service.TourService;
 import com.example.tour_service.Utils.JwtUtil;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -32,7 +31,7 @@ public class TourController {
             return ResponseEntity.status(403).body("Samo vodiči mogu da kreiraju ture.");
         }
         Optional<Tour> tour = tourService.createTour(userId, role, createTourDto);
-        return ResponseEntity.ok(tour);
+        return ResponseEntity.ok(tour.get());
     }
 
     @GetMapping("/getMyTours")
@@ -91,6 +90,18 @@ public class TourController {
             return ResponseEntity.status(403).body("Ovaj endpoint je namenjen turistima.");
         }
         List<TourPreviewDto> tours = tourService.getPublishedToursForTourist();
+        return ResponseEntity.ok(tours);
+    }
+
+    @GetMapping("/purchasedTours")
+    public ResponseEntity<?> getPurchasedTours(@RequestHeader("Authorization") String authHeader) {
+        String token = authHeader.substring(7);
+        Long userId = jwtUtil.extractUserId(token);
+        String role = jwtUtil.extractRole(token);
+        if (!"tourist".equalsIgnoreCase(role)) {
+            return ResponseEntity.status(403).body("Samo turisti mogu da vide svoje kupljene ture!");
+        }
+        List<Tour> tours = tourService.getPurchasedTours(userId);
         return ResponseEntity.ok(tours);
     }
 }

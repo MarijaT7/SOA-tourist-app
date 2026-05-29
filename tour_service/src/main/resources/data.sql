@@ -65,3 +65,24 @@ CREATE TABLE IF NOT EXISTS tour_purchase_tokens (
     used BOOLEAN DEFAULT FALSE,
     used_at TIMESTAMP
     );
+
+CREATE TABLE IF NOT EXISTS tour_execution (
+    id BIGSERIAL PRIMARY KEY,
+    tourist_id BIGINT NOT NULL,
+    tour_id BIGINT NOT NULL REFERENCES tour(id) ON DELETE CASCADE,
+    status VARCHAR(50) NOT NULL DEFAULT 'ACTIVE',
+    start_date_time TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    last_activity_date_time TIMESTAMP,
+    completion_date_time TIMESTAMP,
+    abandonment_date_time TIMESTAMP,
+    position_id BIGINT UNIQUE REFERENCES position(id) ON DELETE SET NULL
+    );
+
+CREATE TABLE IF NOT EXISTS completed_key_point (
+    id BIGSERIAL PRIMARY KEY,
+    tour_execution_id BIGINT NOT NULL REFERENCES tour_execution(id) ON DELETE CASCADE,
+    key_point_id BIGINT NOT NULL REFERENCES key_point(id) ON DELETE CASCADE,
+    completion_date_time TIMESTAMP NOT NULL,
+    UNIQUE (tour_execution_id, key_point_id)
+    );
+

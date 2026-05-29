@@ -7,6 +7,7 @@ import Profile from '../views/Profile.vue'
 import Users from '../views/Users.vue'
 import Tours from '../views/Tours.vue'
 import PositionSimulator from '../views/PositionSimulator.vue'
+import PurchasedTours from '../views/PurchasedTours.vue'
 import { isGuide, isLoggedIn, isTourist } from '../utils/auth'
 
 const router = createRouter({
@@ -33,6 +34,11 @@ const router = createRouter({
     {
       path: '/simulator',
       component: PositionSimulator,
+      meta: { requiresAuth: true, requiresTourist: true },
+    },
+    {
+      path: '/my-tours',
+      component: PurchasedTours,
       meta: { requiresAuth: true, requiresTourist: true },
     },
   ],

@@ -9,7 +9,7 @@ public interface TourPurchaseTokenRepository extends JpaRepository<TourPurchaseT
 
     Optional<TourPurchaseToken> findByToken(String token);
 
-    List<TourPurchaseToken> findByTouristIdAndTourId(Long touristId, Long tourId);
+    Optional<TourPurchaseToken> findByTouristIdAndTourId(Long touristId, Long tourId);
 
     boolean existsByTouristIdAndTourId(Long touristId, Long tourId);
 }

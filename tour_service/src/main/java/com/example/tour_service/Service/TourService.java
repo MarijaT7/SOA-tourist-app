@@ -1,19 +1,14 @@
 package com.example.tour_service.Service;
 
-import com.example.tour_service.Dto.CreateTourDto;
-import com.example.tour_service.Dto.KeyPointDto;
-import com.example.tour_service.Dto.TourDurationDto;
-import com.example.tour_service.Dto.TourPreviewDto;
+import com.example.tour_service.Dto.*;
 import com.example.tour_service.Enum.Status;
 import com.example.tour_service.Exception.TourNotFoundException;
 import com.example.tour_service.Exception.TourPublishValidationException;
 import com.example.tour_service.Model.KeyPoint;
 import com.example.tour_service.Model.Tag;
 import com.example.tour_service.Model.Tour;
-import com.example.tour_service.Repository.KeyPointRepository;
-import com.example.tour_service.Repository.TagRepository;
-import com.example.tour_service.Repository.TourDurationRepository;
-import com.example.tour_service.Repository.TourRepository;
+import com.example.tour_service.Model.TourPurchaseToken;
+import com.example.tour_service.Repository.*;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -26,12 +21,14 @@ public class TourService {
     private final TagRepository tagRepository;
     private final KeyPointRepository keyPointRepository;
     private  final TourDurationRepository tourDurationRepository;
+    private final TourPurchaseTokenRepository tourPurchaseTokenRepository;
 
-    public TourService(TourRepository tourRepository, TagRepository tagRepository, KeyPointRepository keyPointRepository, TourDurationRepository tourDurationRepository){
+    public TourService(TourRepository tourRepository, TagRepository tagRepository, KeyPointRepository keyPointRepository, TourDurationRepository tourDurationRepository, TourPurchaseTokenRepository tourPurchaseTokenRepository){
         this.tourRepository = tourRepository;
         this.tagRepository = tagRepository;
         this.keyPointRepository=keyPointRepository;
         this.tourDurationRepository=tourDurationRepository;
+        this.tourPurchaseTokenRepository = tourPurchaseTokenRepository;
     }
 
     public Optional<Tour> createTour(Long userId, String role, CreateTourDto createTourDto){
@@ -218,4 +215,9 @@ public class TourService {
         }).collect(Collectors.toList());
     }
 
+    public List<Tour> getPurchasedTours(Long userId) {
+        List<TourPurchaseToken> tokenPurchases = tourPurchaseTokenRepository.findByTouristId(userId);
+        List<Long> tourIds = tokenPurchases.stream().map(TourPurchaseToken::getTourId).toList();
+        return tourRepository.findAllById(tourIds);
+    }
 }
