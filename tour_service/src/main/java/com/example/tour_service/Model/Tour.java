@@ -45,8 +45,16 @@ public class Tour {
     @Column
     private LocalDateTime createdAt;
 
-    public Tour() {}
+    @Column
+    private LocalDateTime publishedAt;
 
+    @Column
+    private LocalDateTime archivedAt;
+
+    @Column
+    private Double lengthInKm;
+    public Tour() {}
+/*
     public Tour(Long authorId, String title, String description, Difficulty difficulty, Set<Tag> tags, Status status, Double price, LocalDateTime createdAt){
         this.authorId = authorId;
         this.title = title;
@@ -56,6 +64,21 @@ public class Tour {
         this.status = status;
         this.price = price;
         this.createdAt = createdAt;
+    }
+*/
+    public Tour(Long id, Long authorId, String title, String description, Difficulty difficulty, Set<Tag> tags, Status status, Double price, LocalDateTime createdAt, LocalDateTime publishedAt, LocalDateTime archivedAt, Double lengthInKm) {
+        Id = id;
+        this.authorId = authorId;
+        this.title = title;
+        this.description = description;
+        this.difficulty = difficulty;
+        this.tags = tags;
+        this.status = status;
+        this.price = price;
+        this.createdAt = createdAt;
+        this.publishedAt = publishedAt;
+        this.archivedAt = archivedAt;
+        this.lengthInKm = lengthInKm;
     }
 
     public Long getId() {
@@ -128,5 +151,29 @@ public class Tour {
 
     public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
+    }
+
+    public LocalDateTime getPublishedAt() {
+        return publishedAt;
+    }
+
+    public void setPublishedAt(LocalDateTime publishedAt) {
+        this.publishedAt = publishedAt;
+    }
+
+    public LocalDateTime getArchivedAt() {
+        return archivedAt;
+    }
+
+    public void setArchivedAt(LocalDateTime archivedAt) {
+        this.archivedAt = archivedAt;
+    }
+
+    public Double getLengthInKm() {
+        return lengthInKm;
+    }
+
+    public void setLengthInKm(Double lengthInKm) {
+        this.lengthInKm = lengthInKm;
     }
 }

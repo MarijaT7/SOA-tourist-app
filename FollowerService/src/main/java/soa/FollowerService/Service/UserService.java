@@ -36,9 +36,10 @@ public class UserService {
 
         userRepository.findUserByCustomId(followeeId)
                 .orElseGet(() -> {
+                    String foloweeUsername= fetchUsername(followeeId);
                     User drugi = new User();
                     drugi.setUserId(followeeId);
-                    drugi.setUsername(null);
+                    drugi.setUsername(foloweeUsername);
                     return userRepository.save(drugi);
                 });
         userRepository.createFollowRelationship(followerId, followeeId);
@@ -89,5 +90,25 @@ public class UserService {
                     return dto;
                 })
                 .toList();
+    }
+    private String fetchUsername(Long userId) {
+        try {
+            HttpRequest request = HttpRequest.newBuilder()
+                    .uri(URI.create("http://stakeholder-service:8081/internal/users/username/" + userId))
+                    .GET()
+                    .build();
+
+            HttpResponse<String> response =
+                    httpClient.send(request, HttpResponse.BodyHandlers.ofString());
+
+            if (response.statusCode() != 200) {
+                throw new RuntimeException("Failed to fetch username");
+            }
+
+            return response.body();
+
+        } catch (Exception e) {
+            throw new RuntimeException("Error calling stakeholder service: " + e.getMessage());
+        }
     }
 }

@@ -208,4 +208,10 @@ public class UserService {
                 .orElseThrow(() -> new UserNotFoundException(touristId));
         return InternalUserProfileDTO.fromUser(user);
     }
+
+    public String getUsernameById(Long userId){
+        User user= userRepository.findByUserId(userId).orElseThrow(() -> new UserNotFoundException(userId));
+
+        return user.getUsername();
+    }
 }
