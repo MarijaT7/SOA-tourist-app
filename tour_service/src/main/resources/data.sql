@@ -36,3 +36,32 @@ CREATE TABLE IF NOT EXISTS position (
     current_latitude DOUBLE PRECISION,
     current_longitude DOUBLE PRECISION
     );
+
+
+CREATE TABLE IF NOT EXISTS shopping_carts (
+    id BIGSERIAL PRIMARY KEY,
+    tourist_id BIGINT NOT NULL,
+    total_price DOUBLE PRECISION DEFAULT 0,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+    );
+
+CREATE TABLE IF NOT EXISTS order_items (
+    id BIGSERIAL PRIMARY KEY,
+    shopping_cart_id BIGINT NOT NULL REFERENCES shopping_carts(id) ON DELETE CASCADE,
+    tour_id BIGINT NOT NULL,
+    tour_name VARCHAR(255) NOT NULL,
+    price DOUBLE PRECISION DEFAULT 0
+    );
+
+CREATE TABLE IF NOT EXISTS tour_purchase_tokens (
+    id BIGSERIAL PRIMARY KEY,
+    tourist_id BIGINT NOT NULL,
+    tour_id BIGINT NOT NULL,
+    token TEXT NOT NULL,
+    tour_name VARCHAR(255) NOT NULL,
+    price DOUBLE PRECISION NOT NULL,
+    purchased_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    used BOOLEAN DEFAULT FALSE,
+    used_at TIMESTAMP
+    );

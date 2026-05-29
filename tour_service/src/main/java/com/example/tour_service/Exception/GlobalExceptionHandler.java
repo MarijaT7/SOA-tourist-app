@@ -60,4 +60,25 @@ public class GlobalExceptionHandler {
     public ResponseEntity<String> handleTouristCanNotUpdateOtherTourExecutions(TouristCanNotUpdateOthersPositionsException ex) {
         return ResponseEntity.status(HttpStatus.FORBIDDEN).body(ex.getMessage());
     }
+
+    @ExceptionHandler(TourNotPublished.class)
+    public ResponseEntity<String> handleTourNotPublished(TourNotPublished ex) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ex.getMessage());
+    }
+
+    @ExceptionHandler(TourAlreadyInCart.class)
+    public ResponseEntity<String> handleTourAlreadyInCart(TourAlreadyInCart ex) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ex.getMessage());
+    }
+
+    @ExceptionHandler(CartIsEmptyException.class)
+    public ResponseEntity<String> handleCartIsEmptyException(CartIsEmptyException ex) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ex.getMessage());
+    }
+
+    @ExceptionHandler(TourNotAvailbleException.class)
+    public ResponseEntity<String> handleTourNotAvailbleException(TourNotAvailbleException ex) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ex.getMessage());
+    }
+
 }
