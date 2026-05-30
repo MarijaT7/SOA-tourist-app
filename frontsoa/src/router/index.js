@@ -9,6 +9,7 @@ import Tours from '../views/Tours.vue'
 import PositionSimulator from '../views/PositionSimulator.vue'
 import PurchasedTours from '../views/PurchasedTours.vue'
 import { isGuide, isLoggedIn, isTourist } from '../utils/auth'
+import TourExecution from '../views/TourExecution.vue'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -37,8 +38,13 @@ const router = createRouter({
       meta: { requiresAuth: true, requiresTourist: true },
     },
     {
-      path: '/my-tours',
+      path: '/purchased-tours',
       component: PurchasedTours,
+      meta: { requiresAuth: true, requiresTourist: true },
+    },
+    {
+      path: '/tour-execution/:tourId',
+      component: TourExecution,
       meta: { requiresAuth: true, requiresTourist: true },
     },
   ],

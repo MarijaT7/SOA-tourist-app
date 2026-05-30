@@ -32,7 +32,7 @@ const logout = () => {
           <RouterLink class="nav-link" to="/">Početna</RouterLink>
           <RouterLink v-if="authState.isLoggedIn" class="nav-link" to="/users">Preporučeni</RouterLink>
           <RouterLink v-if="authState.isGuide" class="nav-link" to="/tours">Ture</RouterLink>
-          <RouterLink v-if="authState.isTourist" class="nav-link" to="/my-tours">Moje ture</RouterLink>
+          <RouterLink v-if="authState.isTourist" class="nav-link" to="/purchased-tours">Kupljene ture</RouterLink>
           <RouterLink v-if="authState.isTourist" class="nav-link" to="/simulator">Simulator</RouterLink>
         </nav>
       </div>

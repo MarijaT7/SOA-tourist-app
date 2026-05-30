@@ -39,7 +39,7 @@ public class TourExecution {
     @JoinColumn(name = "position_id")
     private Position position;
 
-    @OneToMany(mappedBy = "tourExecution", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "tourExecution", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<CompletedKeyPoint> completedKeyPoints = new ArrayList<>();
 
     public TourExecution() {

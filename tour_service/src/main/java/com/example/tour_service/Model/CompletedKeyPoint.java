@@ -1,5 +1,6 @@
 package com.example.tour_service.Model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Entity;
 import jakarta.persistence.*;
 
@@ -17,7 +18,8 @@ public class CompletedKeyPoint {
     @Column(nullable = false)
     private LocalDateTime completionDateTime;
 
-    @ManyToOne
+    @JsonIgnore
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "tour_execution_id", nullable = false)
     private TourExecution tourExecution;
 
