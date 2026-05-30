@@ -1,6 +1,8 @@
 package soa.FollowerService.Controller;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import soa.FollowerService.DTO.PostDTO;
 import soa.FollowerService.DTO.RecommendedUserDTO;
 import soa.FollowerService.Model.User;
 import soa.FollowerService.Service.UserService;
@@ -21,15 +23,16 @@ public class FollowerController {
     }
 
     @PostMapping("/follow/{id}")
-    public void follow(@PathVariable Long id,
-                       @RequestHeader("Authorization") String authHeader) {
+    public ResponseEntity<List<PostDTO>> follow(@PathVariable Long id,
+                                                @RequestHeader("Authorization") String authHeader) {
 
         String token = authHeader.replace("Bearer ", "");
 
         Long userId = jwtUtil.getUserId(token);
         String username = jwtUtil.getUsername(token);
 
-        followerService.follow(userId, username, id);
+        List<PostDTO> posts=followerService.follow(userId, username, id);
+        return ResponseEntity.ok(posts);
     }
 
     @GetMapping("/recommendations")

@@ -21,7 +21,7 @@ namespace BlogService.Services
                 Description = dto.Description,
                 ImageUrl = dto.ImageUrla,
                 CreatedDate = DateTime.UtcNow,
-                Likes = {},
+                Likes = new List<int>(),
                 UserId=userId
             };
             return repository.Add(blogPost);

@@ -1,8 +1,10 @@
 package soa.FollowerService.Service;
 
+import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
+import soa.FollowerService.DTO.PostDTO;
 import soa.FollowerService.DTO.RecommendedUserDTO;
 import soa.FollowerService.Model.User;
 import soa.FollowerService.Repository.UserRepository;
@@ -18,14 +20,15 @@ public class UserService {
 
     private final UserRepository userRepository;
     private final HttpClient httpClient = HttpClient.newHttpClient();
-    private final ObjectMapper objectMapper = new ObjectMapper();
-
+    private final ObjectMapper objectMapper = new ObjectMapper()
+            .registerModule(new com.fasterxml.jackson.datatype.jsr310.JavaTimeModule())
+            .configure(com.fasterxml.jackson.databind.SerializationFeature.WRITE_DATES_AS_TIMESTAMPS, false);
     public UserService(UserRepository userRepository){
         this.userRepository=userRepository;
     }
 
     @Transactional
-    public void follow(Long followerId, String username, Long followeeId) {
+    public List<PostDTO> follow(Long followerId, String username, Long followeeId) {
         userRepository.findUserByCustomId(followerId)
                 .orElseGet(() -> {
                     User u = new User();
@@ -43,6 +46,8 @@ public class UserService {
                     return userRepository.save(drugi);
                 });
         userRepository.createFollowRelationship(followerId, followeeId);
+        return fetchPostsByUser(followeeId);
+
     }
     private RecommendedUserDTO fetchUserProfile(Long userId) {
         try {
@@ -69,6 +74,35 @@ public class UserService {
                 userRepository.findFollowing(followerId)
                         .stream()
                         .anyMatch(u -> u.getUserId().equals(followeeId));
+    }
+    private List<PostDTO> fetchPostsByUser(Long userId) {
+        try {
+            HttpRequest request = HttpRequest.newBuilder()
+                    .uri(URI.create("http://blog-service:8080/api/blogpost/user/" + userId))
+                    .GET()
+                    .build();
+
+            HttpResponse<String> response =
+                    httpClient.send(request, HttpResponse.BodyHandlers.ofString());
+
+            System.out.println("Fetching posts for userId: " + userId);
+            System.out.println("Response status: " + response.statusCode());
+            System.out.println("Response body: " + response.body());
+            if (response.statusCode() == 404) {
+                return List.of();
+            }
+            if (response.statusCode() != 200) {
+                throw new RuntimeException("Failed to fetch posts");
+            }
+
+            return objectMapper.readValue(
+                    response.body(),
+                    new TypeReference<List<PostDTO>>() {}
+            );
+
+        } catch (Exception e) {
+            throw new RuntimeException("Error calling blog service: " + e.getMessage());
+        }
     }
 
     public List<RecommendedUserDTO> recommend(Long userId) {
