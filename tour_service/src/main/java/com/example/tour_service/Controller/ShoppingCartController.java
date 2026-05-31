@@ -29,7 +29,7 @@ public class ShoppingCartController {
         if (!"tourist".equalsIgnoreCase(role)) {
             return ResponseEntity.status(403).body("Samo turisti mogu da upravljaju korpom.");
         }
-        ShoppingCart cartDto = shoppingCartService.getCart(userId);
+        ShoppingCartDto cartDto = shoppingCartService.getCart(userId);
         return ResponseEntity.ok(cartDto);
     }
 

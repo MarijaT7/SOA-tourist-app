@@ -97,8 +97,9 @@ public class ShoppingCartService {
     }
 
     // Preuzmi korpu turiste
-    public ShoppingCart getCart(Long touristId) {
-        return getOrCreateCart(touristId);
+    public ShoppingCartDto getCart(Long touristId) {
+        ShoppingCart shoppingCart = getOrCreateCart(touristId);
+        return transformToShoppingDto(shoppingCart);
     }
 
     // Isprazni korpu
