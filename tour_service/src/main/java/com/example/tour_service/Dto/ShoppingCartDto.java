@@ -1,5 +1,7 @@
 package com.example.tour_service.Dto;
 
+import com.example.tour_service.Model.OrderItem;
+
 import java.util.List;
 
 public class ShoppingCartDto {
@@ -9,6 +11,13 @@ public class ShoppingCartDto {
     private Double totalPrice;
 
     public ShoppingCartDto() {
+    }
+
+    public ShoppingCartDto(Long id, Long touristId, List<OrderItemDto> items, Double total){
+        this.id = id;
+        this.touristId = touristId;
+        this.items = items;
+        this.totalPrice = total;
     }
 
     public Long getId() {

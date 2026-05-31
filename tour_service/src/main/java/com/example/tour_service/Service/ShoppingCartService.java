@@ -1,8 +1,6 @@
 package com.example.tour_service.Service;
 
-import com.example.tour_service.Dto.AddToCartDto;
-import com.example.tour_service.Dto.CheckOutResponseDto;
-import com.example.tour_service.Dto.TourPurchaseTokenDto;
+import com.example.tour_service.Dto.*;
 import com.example.tour_service.Enum.Status;
 import com.example.tour_service.Exception.*;
 import com.example.tour_service.Model.OrderItem;
@@ -54,7 +52,7 @@ public class ShoppingCartService {
 
     // Dodavanje ture u korpu
     @Transactional
-    public ShoppingCart addToCart(Long touristId, AddToCartDto dto) {
+    public ShoppingCartDto addToCart(Long touristId, AddToCartDto dto) {
         // Validacija
         Optional<Tour> tour = tourRepository.findById(dto.getTourId());
         if (tour.isEmpty()) {
@@ -81,15 +79,21 @@ public class ShoppingCartService {
         OrderItem item = new OrderItem(dto.getTourId(), t.getTitle(), t.getPrice());
         cart.addItem(item);
 
-        return shoppingCartRepository.save(cart);
+        shoppingCartRepository.save(cart);
+
+        List<OrderItemDto> itemDtos = transformToOrderDtos(cart.getItems());
+
+        ShoppingCartDto shoppingCartDto = new ShoppingCartDto(cart.getId(), cart.getTouristId(), itemDtos, cart.getTotalPrice());
+        return shoppingCartDto;
     }
 
     // Ukloni turu iz korpe
     @Transactional
-    public ShoppingCart removeFromCart(Long touristId, Long itemId) {
+    public ShoppingCartDto removeFromCart(Long touristId, Long itemId) {
         ShoppingCart cart = getOrCreateCart(touristId);
         cart.removeItem(itemId);
-        return shoppingCartRepository.save(cart);
+        shoppingCartRepository.save(cart);
+        return transformToShoppingDto(cart);
     }
 
     // Preuzmi korpu turiste
@@ -225,6 +229,22 @@ public class ShoppingCartService {
             t.setUsedAt(LocalDateTime.now());
             tokenRepository.save(t);
         }
+    }
+
+    //pomocna metoda za pretvaranje orderItem u orderItemDto
+    private List<OrderItemDto> transformToOrderDtos(List<OrderItem> orderItems){
+        List<OrderItemDto> dtos = new ArrayList<>();
+        for( OrderItem item : orderItems){
+            OrderItemDto orderItemDto = new OrderItemDto(item.getId(), item.getTourId(), item.getTourName(), item.getPrice());
+            dtos.add(orderItemDto);
+        }
+        return dtos;
+    }
+
+    //pomocna metoda za pretvaranje ShoppingCart u shoppingCartDto
+    private ShoppingCartDto transformToShoppingDto(ShoppingCart shoppingCart){
+        ShoppingCartDto shoppingCartDto = new ShoppingCartDto(shoppingCart.getId(), shoppingCart.getTouristId(), transformToOrderDtos(shoppingCart.getItems()), shoppingCart.getTotalPrice());
+        return shoppingCartDto;
     }
 
 }

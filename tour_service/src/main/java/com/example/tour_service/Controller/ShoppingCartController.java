@@ -2,6 +2,7 @@ package com.example.tour_service.Controller;
 
 import com.example.tour_service.Dto.AddToCartDto;
 import com.example.tour_service.Dto.CheckOutResponseDto;
+import com.example.tour_service.Dto.ShoppingCartDto;
 import com.example.tour_service.Model.ShoppingCart;
 import com.example.tour_service.Service.ShoppingCartService;
 import com.example.tour_service.Utils.JwtUtil;
@@ -28,8 +29,8 @@ public class ShoppingCartController {
         if (!"tourist".equalsIgnoreCase(role)) {
             return ResponseEntity.status(403).body("Samo turisti mogu da upravljaju korpom.");
         }
-        ShoppingCart cart = shoppingCartService.getCart(userId);
-        return ResponseEntity.ok(cart);
+        ShoppingCart cartDto = shoppingCartService.getCart(userId);
+        return ResponseEntity.ok(cartDto);
     }
 
     //Dodaj turu u korpu
@@ -42,8 +43,8 @@ public class ShoppingCartController {
         if (!"tourist".equalsIgnoreCase(role)) {
             return ResponseEntity.status(403).body("Samo turisti mogu da dodaju ture u korpu.");
         }
-        ShoppingCart updatedCart = shoppingCartService.addToCart(userId, dto);
-        return ResponseEntity.ok(updatedCart);
+        ShoppingCartDto updatedCartDto = shoppingCartService.addToCart(userId, dto);
+        return ResponseEntity.ok(updatedCartDto);
     }
 
     // Ukloni stavku iz korpe
@@ -56,8 +57,8 @@ public class ShoppingCartController {
         if (!"tourist".equalsIgnoreCase(role)) {
             return ResponseEntity.status(403).body("Samo turisti mogu da brisu ture iz korpu.");
         }
-        ShoppingCart updatedCart = shoppingCartService.removeFromCart(userId, itemId);
-        return ResponseEntity.ok(updatedCart);
+        ShoppingCartDto updatedCartDto = shoppingCartService.removeFromCart(userId, itemId);
+        return ResponseEntity.ok(updatedCartDto);
     }
 
     // Isprazni celu korpu
