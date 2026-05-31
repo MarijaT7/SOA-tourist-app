@@ -68,6 +68,7 @@ services:
       - DB_USER=admin1
       - DB_PASSWORD=admin
       - DB_NAME=soa_db
+    restart: on-failure
     depends_on:
       auth-db:
         condition: service_healthy
