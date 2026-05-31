@@ -9,6 +9,7 @@ public class TouristProfileDto {
     private String profileImage;
     private String biography;
     private String motto;
+    private boolean blocked;
 
     public TouristProfileDto() {}
 
@@ -26,4 +27,6 @@ public class TouristProfileDto {
     public void setBiography(String biography) { this.biography = biography; }
     public String getMotto() { return motto; }
     public void setMotto(String motto) { this.motto = motto; }
+    public boolean isBlocked() { return blocked; }
+    public void setBlocked(boolean blocked) { this.blocked = blocked; }
 }

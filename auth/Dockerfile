@@ -3,7 +3,7 @@ FROM golang:1.25-alpine AS builder
 WORKDIR /auth_service
 
 COPY auth_service/go.mod auth_service/go.sum ./
-RUN go mod download
+RUN go mod download && go mod tidy
 
 COPY auth_service/ .
 RUN go build -o main .
@@ -16,4 +16,3 @@ COPY --from=builder /auth_service/main .
 EXPOSE 8079
 
 CMD ["./main"]
-
