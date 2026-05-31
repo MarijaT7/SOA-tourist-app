@@ -1,9 +1,11 @@
 package com.example.tour_service.Service;
 
+import com.example.stakeholders_service.grpc.UserProfileResponse;
 import com.example.tour_service.Dto.*;
 import com.example.tour_service.Enum.Status;
 import com.example.tour_service.Exception.TourNotFoundException;
 import com.example.tour_service.Exception.TourPublishValidationException;
+import com.example.tour_service.Grpc.StakeholdersGrpcClient;
 import com.example.tour_service.Model.KeyPoint;
 import com.example.tour_service.Model.Tag;
 import com.example.tour_service.Model.Tour;
@@ -23,15 +25,39 @@ public class TourService {
     private  final TourDurationRepository tourDurationRepository;
     private final TourPurchaseTokenRepository tourPurchaseTokenRepository;
 
-    public TourService(TourRepository tourRepository, TagRepository tagRepository, KeyPointRepository keyPointRepository, TourDurationRepository tourDurationRepository, TourPurchaseTokenRepository tourPurchaseTokenRepository){
+    private final StakeholdersGrpcClient stakeholdersGrpcClient;
+
+    public TourService(TourRepository tourRepository, TagRepository tagRepository,
+                       KeyPointRepository keyPointRepository, TourDurationRepository tourDurationRepository,
+                       TourPurchaseTokenRepository tourPurchaseTokenRepository,
+                       StakeholdersGrpcClient stakeholdersGrpcClient){
         this.tourRepository = tourRepository;
         this.tagRepository = tagRepository;
         this.keyPointRepository=keyPointRepository;
         this.tourDurationRepository=tourDurationRepository;
         this.tourPurchaseTokenRepository = tourPurchaseTokenRepository;
+        this.stakeholdersGrpcClient = stakeholdersGrpcClient;
     }
 
+    // Metoda za kreiranje nove ture
+    // GRPC deo : Pre kreiranja ture proveravam informacije o korisniku
+
     public Optional<Tour> createTour(Long userId, String role, CreateTourDto createTourDto){
+
+        // Verifikacija korisnika preko gRPC
+        System.out.println("[Tour Service] Verifikujem korisnika ID=" + userId + " preko gRPC...");
+        UserProfileResponse userProfile = stakeholdersGrpcClient.getUserProfile(userId);
+
+        if (userProfile == null || !userProfile.getSuccess()) {
+            System.err.println("[Tour Service] Korisnik nije pronađen!!!!! Greška: " +
+                    (userProfile != null ? userProfile.getMessage() : "Nema odgovora"));
+            return Optional.empty();
+        }
+
+        System.out.println("[Tour Service] Korisnik pronađen: " +
+                userProfile.getFirstName() + " " + userProfile.getLastName());
+
+        // E kada je to uspesno proslo, bacam se na kreiranje ture
         Tour tour = new Tour();
         tour.setAuthorId(userId);
         tour.setTitle(createTourDto.getTitle());
@@ -40,7 +66,6 @@ public class TourService {
         tour.setStatus(Status.DRAFT);
         tour.setPrice(0.0);
         tour.setCreatedAt(LocalDateTime.now());
-        //moram da dodam
         tour.setPrice(createTourDto.getPrice());
         tour.setLengthInKm(0.0);
 
@@ -60,7 +85,9 @@ public class TourService {
             tagEntities.add(tag);
         }
         tour.setTags(tagEntities);
-        return Optional.of(tourRepository.save(tour));
+        Tour savedTour = tourRepository.save(tour);
+        System.out.println("[Tour Service] Tura kreirana: ID=" + savedTour.getId());
+        return Optional.of(savedTour);
     }
 
     public List<Tour> getMyTours(Long userId){
@@ -68,6 +95,31 @@ public class TourService {
         tours = tourRepository.getToursByAuthorId(userId);
         return tours;
     }
+
+    // Marijina nova metoda
+    // Preuzimanje ture sa korisnikovim informacijama
+    public Map<String, Object> getTourWithUserInfo(Long tourId) {
+        Optional<Tour> tourOpt = tourRepository.findById(tourId);
+        if (tourOpt.isEmpty()) {
+            return null;
+        }
+        Tour tour = tourOpt.get();
+
+        // Preuzimam informacije o autoru, preko gRPC
+        UserProfileResponse author = stakeholdersGrpcClient.getUserProfile(tour.getAuthorId());
+
+        if (author == null || !author.getSuccess()) {
+            return null;
+        }
+
+        // Kombinujemm tour i user podatke
+        Map<String, Object> result = new HashMap<>();
+        result.put("tour", tour);
+        result.put("author", author);
+
+        return result;
+    }
+
 
     //racuna duzinu ture, poziva se posle kreiranja svake od kljucnih tacaka
     public  void recalculateTourLength(Long tourId){

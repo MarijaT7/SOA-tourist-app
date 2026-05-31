@@ -4,18 +4,12 @@ package com.example.tour_service.grpc;
 
 option java_multiple_files = true;
 option java_package = "com.example.tour_service.grpc";
-option java_outer_classname = "TourProto";
+option java_outer_classname = "TourServiceProto";
 
-// gRPC servis za Tour
 service TourGrpc {
-  // Metoda 1: Kreiranje nove ture
   rpc CreateTour(CreateTourRequest) returns (CreateTourResponse);
-
-  // Metoda 2: Preuzimanje mojih tura
   rpc GetMyTours(GetMyToursRequest) returns (GetMyToursResponse);
 }
-
-// Ispod slede zahtevi
 
 message CreateTourRequest {
   int64 user_id = 1;
@@ -24,12 +18,6 @@ message CreateTourRequest {
   string difficulty = 4;
   repeated string tags = 5;
 }
-
-message GetMyToursRequest {
-  int64 user_id = 1;
-}
-
-// Ispode slede odgovori
 
 message CreateTourResponse {
   int64 id = 1;
@@ -45,13 +33,15 @@ message CreateTourResponse {
   string message = 11;
 }
 
+message GetMyToursRequest {
+  int64 user_id = 1;
+}
+
 message GetMyToursResponse {
   repeated TourProto tours = 1;
   bool success = 2;
   string message = 3;
 }
-
-// Modeli
 
 message TourProto {
   int64 id = 1;
