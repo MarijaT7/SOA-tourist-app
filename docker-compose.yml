@@ -15,8 +15,7 @@ services:
         condition: service_started
       follower-service:
         condition: service_started
-      
-  
+
   neo4j:
     image: neo4j:5
     container_name: neo4j
@@ -39,7 +38,23 @@ services:
       SPRING_NEO4J_AUTHENTICATION_PASSWORD: testtest
       JWT_SECRET: your-secure-secret-key-which-is-so-lovely
     depends_on:
-      - neo4j 
+      - neo4j
+
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    container_name: rabbitmq
+    ports:
+      - "5673:5672"
+      - "15673:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
 
   auth-service:
     build: auth/
@@ -47,6 +62,7 @@ services:
       - "8079:8079"
     environment:
       - JWT_SECRET=your-secure-secret-key-which-is-so-lovely
+      - RABBITMQ_URL=amqp://guest:guest@rabbitmq:5672/
       - DB_HOST=auth-db
       - DB_PORT=5432
       - DB_USER=admin1
@@ -55,9 +71,11 @@ services:
     depends_on:
       auth-db:
         condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
 
   blog-service:
-    build: 
+    build:
       context: BlogService/
       dockerfile: BlogService/Dockerfile
     ports:
@@ -77,10 +95,16 @@ services:
       - "8081:8081"
     environment:
       - SPRING_DATA_MONGODB_URI=mongodb://admin1:admin@stakeholder-db:27017/soa_db?authSource=admin
+      - RABBITMQ_HOST=rabbitmq
+      - RABBITMQ_PORT=5672
+      - RABBITMQ_USERNAME=guest
+      - RABBITMQ_PASSWORD=guest
     depends_on:
       stakeholder-db:
         condition: service_healthy
-  
+      rabbitmq:
+        condition: service_healthy
+
   tour-service:
     build: tour_service/
     ports:
@@ -89,8 +113,14 @@ services:
       - SPRING_DATASOURCE_URL_TOUR=jdbc:postgresql://tour-db:5432/soa_db
       - SPRING_DATASOURCE_USERNAME_TOUR=admin1
       - SPRING_DATASOURCE_PASSWORD_TOUR=admin
+      - RABBITMQ_HOST=rabbitmq
+      - RABBITMQ_PORT=5672
+      - RABBITMQ_USERNAME=guest
+      - RABBITMQ_PASSWORD=guest
     depends_on:
       tour-db:
+        condition: service_healthy
+      rabbitmq:
         condition: service_healthy
 
   tour-db:
@@ -166,7 +196,6 @@ services:
   mongo-express:
     image: mongo-express
     environment:
-      # hostname of mongo databse
       - ME_CONFIG_MONGODB_SERVER=stakeholder-db
       - ME_CONFIG_MONGODB_ADMINUSERNAME=admin1
       - ME_CONFIG_MONGODB_ADMINPASSWORD=admin
@@ -182,6 +211,7 @@ services:
       - mongo_express_data:/data/db
 
 volumes:
+  rabbitmq_data:
   neo4j_data:
   auth-pgdata:
   blog-pgdata:

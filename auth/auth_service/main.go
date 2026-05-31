@@ -1,12 +1,13 @@
 package main
 
 import (
-	"net/http"
 	"log"
+	"net/http"
 	"auth-service/config"
 	"auth-service/database"
 	"auth-service/handlers"
 	"auth-service/jwt"
+	"auth-service/saga"
 	"github.com/gin-gonic/gin"
 )
 
@@ -22,27 +23,42 @@ func main() {
 	}
 	defer db.DB.Close()
 
-	if cfg.Enviroment == "production"{
+	rabbitMQ, err := saga.NewRabbitMQ(cfg.RabbitMQURL)
+	if err != nil {
+		log.Fatal("Failed to connect to RabbitMQ:", err)
+	}
+	defer rabbitMQ.Close()
+
+	err = rabbitMQ.ConsumeRollbacks(func(username string) {
+		log.Printf("SAGA: Rollback triggered for user: %s", username)
+		_, err := db.DB.Exec("DELETE FROM users WHERE username = $1", username)
+		if err != nil {
+			log.Printf("SAGA: Failed to rollback user %s: %v", username, err)
+		} else {
+			log.Printf("SAGA: Successfully rolled back user %s", username)
+		}
+	})
+	if err != nil {
+		log.Fatal("Failed to start rollback consumer:", err)
+	}
+
+	if cfg.Enviroment == "production" {
 		gin.SetMode(gin.ReleaseMode)
 	}
 
-	//Router
 	r := gin.New()
 	r.Use(gin.Recovery())
 	r.Use(gin.Logger())
 
-	//CORS
 	r.Use(func(c *gin.Context) {
 		c.Writer.Header().Set("Access-Control-Allow-Origin", "*")
 		c.Writer.Header().Set("Access-Control-Allow-Methods", "POST, GET, OPTIONS, PUT, DELETE")
 		c.Writer.Header().Set("Access-Control-Allow-Headers", "Content-Type, Authorization")
-
 		c.Next()
 	})
 
-	authHandler := handlers.NewAuthHandler(db, []byte(cfg.JWT.Secret))
+	authHandler := handlers.NewAuthHandler(db, []byte(cfg.JWT.Secret), rabbitMQ)
 
-	//Routes
 	public := r.Group("/api")
 	{
 		public.POST("/register", authHandler.Register)
@@ -60,17 +76,13 @@ func main() {
 	log.Printf("Started server on %s", serverAddr)
 
 	srv := &http.Server{
-		Addr:	serverAddr,
-		Handler:	r,
+		Addr:    serverAddr,
+		Handler: r,
 	}
 
-	if err := srv.ListenAndServe(); err != nil && err != http.ErrServerClosed{
+	if err := srv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
 		log.Fatal("Server failed to start:", err)
 	}
-}
-
-func viewUsers(){
-
 }
 
 func getUserContext(c *gin.Context) {
@@ -78,7 +90,7 @@ func getUserContext(c *gin.Context) {
 	username, _ := c.Get("username")
 
 	c.JSON(200, gin.H{
-		"user_id": userID,
+		"user_id":  userID,
 		"username": username,
 	})
 }
