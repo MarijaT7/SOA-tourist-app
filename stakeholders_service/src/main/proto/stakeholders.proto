@@ -1,0 +1,41 @@
+syntax = "proto3";
+
+package com.example.stakeholders_service.grpc;
+
+option java_multiple_files = true;
+option java_package = "com.example.stakeholders_service.grpc";
+option java_outer_classname = "StakeholdersProto";
+
+// gRPC servis za Stakeholders
+service StakeholdersGrpc {
+  // Metoda 1: Preuzmi profil korisnika po ID
+  rpc GetUserProfile(GetUserProfileRequest) returns (UserProfileResponse);
+
+  // Metoda 2: Preuzmi profil po username-u
+  rpc GetUserProfileByUsername(GetUserProfileByUsernameRequest) returns (UserProfileResponse);
+}
+
+// ===== ZAHTEVI =====
+
+message GetUserProfileRequest {
+  int64 user_id = 1;
+}
+
+message GetUserProfileByUsernameRequest {
+  string username = 1;
+}
+
+// ===== ODGOVORI =====
+
+message UserProfileResponse {
+  int64 user_id = 1;
+  string firstName = 2;
+  string lastName = 3;
+  string profileImage = 4;
+  string biography = 5;
+  string motto = 6;
+  string username = 7;
+  string email = 8;
+  bool success = 9;
+  string message = 10;
+}
