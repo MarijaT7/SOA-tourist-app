@@ -9,6 +9,7 @@ public class CreateTourDto {
     private String description;
     private Difficulty difficulty;
     private Set<String> tags;  // tagNames, ne Tag objekte
+    private Double price;
 
     public CreateTourDto() {
     }
@@ -50,5 +51,13 @@ public class CreateTourDto {
 
     public void setTags(Set<String> tags) {
         this.tags = tags;
+    }
+
+    public void setPrice(Double price) {
+        this.price = price;
+    }
+
+    public Double getPrice() {
+        return price;
     }
 }

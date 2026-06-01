@@ -2,6 +2,7 @@ package com.example.tour_service.Exception;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Repository;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
@@ -59,5 +60,60 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(TouristCanNotUpdateOthersPositionsException.class)
     public ResponseEntity<String> handleTouristCanNotUpdateOtherTourExecutions(TouristCanNotUpdateOthersPositionsException ex) {
         return ResponseEntity.status(HttpStatus.FORBIDDEN).body(ex.getMessage());
+    }
+
+    @ExceptionHandler(TourNotPublished.class)
+    public ResponseEntity<String> handleTourNotPublished(TourNotPublished ex) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ex.getMessage());
+    }
+
+    @ExceptionHandler(TourAlreadyInCart.class)
+    public ResponseEntity<String> handleTourAlreadyInCart(TourAlreadyInCart ex) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ex.getMessage());
+    }
+
+    @ExceptionHandler(CartIsEmptyException.class)
+    public ResponseEntity<String> handleCartIsEmptyException(CartIsEmptyException ex) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ex.getMessage());
+    }
+
+    @ExceptionHandler(TourNotAvailbleException.class)
+    public ResponseEntity<String> handleTourNotAvailbleException(TourNotAvailbleException ex) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ex.getMessage());
+    }
+
+    @ExceptionHandler(TouristStartsNonPurchasedTourException.class)
+    public ResponseEntity<String> handleTouristStartsNonPurchasedTourException(TouristStartsNonPurchasedTourException ex) {
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(ex.getMessage());
+    }
+
+    @ExceptionHandler(TouristStartsNonExistingTourException.class)
+    public ResponseEntity<String> handleTouristStartsNonExistingTourException(TouristStartsNonExistingTourException ex) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ex.getMessage());
+    }
+
+    @ExceptionHandler(TouristStartsDraftTourException.class)
+    public ResponseEntity<String> handleTouristStartsDraftTourException(TouristStartsDraftTourException ex) {
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(ex.getMessage());
+    }
+
+    @ExceptionHandler(TourExecutionNotFoundException.class)
+    public ResponseEntity<String> handleTourExecutionNotFoundException(TourExecutionNotFoundException ex) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ex.getMessage());
+    }
+
+    @ExceptionHandler(UserCompletesOthersTourExecution.class)
+    public ResponseEntity<String> handleUserCompletesOthersTourExecution(UserCompletesOthersTourExecution ex) {
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(ex.getMessage());
+    }
+
+    @ExceptionHandler(TourExecutionAlreadyEndedException.class)
+    public ResponseEntity<String> handleTourExecutionAlreadyEndedException(TourExecutionAlreadyEndedException ex) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ex.getMessage());
+    }
+
+    @ExceptionHandler(TourHasNoKeyPointsException.class)
+    public ResponseEntity<String> handleTourHasNoKeyPointsException(TourHasNoKeyPointsException ex) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ex.getMessage());
     }
 }

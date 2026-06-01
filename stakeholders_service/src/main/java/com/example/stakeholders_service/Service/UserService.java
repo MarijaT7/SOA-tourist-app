@@ -114,7 +114,9 @@ public class UserService {
                 user.getLastName(),
                 user.getProfileImage(),
                 user.getBiography(),
-                user.getMotto()
+                user.getMotto(),
+                user.getUsername(),
+                user.getEmail()
         );
     }
 
@@ -156,7 +158,9 @@ public class UserService {
                 user.getLastName(),
                 user.getProfileImage(),
                 user.getBiography(),
-                user.getMotto()
+                user.getMotto(),
+                user.getUsername(),
+                user.getEmail()
         );
     }
 
@@ -213,5 +217,30 @@ public class UserService {
         User user= userRepository.findByUserId(userId).orElseThrow(() -> new UserNotFoundException(userId));
 
         return user.getUsername();
+    }
+
+    public Long findIdByUsername(String username){
+        return userRepository.findUserIdByUsername(username);
+    }
+
+    public UserProfileDTO getProfileByUsername(String username){
+        User user = userRepository.findByUsername(username).orElseThrow(() -> new UsernameNotFoundException(username));
+        if(user.getRole() == Role.ADMIN){
+            //admini ne mogu da gledaju svoj profil
+            throw new AdminProfileAccessException();
+        }
+        if(user.isBlocked()){
+            //korisnici ne mogu videti nalog ako je blokiran
+            throw new BlockedProfileAccessException();
+        }
+        return new UserProfileDTO(
+                user.getFirstName(),
+                user.getLastName(),
+                user.getProfileImage(),
+                user.getBiography(),
+                user.getMotto(),
+                user.getUsername(),
+                user.getEmail()
+        );
     }
 }

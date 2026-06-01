@@ -7,28 +7,36 @@
       "RelativeMoniker": "D:0:0:{BC6A1F70-D992-4F84-B01D-8785A04DE2B6}|BlogService\\BlogService.csproj|solutionrelative:blogservice\\controllers\\blogpostcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{BC6A1F70-D992-4F84-B01D-8785A04DE2B6}|BlogService\\BlogService.csproj|d:\\my documents\\github\\pr\\soa-tourist-app\\blogservice\\blogservice\\repositories\\blogrepositoryi.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BC6A1F70-D992-4F84-B01D-8785A04DE2B6}|BlogService\\BlogService.csproj|solutionrelative:blogservice\\repositories\\blogrepositoryi.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\My Documents\\GitHub\\pr\\SOA-tourist-app\\BlogService\\BlogService\\Migrations\\20260515081246_AddUserIdToBlogPost.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:BlogService\\Migrations\\20260515081246_AddUserIdToBlogPost.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{BC6A1F70-D992-4F84-B01D-8785A04DE2B6}|BlogService\\BlogService.csproj|d:\\my documents\\github\\pr\\soa-tourist-app\\blogservice\\blogservice\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BC6A1F70-D992-4F84-B01D-8785A04DE2B6}|BlogService\\BlogService.csproj|solutionrelative:blogservice\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{BC6A1F70-D992-4F84-B01D-8785A04DE2B6}|BlogService\\BlogService.csproj|d:\\my documents\\github\\pr\\soa-tourist-app\\blogservice\\blogservice\\services\\blogpostservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{BC6A1F70-D992-4F84-B01D-8785A04DE2B6}|BlogService\\BlogService.csproj|solutionrelative:blogservice\\services\\blogpostservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{BC6A1F70-D992-4F84-B01D-8785A04DE2B6}|BlogService\\BlogService.csproj|d:\\my documents\\github\\pr\\soa-tourist-app\\blogservice\\blogservice\\repositories\\blogrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BC6A1F70-D992-4F84-B01D-8785A04DE2B6}|BlogService\\BlogService.csproj|solutionrelative:blogservice\\repositories\\blogrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC6A1F70-D992-4F84-B01D-8785A04DE2B6}|BlogService\\BlogService.csproj|d:\\my documents\\github\\pr\\soa-tourist-app\\blogservice\\blogservice\\dto\\blogpostdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BC6A1F70-D992-4F84-B01D-8785A04DE2B6}|BlogService\\BlogService.csproj|solutionrelative:blogservice\\dto\\blogpostdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC6A1F70-D992-4F84-B01D-8785A04DE2B6}|BlogService\\BlogService.csproj|d:\\my documents\\github\\pr\\soa-tourist-app\\blogservice\\blogservice\\model\\blogpost.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BC6A1F70-D992-4F84-B01D-8785A04DE2B6}|BlogService\\BlogService.csproj|solutionrelative:blogservice\\model\\blogpost.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC6A1F70-D992-4F84-B01D-8785A04DE2B6}|BlogService\\BlogService.csproj|d:\\my documents\\github\\pr\\soa-tourist-app\\blogservice\\blogservice\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{BC6A1F70-D992-4F84-B01D-8785A04DE2B6}|BlogService\\BlogService.csproj|solutionrelative:blogservice\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{BC6A1F70-D992-4F84-B01D-8785A04DE2B6}|BlogService\\BlogService.csproj|d:\\my documents\\github\\pr\\soa-tourist-app\\blogservice\\blogservice\\services\\blogpostservicei.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{BC6A1F70-D992-4F84-B01D-8785A04DE2B6}|BlogService\\BlogService.csproj|solutionrelative:blogservice\\services\\blogpostservicei.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{BC6A1F70-D992-4F84-B01D-8785A04DE2B6}|BlogService\\BlogService.csproj|d:\\my documents\\github\\pr\\soa-tourist-app\\blogservice\\blogservice\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BC6A1F70-D992-4F84-B01D-8785A04DE2B6}|BlogService\\BlogService.csproj|solutionrelative:blogservice\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{BC6A1F70-D992-4F84-B01D-8785A04DE2B6}|BlogService\\BlogService.csproj|d:\\my documents\\github\\pr\\soa-tourist-app\\blogservice\\blogservice\\repositories\\blogrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BC6A1F70-D992-4F84-B01D-8785A04DE2B6}|BlogService\\BlogService.csproj|solutionrelative:blogservice\\repositories\\blogrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{BC6A1F70-D992-4F84-B01D-8785A04DE2B6}|BlogService\\BlogService.csproj|d:\\my documents\\github\\pr\\soa-tourist-app\\blogservice\\blogservice\\repositories\\blogrepositoryi.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BC6A1F70-D992-4F84-B01D-8785A04DE2B6}|BlogService\\BlogService.csproj|solutionrelative:blogservice\\repositories\\blogrepositoryi.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{BC6A1F70-D992-4F84-B01D-8785A04DE2B6}|BlogService\\BlogService.csproj|d:\\my documents\\github\\pr\\soa-tourist-app\\blogservice\\blogservice\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
@@ -43,20 +51,12 @@
       "RelativeMoniker": "D:0:0:{BC6A1F70-D992-4F84-B01D-8785A04DE2B6}|BlogService\\BlogService.csproj|solutionrelative:blogservice\\services\\bloglikeservicei.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{BC6A1F70-D992-4F84-B01D-8785A04DE2B6}|BlogService\\BlogService.csproj|d:\\my documents\\github\\pr\\soa-tourist-app\\blogservice\\blogservice\\model\\blogpost.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BC6A1F70-D992-4F84-B01D-8785A04DE2B6}|BlogService\\BlogService.csproj|solutionrelative:blogservice\\model\\blogpost.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{BC6A1F70-D992-4F84-B01D-8785A04DE2B6}|BlogService\\BlogService.csproj|d:\\my documents\\github\\pr\\soa-tourist-app\\blogservice\\blogservice\\controllers\\commentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{BC6A1F70-D992-4F84-B01D-8785A04DE2B6}|BlogService\\BlogService.csproj|solutionrelative:blogservice\\controllers\\commentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{BC6A1F70-D992-4F84-B01D-8785A04DE2B6}|BlogService\\BlogService.csproj|d:\\my documents\\github\\pr\\soa-tourist-app\\blogservice\\blogservice\\services\\commentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{BC6A1F70-D992-4F84-B01D-8785A04DE2B6}|BlogService\\BlogService.csproj|solutionrelative:blogservice\\services\\commentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{BC6A1F70-D992-4F84-B01D-8785A04DE2B6}|BlogService\\BlogService.csproj|d:\\my documents\\github\\pr\\soa-tourist-app\\blogservice\\blogservice\\dto\\blogpostdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BC6A1F70-D992-4F84-B01D-8785A04DE2B6}|BlogService\\BlogService.csproj|solutionrelative:blogservice\\dto\\blogpostdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{BC6A1F70-D992-4F84-B01D-8785A04DE2B6}|BlogService\\BlogService.csproj|d:\\my documents\\github\\pr\\soa-tourist-app\\blogservice\\blogservice\\services\\commentservicei.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -79,16 +79,8 @@
       "RelativeMoniker": "D:0:0:{BC6A1F70-D992-4F84-B01D-8785A04DE2B6}|BlogService\\BlogService.csproj|solutionrelative:blogservice\\model\\comment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{BC6A1F70-D992-4F84-B01D-8785A04DE2B6}|BlogService\\BlogService.csproj|d:\\my documents\\github\\pr\\soa-tourist-app\\blogservice\\blogservice\\dockerfile||{8B382828-6202-11D1-8870-0000F87579D2}",
-      "RelativeMoniker": "D:0:0:{BC6A1F70-D992-4F84-B01D-8785A04DE2B6}|BlogService\\BlogService.csproj|solutionrelative:blogservice\\dockerfile||{8B382828-6202-11D1-8870-0000F87579D2}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{BC6A1F70-D992-4F84-B01D-8785A04DE2B6}|BlogService\\BlogService.csproj|d:\\my documents\\github\\pr\\soa-tourist-app\\blogservice\\blogservice\\data\\blogdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{BC6A1F70-D992-4F84-B01D-8785A04DE2B6}|BlogService\\BlogService.csproj|solutionrelative:blogservice\\data\\blogdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{BC6A1F70-D992-4F84-B01D-8785A04DE2B6}|BlogService\\BlogService.csproj|d:\\my documents\\github\\pr\\soa-tourist-app\\blogservice\\blogservice\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
-      "RelativeMoniker": "D:0:0:{BC6A1F70-D992-4F84-B01D-8785A04DE2B6}|BlogService\\BlogService.csproj|solutionrelative:blogservice\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{BC6A1F70-D992-4F84-B01D-8785A04DE2B6}|BlogService\\BlogService.csproj|d:\\my documents\\github\\pr\\soa-tourist-app\\blogservice\\blogservice\\blogservice.csproj||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|",
@@ -97,6 +89,10 @@
     {
       "AbsoluteMoniker": "D:0:0:{BC6A1F70-D992-4F84-B01D-8785A04DE2B6}|BlogService\\BlogService.csproj|d:\\my documents\\github\\pr\\soa-tourist-app\\blogservice\\.dockerignore||{3B902123-F8A7-4915-9F01-361F908088D0}",
       "RelativeMoniker": "D:0:0:{BC6A1F70-D992-4F84-B01D-8785A04DE2B6}|BlogService\\BlogService.csproj|solutionrelative:.dockerignore||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC6A1F70-D992-4F84-B01D-8785A04DE2B6}|BlogService\\BlogService.csproj|d:\\my documents\\github\\pr\\soa-tourist-app\\blogservice\\blogservice\\migrations\\20260515081246_adduseridtoblogpost.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BC6A1F70-D992-4F84-B01D-8785A04DE2B6}|BlogService\\BlogService.csproj|solutionrelative:blogservice\\migrations\\20260515081246_adduseridtoblogpost.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -106,19 +102,32 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 2,
           "Children": [
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "BlogRepositoryI.cs",
-              "DocumentMoniker": "D:\\My Documents\\GitHub\\pr\\SOA-tourist-app\\BlogService\\BlogService\\Repositories\\BlogRepositoryI.cs",
-              "RelativeDocumentMoniker": "BlogService\\Repositories\\BlogRepositoryI.cs",
-              "ToolTip": "D:\\My Documents\\GitHub\\pr\\SOA-tourist-app\\BlogService\\BlogService\\Repositories\\BlogRepositoryI.cs",
-              "RelativeToolTip": "BlogService\\Repositories\\BlogRepositoryI.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAvAAAAAAAAAA==",
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\My Documents\\GitHub\\pr\\SOA-tourist-app\\BlogService\\BlogService\\Program.cs",
+              "RelativeDocumentMoniker": "BlogService\\Program.cs",
+              "ToolTip": "D:\\My Documents\\GitHub\\pr\\SOA-tourist-app\\BlogService\\BlogService\\Program.cs",
+              "RelativeToolTip": "BlogService\\Program.cs",
+              "ViewState": "AgIAACAAAAAAAAAAAAAuwEsAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-08T09:39:06.538Z",
+              "WhenOpened": "2026-05-30T19:12:26.234Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "BlogPostService.cs",
+              "DocumentMoniker": "D:\\My Documents\\GitHub\\pr\\SOA-tourist-app\\BlogService\\BlogService\\Services\\BlogPostService.cs",
+              "RelativeDocumentMoniker": "BlogService\\Services\\BlogPostService.cs",
+              "ToolTip": "D:\\My Documents\\GitHub\\pr\\SOA-tourist-app\\BlogService\\BlogService\\Services\\BlogPostService.cs",
+              "RelativeToolTip": "BlogService\\Services\\BlogPostService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-08T11:09:16.231Z",
               "EditorCaption": ""
             },
             {
@@ -129,59 +138,20 @@
               "RelativeDocumentMoniker": "BlogService\\Controllers\\BlogPostController.cs",
               "ToolTip": "D:\\My Documents\\GitHub\\pr\\SOA-tourist-app\\BlogService\\BlogService\\Controllers\\BlogPostController.cs",
               "RelativeToolTip": "BlogService\\Controllers\\BlogPostController.cs",
-              "ViewState": "AgIAABsAAAAAAAAAAAAYwDAAAAAYAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAC0AAAASAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-04-08T12:33:07.88Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "20260515081246_AddUserIdToBlogPost.cs",
-              "DocumentMoniker": "D:\\My Documents\\GitHub\\pr\\SOA-tourist-app\\BlogService\\BlogService\\Migrations\\20260515081246_AddUserIdToBlogPost.cs",
-              "RelativeDocumentMoniker": "BlogService\\Migrations\\20260515081246_AddUserIdToBlogPost.cs",
-              "ToolTip": "D:\\My Documents\\GitHub\\pr\\SOA-tourist-app\\BlogService\\BlogService\\Migrations\\20260515081246_AddUserIdToBlogPost.cs",
-              "RelativeToolTip": "BlogService\\Migrations\\20260515081246_AddUserIdToBlogPost.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-15T08:12:46.344Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 3,
-              "Title": "BlogPostService.cs",
-              "DocumentMoniker": "D:\\My Documents\\GitHub\\pr\\SOA-tourist-app\\BlogService\\BlogService\\Services\\BlogPostService.cs",
-              "RelativeDocumentMoniker": "BlogService\\Services\\BlogPostService.cs",
-              "ToolTip": "D:\\My Documents\\GitHub\\pr\\SOA-tourist-app\\BlogService\\BlogService\\Services\\BlogPostService.cs",
-              "RelativeToolTip": "BlogService\\Services\\BlogPostService.cs",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAAABwAAAAPAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-08T11:09:16.231Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "Program.cs",
-              "DocumentMoniker": "D:\\My Documents\\GitHub\\pr\\SOA-tourist-app\\BlogService\\BlogService\\Program.cs",
-              "RelativeDocumentMoniker": "BlogService\\Program.cs",
-              "ToolTip": "D:\\My Documents\\GitHub\\pr\\SOA-tourist-app\\BlogService\\BlogService\\Program.cs",
-              "RelativeToolTip": "BlogService\\Program.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-15T07:43:33.618Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
               "Title": "BlogRepository.cs",
               "DocumentMoniker": "D:\\My Documents\\GitHub\\pr\\SOA-tourist-app\\BlogService\\BlogService\\Repositories\\BlogRepository.cs",
               "RelativeDocumentMoniker": "BlogService\\Repositories\\BlogRepository.cs",
               "ToolTip": "D:\\My Documents\\GitHub\\pr\\SOA-tourist-app\\BlogService\\BlogService\\Repositories\\BlogRepository.cs",
               "RelativeToolTip": "BlogService\\Repositories\\BlogRepository.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAADwvyMAAABPAAAAAAAAAA==",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAUwCEAAAAHAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-04-08T09:40:59.504Z",
               "EditorCaption": ""
@@ -189,19 +159,80 @@
             {
               "$type": "Document",
               "DocumentIndex": 4,
+              "Title": "BlogPostDto.cs",
+              "DocumentMoniker": "D:\\My Documents\\GitHub\\pr\\SOA-tourist-app\\BlogService\\BlogService\\Dto\\BlogPostDto.cs",
+              "RelativeDocumentMoniker": "BlogService\\Dto\\BlogPostDto.cs",
+              "ToolTip": "D:\\My Documents\\GitHub\\pr\\SOA-tourist-app\\BlogService\\BlogService\\Dto\\BlogPostDto.cs",
+              "RelativeToolTip": "BlogService\\Dto\\BlogPostDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-13T07:01:29.907Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "BlogPost.cs",
+              "DocumentMoniker": "D:\\My Documents\\GitHub\\pr\\SOA-tourist-app\\BlogService\\BlogService\\Model\\BlogPost.cs",
+              "RelativeDocumentMoniker": "BlogService\\Model\\BlogPost.cs",
+              "ToolTip": "D:\\My Documents\\GitHub\\pr\\SOA-tourist-app\\BlogService\\BlogService\\Model\\BlogPost.cs",
+              "RelativeToolTip": "BlogService\\Model\\BlogPost.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-08T09:29:07.553Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "launchSettings.json",
+              "DocumentMoniker": "D:\\My Documents\\GitHub\\pr\\SOA-tourist-app\\BlogService\\BlogService\\Properties\\launchSettings.json",
+              "RelativeDocumentMoniker": "BlogService\\Properties\\launchSettings.json",
+              "ToolTip": "D:\\My Documents\\GitHub\\pr\\SOA-tourist-app\\BlogService\\BlogService\\Properties\\launchSettings.json",
+              "RelativeToolTip": "BlogService\\Properties\\launchSettings.json",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAAACAAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-04-10T09:18:55.694Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "BlogRepositoryI.cs",
+              "DocumentMoniker": "D:\\My Documents\\GitHub\\pr\\SOA-tourist-app\\BlogService\\BlogService\\Repositories\\BlogRepositoryI.cs",
+              "RelativeDocumentMoniker": "BlogService\\Repositories\\BlogRepositoryI.cs",
+              "ToolTip": "D:\\My Documents\\GitHub\\pr\\SOA-tourist-app\\BlogService\\BlogService\\Repositories\\BlogRepositoryI.cs",
+              "RelativeToolTip": "BlogService\\Repositories\\BlogRepositoryI.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-08T09:39:06.538Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "20260515081246_AddUserIdToBlogPost.cs",
+              "DocumentMoniker": "D:\\My Documents\\GitHub\\pr\\SOA-tourist-app\\BlogService\\BlogService\\Migrations\\20260515081246_AddUserIdToBlogPost.cs",
+              "RelativeDocumentMoniker": "BlogService\\Migrations\\20260515081246_AddUserIdToBlogPost.cs",
+              "ToolTip": "D:\\My Documents\\GitHub\\pr\\SOA-tourist-app\\BlogService\\BlogService\\Migrations\\20260515081246_AddUserIdToBlogPost.cs",
+              "RelativeToolTip": "BlogService\\Migrations\\20260515081246_AddUserIdToBlogPost.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-15T08:12:46.344Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
               "Title": "BlogPostServiceI.cs",
               "DocumentMoniker": "D:\\My Documents\\GitHub\\pr\\SOA-tourist-app\\BlogService\\BlogService\\Services\\BlogPostServiceI.cs",
               "RelativeDocumentMoniker": "BlogService\\Services\\BlogPostServiceI.cs",
               "ToolTip": "D:\\My Documents\\GitHub\\pr\\SOA-tourist-app\\BlogService\\BlogService\\Services\\BlogPostServiceI.cs",
               "RelativeToolTip": "BlogService\\Services\\BlogPostServiceI.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAVAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-08T11:08:15.449Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-04-08T11:08:15.449Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 10,
               "Title": "BlogLikeService.cs",
               "DocumentMoniker": "D:\\My Documents\\GitHub\\pr\\SOA-tourist-app\\BlogService\\BlogService\\Services\\BlogLikeService.cs",
               "RelativeDocumentMoniker": "BlogService\\Services\\BlogLikeService.cs",
@@ -213,7 +244,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 11,
               "Title": "BlogLikeServiceI.cs",
               "DocumentMoniker": "D:\\My Documents\\GitHub\\pr\\SOA-tourist-app\\BlogService\\BlogService\\Services\\BlogLikeServiceI.cs",
               "RelativeDocumentMoniker": "BlogService\\Services\\BlogLikeServiceI.cs",
@@ -225,19 +256,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "BlogPost.cs",
-              "DocumentMoniker": "D:\\My Documents\\GitHub\\pr\\SOA-tourist-app\\BlogService\\BlogService\\Model\\BlogPost.cs",
-              "RelativeDocumentMoniker": "BlogService\\Model\\BlogPost.cs",
-              "ToolTip": "D:\\My Documents\\GitHub\\pr\\SOA-tourist-app\\BlogService\\BlogService\\Model\\BlogPost.cs",
-              "RelativeToolTip": "BlogService\\Model\\BlogPost.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAlAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-08T09:29:07.553Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 13,
               "Title": "CommentService.cs",
               "DocumentMoniker": "D:\\My Documents\\GitHub\\pr\\SOA-tourist-app\\BlogService\\BlogService\\Services\\CommentService.cs",
               "RelativeDocumentMoniker": "BlogService\\Services\\CommentService.cs",
@@ -249,7 +268,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 9,
               "Title": "appsettings.json",
               "DocumentMoniker": "D:\\My Documents\\GitHub\\pr\\SOA-tourist-app\\BlogService\\BlogService\\appsettings.json",
               "RelativeDocumentMoniker": "BlogService\\appsettings.json",
@@ -257,8 +276,7 @@
               "RelativeToolTip": "BlogService\\appsettings.json",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-04-08T09:15:52.709Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-04-08T09:15:52.709Z"
             },
             {
               "$type": "Document",
@@ -274,19 +292,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
-              "Title": "BlogPostDto.cs",
-              "DocumentMoniker": "D:\\My Documents\\GitHub\\pr\\SOA-tourist-app\\BlogService\\BlogService\\Dto\\BlogPostDto.cs",
-              "RelativeDocumentMoniker": "BlogService\\Dto\\BlogPostDto.cs",
-              "ToolTip": "D:\\My Documents\\GitHub\\pr\\SOA-tourist-app\\BlogService\\BlogService\\Dto\\BlogPostDto.cs",
-              "RelativeToolTip": "BlogService\\Dto\\BlogPostDto.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-13T07:01:29.907Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 12,
               "Title": "CommentController.cs",
               "DocumentMoniker": "D:\\My Documents\\GitHub\\pr\\SOA-tourist-app\\BlogService\\BlogService\\Controllers\\CommentController.cs",
               "RelativeDocumentMoniker": "BlogService\\Controllers\\CommentController.cs",
@@ -347,18 +353,6 @@
             {
               "$type": "Document",
               "DocumentIndex": 19,
-              "Title": "Dockerfile",
-              "DocumentMoniker": "D:\\My Documents\\GitHub\\pr\\SOA-tourist-app\\BlogService\\BlogService\\Dockerfile",
-              "RelativeDocumentMoniker": "BlogService\\Dockerfile",
-              "ToolTip": "D:\\My Documents\\GitHub\\pr\\SOA-tourist-app\\BlogService\\BlogService\\Dockerfile",
-              "RelativeToolTip": "BlogService\\Dockerfile",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
-              "WhenOpened": "2026-04-10T09:00:53.771Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 20,
               "Title": "BlogDbContext.cs",
               "DocumentMoniker": "D:\\My Documents\\GitHub\\pr\\SOA-tourist-app\\BlogService\\BlogService\\Data\\BlogDbContext.cs",
               "RelativeDocumentMoniker": "BlogService\\Data\\BlogDbContext.cs",
@@ -370,7 +364,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 23,
+              "DocumentIndex": 21,
               "Title": ".dockerignore",
               "DocumentMoniker": "D:\\My Documents\\GitHub\\pr\\SOA-tourist-app\\BlogService\\.dockerignore",
               "RelativeDocumentMoniker": ".dockerignore",
@@ -382,19 +376,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 21,
-              "Title": "launchSettings.json",
-              "DocumentMoniker": "D:\\My Documents\\GitHub\\pr\\SOA-tourist-app\\BlogService\\BlogService\\Properties\\launchSettings.json",
-              "RelativeDocumentMoniker": "BlogService\\Properties\\launchSettings.json",
-              "ToolTip": "D:\\My Documents\\GitHub\\pr\\SOA-tourist-app\\BlogService\\BlogService\\Properties\\launchSettings.json",
-              "RelativeToolTip": "BlogService\\Properties\\launchSettings.json",
-              "ViewState": "AgIAAA8AAAAAAAAAAAAAACAAAAAcAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-04-10T09:18:55.694Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 22,
+              "DocumentIndex": 20,
               "Title": "BlogService",
               "DocumentMoniker": "D:\\My Documents\\GitHub\\pr\\SOA-tourist-app\\BlogService\\BlogService\\BlogService.csproj",
               "RelativeDocumentMoniker": "BlogService\\BlogService.csproj",

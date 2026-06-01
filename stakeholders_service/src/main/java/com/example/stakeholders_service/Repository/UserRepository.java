@@ -15,4 +15,6 @@ public interface UserRepository extends MongoRepository<User, Long> {
     boolean existsByUsername(String username);
     boolean existsByUserId(Long userId);
     List<User> findByRole(Role role);
+    Optional<User> findByUsername(String username);
+    Long findUserIdByUsername(String username);
 }

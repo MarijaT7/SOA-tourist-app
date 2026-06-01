@@ -31,7 +31,7 @@ public class SecurityConfig {
         return (request, response, authException) -> {
             response.setContentType("application/json");
             response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-            response.getWriter().write("Greska: Korisnik koji nije ulogovan nema prava pristupa!");
+            response.getWriter().write("Greska: Korisnik koji nije ulogovan nema prava pristupa-s!");
         };
     }
 
@@ -46,7 +46,6 @@ public class SecurityConfig {
                         .anyRequest().authenticated()
                 );
         http.addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
-        // http.cors(cors -> cors.configure(http));
         return http.build();
     }
 }

@@ -6,7 +6,10 @@ import com.example.tour_service.Dto.TouristProfileDto;
 import com.example.tour_service.Model.Review;
 import com.example.tour_service.Repository.ReviewRepository;
 import com.example.tour_service.Repository.TourRepository;
+import com.example.tour_service.saga.ReviewSagaPublisher;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.io.IOException;
@@ -20,25 +23,32 @@ import java.util.stream.Collectors;
 
 @Service
 public class ReviewService {
+
+    private static final Logger log = LoggerFactory.getLogger(ReviewService.class);
+
     private final ReviewRepository reviewRepository;
     private final TourRepository tourRepository;
+    private final ReviewSagaPublisher sagaPublisher;
     private final HttpClient httpClient = HttpClient.newHttpClient();
     private final ObjectMapper objectMapper = new ObjectMapper();
 
-    public ReviewService(ReviewRepository reviewRepository, TourRepository tourRepository){
+    public ReviewService(ReviewRepository reviewRepository,
+                         TourRepository tourRepository,
+                         ReviewSagaPublisher sagaPublisher) {
         this.reviewRepository = reviewRepository;
         this.tourRepository = tourRepository;
+        this.sagaPublisher = sagaPublisher;
         this.objectMapper.registerModule(new com.fasterxml.jackson.datatype.jsr310.JavaTimeModule());
     }
 
-    public ReviewResponseDto createReview(Long userId, Long tourId, CreateReviewDto dto){
-        if(dto.getScore() == null || dto.getScore() < 1 || dto.getScore() > 5){
+    public ReviewResponseDto createReview(Long userId, Long tourId, CreateReviewDto dto) {
+        if (dto.getScore() == null || dto.getScore() < 1 || dto.getScore() > 5) {
             throw new IllegalArgumentException("Score must be between 1 and 5");
         }
 
-        tourRepository.findById(tourId).orElseThrow(()->new RuntimeException("Tour not found"));
+        tourRepository.findById(tourId).orElseThrow(() -> new RuntimeException("Tour not found"));
 
-        reviewRepository.findByTourIdAndUserId(tourId, userId).ifPresent(r->{
+        reviewRepository.findByTourIdAndUserId(tourId, userId).ifPresent(r -> {
             throw new RuntimeException("You have already posted your review");
         });
 
@@ -51,14 +61,55 @@ public class ReviewService {
         review.setPostedAt(LocalDateTime.now());
         review.setPictures(dto.getPictures());
 
-        reviewRepository.save(review);
+        Review saved = reviewRepository.save(review);
 
-        TouristProfileDto tourist = fetchTouristProfile(userId);
-        return toResponseDto(review, tourist);
+        TouristProfileDto tourist = validateAndFetchTourist(userId, saved.getId(), tourId);
+
+        return toResponseDto(saved, tourist);
     }
 
-    //Separated for better visibillity since I couldn't see anything when it was all in one place
-    private ReviewResponseDto toResponseDto(Review review, TouristProfileDto tourist){
+    private TouristProfileDto validateAndFetchTourist(Long userId, Long reviewId, Long tourId) {
+        try {
+            HttpRequest request = HttpRequest.newBuilder()
+                    .uri(URI.create("http://stakeholder-service:8081/internal/users/tourists/" + userId))
+                    .GET()
+                    .build();
+
+            HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
+
+            if (response.statusCode() == 404) {
+                log.warn("SAGA: Tourist {} not found, rejecting review {}", userId, reviewId);
+                sagaPublisher.publishRejected(reviewId, userId, tourId);
+                throw new RuntimeException("Tourist not found, review rejected");
+            }
+
+            if (response.statusCode() != 200) {
+                log.warn("SAGA: Stakeholder service returned {}, rejecting review {}", response.statusCode(), reviewId);
+                sagaPublisher.publishRejected(reviewId, userId, tourId);
+                throw new RuntimeException("Failed to validate tourist, review rejected");
+            }
+
+            TouristProfileDto tourist = objectMapper.readValue(response.body(), TouristProfileDto.class);
+
+            if (tourist.isBlocked()) {
+                log.warn("SAGA: Tourist {} is blocked, rejecting review {}", userId, reviewId);
+                sagaPublisher.publishRejected(reviewId, userId, tourId);
+                throw new RuntimeException("Tourist is blocked, review rejected");
+            }
+
+            log.info("SAGA: Tourist {} validated, publishing review.validated for review {}", userId, reviewId);
+            sagaPublisher.publishValidated(reviewId, userId, tourId);
+
+            return tourist;
+
+        } catch (IOException | InterruptedException e) {
+            log.error("SAGA: Failed to reach stakeholder service: {}", e.getMessage());
+            sagaPublisher.publishRejected(reviewId, userId, tourId);
+            throw new RuntimeException("Failed to reach stakeholder service, review rejected");
+        }
+    }
+
+    private ReviewResponseDto toResponseDto(Review review, TouristProfileDto tourist) {
         ReviewResponseDto dto = new ReviewResponseDto();
         dto.setId(review.getId());
         dto.setTourId(review.getTourId());
@@ -77,8 +128,8 @@ public class ReviewService {
                 .collect(Collectors.toList());
     }
 
-    private TouristProfileDto fetchTouristProfile(Long userId){
-        try{
+    private TouristProfileDto fetchTouristProfile(Long userId) {
+        try {
             HttpRequest request = HttpRequest.newBuilder()
                     .uri(URI.create("http://stakeholder-service:8081/internal/users/tourists/" + userId))
                     .GET()
@@ -91,7 +142,7 @@ public class ReviewService {
             }
 
             return objectMapper.readValue(response.body(), TouristProfileDto.class);
-        } catch(IOException | InterruptedException e){
+        } catch (IOException | InterruptedException e) {
             throw new RuntimeException("Failed to reach stakeholder service: " + e.getMessage());
         }
     }

@@ -149,7 +149,7 @@ const fetchPosition = async () => {
   error.value = ''
 
   try {
-    const response = await fetch(`${baseUrl}/tour-service/api/tour-executions/${storedId}`, {
+    const response = await fetch(`${baseUrl}/tour-service/api/positions/${storedId}`, {
       headers: {
         ...getAuthHeader(),
       },
@@ -195,8 +195,8 @@ const persistLocation = async (latitude, longitude) => {
 
   try {
     const endpoint = positionId.value
-      ? `${baseUrl}/tour-service/api/tour-executions/${positionId.value}/update-position`
-      : `${baseUrl}/tour-service/api/tour-executions`
+      ? `${baseUrl}/tour-service/api/positions/${positionId.value}/update-position`
+      : `${baseUrl}/tour-service/api/positions`
 
     const payload = positionId.value
       ? { longitude, latitude }
