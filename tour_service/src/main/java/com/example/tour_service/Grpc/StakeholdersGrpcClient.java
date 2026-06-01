@@ -25,7 +25,7 @@ public class StakeholdersGrpcClient {
      * Na localhost: "localhost:50052"
      */
     public StakeholdersGrpcClient() {
-        String target = "stakeholders-service:50052";    // Docker
+        String target = "stakeholder-service:50052";    // Docker
         // String target = "localhost:50052";            // Lokalno
 
         this.channel = ManagedChannelBuilder

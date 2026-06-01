@@ -31,7 +31,10 @@ public class TourController {
             return ResponseEntity.status(403).body("Samo vodiči mogu da kreiraju ture.");
         }
         Optional<Tour> tour = tourService.createTour(userId, role, createTourDto);
-        return ResponseEntity.ok(tour.get());
+        return tour
+                .map(t -> ResponseEntity.ok((Object) t))
+                .orElse(ResponseEntity.status(500).body("Tura nije kreirana. Provjeri da li stakeholders servis radi."));
+
     }
 
     @GetMapping("/getMyTours")
