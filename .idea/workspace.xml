@@ -4,7 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e2b21c26-79b6-4a01-88ce-a3bb2c4d82a2" name="Changes" comment="" />
+    <list default="true" id="e2b21c26-79b6-4a01-88ce-a3bb2c4d82a2" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -44,9 +46,9 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "Spring Boot.StakeholdersServiceApplication.executor": "Run",
-    "git-widget-placeholder": "teodorakt3",
+    "git-widget-placeholder": "dev",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "D:/My Documents/GitHub/pr/SOA-tourist-app/tour_service",
+    "last_opened_file_path": "C:/Users/marij/OneDrive/Desktop/SOA/SOA-tourist-app",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -87,6 +89,7 @@
       <workItem from="1775839564035" duration="7036000" />
       <workItem from="1775847207171" duration="61000" />
       <workItem from="1778836428436" duration="608000" />
+      <workItem from="1780571255442" duration="1497000" />
     </task>
     <servers />
   </component>

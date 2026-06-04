@@ -1,0 +1,17 @@
+apiVersion: 1
+
+# Ovo sam dodala samo kako bi Grafana autommatski napravila dashboard
+# U suprotnom bi sad svako iz tima moram sam da pravi moj dashboard
+# Preporucujem you do the same
+
+providers:
+  - name: 'Host Metrics Dashboard'
+    orgId: 1
+    folder: 'Monitoring'
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 30
+    allowUiUpdates: true
+    options:
+      path: /etc/grafana/provisioning/dashboards
+ 
