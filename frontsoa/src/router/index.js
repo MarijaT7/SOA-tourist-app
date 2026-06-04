@@ -6,10 +6,10 @@ import Register from '../views/Register.vue'
 import Profile from '../views/Profile.vue'
 import Users from '../views/Users.vue'
 import Tours from '../views/Tours.vue'
-import PositionSimulator from '../views/PositionSimulator.vue'
 import PurchasedTours from '../views/PurchasedTours.vue'
-import { isGuide, isLoggedIn, isTourist } from '../utils/auth'
+import { isAdmin, isGuide, isLoggedIn, isTourist } from '../utils/auth'
 import TourExecution from '../views/TourExecution.vue'
+import AdminUsers from '../views/AdminUsers.vue'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -33,11 +33,6 @@ const router = createRouter({
       meta: { requiresAuth: true, requiresGuide: true },
     },
     {
-      path: '/simulator',
-      component: PositionSimulator,
-      meta: { requiresAuth: true, requiresTourist: true },
-    },
-    {
       path: '/purchased-tours',
       component: PurchasedTours,
       meta: { requiresAuth: true, requiresTourist: true },
@@ -46,6 +41,11 @@ const router = createRouter({
       path: '/tour-execution/:tourId',
       component: TourExecution,
       meta: { requiresAuth: true, requiresTourist: true },
+    },
+    {
+      path: '/admin/users',
+      component: AdminUsers,
+      meta: { requiresAuth: true, requiresAdmin: true },
     },
   ],
 })
@@ -63,6 +63,11 @@ router.beforeEach((to) => {
   if (to.meta?.requiresTourist) {
     if (!isLoggedIn()) return '/login'
     if (!isTourist()) return '/'
+  }
+
+  if (to.meta?.requiresAdmin) {
+    if (!isLoggedIn()) return '/login'
+    if (!isAdmin()) return '/'
   }
 
   if (to.meta?.requiresAuth && !isLoggedIn()) {
