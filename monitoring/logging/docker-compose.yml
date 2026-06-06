@@ -1,0 +1,38 @@
+services:
+  loki:
+    image: grafana/loki:main-5206e3a
+    networks:
+      - monitoring-log
+
+  grafana:
+    image: grafana/grafana:8.5.3
+    ports:
+      - "3001:3000"
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_SECURITY_ADMIN_USER: admin
+    volumes:
+      - grafana-logs:/var/lib/grafana
+      - ./grafana/dashboards:/var/lib/grafana/dashboards
+      - ./grafana/provisioning:/etc/grafana/provisioning
+    networks:
+      - monitoring-log
+    restart: unless-stopped
+
+  fluent-bit:
+    image: grafana/fluent-bit-plugin-loki:main-5206e3a-amd64
+    volumes:
+      - ./fluent-bit/config/fluent-bit.conf:/fluent-bit/etc/fluent-bit.conf
+    ports:
+      - "24224:24224"
+      - "24224:24224/udp"
+    networks:
+      - monitoring-log
+
+volumes:
+  grafana-logs:
+    name: grafana-logs
+
+networks:
+  monitoring-log:
+    name: monitoring-log
