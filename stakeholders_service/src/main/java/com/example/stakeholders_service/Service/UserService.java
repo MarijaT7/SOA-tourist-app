@@ -218,6 +218,7 @@ public class UserService {
         }
 
         return new InternalUserProfileDTO(
+            user.getUserId(),
                 user.getFirstName(),
                 user.getLastName(),
                 user.getUsername(),

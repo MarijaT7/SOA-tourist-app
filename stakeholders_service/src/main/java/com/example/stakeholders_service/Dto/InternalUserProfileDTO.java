@@ -3,6 +3,7 @@ package com.example.stakeholders_service.Dto;
 import com.example.stakeholders_service.Model.User;
 
 public class InternalUserProfileDTO {
+    private Long id;
     private String firstName;
     private String lastName;
     private String userName;
@@ -11,7 +12,8 @@ public class InternalUserProfileDTO {
     private String biography;
     private String motto;
 
-    public InternalUserProfileDTO(String firstName, String lastName, String userName, String email, String profileImage, String biography, String motto) {
+    public InternalUserProfileDTO(Long id, String firstName, String lastName, String userName, String email, String profileImage, String biography, String motto) {
+        this.id=id;
         this.firstName = firstName;
         this.lastName = lastName;
         this.userName = userName;
@@ -23,6 +25,7 @@ public class InternalUserProfileDTO {
 
     public static InternalUserProfileDTO fromUser(User user) {
         return new InternalUserProfileDTO(
+            user.getUserId(),
                 user.getFirstName(),
                 user.getLastName(),
                 user.getUsername(),
@@ -76,7 +79,8 @@ public class InternalUserProfileDTO {
     public String getBiography() {
         return biography;
     }
-
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
     public void setBiography(String biography) {
         this.biography = biography;
     }

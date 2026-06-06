@@ -95,7 +95,7 @@
                 <textarea
                   v-model="newComment"
                   rows="3"
-                  placeholder="Napišite komentar... (podržava Markdown)"
+                  placeholder="Napišite komentar... "
                 ></textarea>
                 <button
                   class="btn-comment"
@@ -170,7 +170,9 @@ export default {
         })
         if (!res.ok) throw new Error()
         const data = await res.json()
-        this.posts = data.slice().reverse()
+        const payload= parseJwt(getToken())
+        const userId= Number(payload?.user_id ?? payload?.sub)
+        this.posts = data.filter(p=>p.userId === userId).reverse()
       } catch {
         this.error = 'Nije moguće učitati blogove.'
       } finally {
