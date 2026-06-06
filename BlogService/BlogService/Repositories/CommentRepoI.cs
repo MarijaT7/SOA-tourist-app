@@ -7,5 +7,7 @@ namespace BlogService.Repositories
         Comment Add(Comment comment);
         Comment Update(Comment comment);
         Comment GetById(int id);
+
+        List<Comment> GetByBlogPostId(int blogPostId);
     }
 }

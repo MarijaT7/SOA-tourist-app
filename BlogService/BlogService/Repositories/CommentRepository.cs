@@ -1,5 +1,6 @@
 ﻿using BlogService.Data;
 using BlogService.Model;
+using Microsoft.EntityFrameworkCore;
 
 namespace BlogService.Repositories
 {
@@ -24,6 +25,11 @@ namespace BlogService.Repositories
         }
         public Comment GetById(int id) {
             return dbContext.Comments.FirstOrDefault(c => c.Id == id);
+        }
+
+        public List<Comment> GetByBlogPostId(int blogPostId)
+        {
+            return dbContext.Comments.Where(c => c.BlogPostId == blogPostId).ToList();
         }
     }
 }

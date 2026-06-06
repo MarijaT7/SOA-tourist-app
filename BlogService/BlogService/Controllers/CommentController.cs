@@ -1,4 +1,5 @@
 ﻿using BlogService.Dto;
+using BlogService.Model;
 using BlogService.Repositories;
 using BlogService.Services;
 using Microsoft.AspNetCore.Mvc;
@@ -29,6 +30,11 @@ namespace BlogService.Controllers
             if(result== null)
                 return NotFound();
             return Ok(result);
-        } 
+        }
+        [HttpGet("post/{postId}")]
+        public IActionResult GetByPost(int postId)
+        {
+            return Ok(commentServiceI.GetByBlogPostId(postId));
+        }
     }
 }

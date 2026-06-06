@@ -10,6 +10,7 @@ import PurchasedTours from '../views/PurchasedTours.vue'
 import { isAdmin, isGuide, isLoggedIn, isTourist } from '../utils/auth'
 import TourExecution from '../views/TourExecution.vue'
 import AdminUsers from '../views/AdminUsers.vue'
+import CreateBlog from '../views/CreateBlog.vue'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -46,6 +47,11 @@ const router = createRouter({
       path: '/admin/users',
       component: AdminUsers,
       meta: { requiresAuth: true, requiresAdmin: true },
+    },
+    {
+      path: '/blog/create',
+      component: CreateBlog,
+      meta: { requiresAuth: true },
     },
   ],
 })

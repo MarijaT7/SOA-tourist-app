@@ -46,15 +46,6 @@ const logout = () => {
     </header>
 
     <main :class="['content', { 'content-auth': isAuthRoute }]">
-      <section v-if="route.path === '/'" class="hero">
-        <div>
-          <h1>Dobrodošli u TourApp</h1>
-          <p>
-            Otkrij destinacije, planiraj ture i uživaj u putovanjima.
-          </p>
-        </div>
-      </section>
-
       <router-view />
     </main>
   </div>
