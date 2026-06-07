@@ -7,6 +7,7 @@ import Profile from '../views/Profile.vue'
 import Users from '../views/Users.vue'
 import Tours from '../views/Tours.vue'
 import PurchasedTours from '../views/PurchasedTours.vue'
+import PublishedToursBrowse from '../views/PublishedToursBrowse.vue'
 import { isAdmin, isGuide, isLoggedIn, isTourist } from '../utils/auth'
 import TourExecution from '../views/TourExecution.vue'
 import AdminUsers from '../views/AdminUsers.vue'
@@ -32,6 +33,11 @@ const router = createRouter({
       path: '/tours',
       component: Tours,
       meta: { requiresAuth: true, requiresGuide: true },
+    },
+    {
+      path: '/browse-tours',
+      component: PublishedToursBrowse,
+      meta: { requiresAuth: true, requiresTourist: true },
     },
     {
       path: '/purchased-tours',
