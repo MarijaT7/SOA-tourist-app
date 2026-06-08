@@ -12,6 +12,7 @@ import { isAdmin, isGuide, isLoggedIn, isTourist } from '../utils/auth'
 import TourExecution from '../views/TourExecution.vue'
 import AdminUsers from '../views/AdminUsers.vue'
 import CreateBlog from '../views/CreateBlog.vue'
+import ShoppingCart from '../views/ShoppingCart.vue'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -59,6 +60,11 @@ const router = createRouter({
       component: CreateBlog,
       meta: { requiresAuth: true },
     },
+    {
+    path: '/shopping-cart',
+    component: ShoppingCart,
+    meta: { requiresAuth: true }
+  }
   ],
 })
 

@@ -8,6 +8,8 @@ const tours       = ref([])
 const loading     = ref(false)
 const error       = ref('')
 const selectedTour = ref(null)
+const addingToCart = ref(false) 
+const cartMessage = ref('')
 
 const TRANSPORT_LABELS = { WALKING: '🚶 Peške', BICYCLE: '🚲 Bicikl', CAR: '🚗 Auto' }
 
@@ -24,6 +26,42 @@ const fetchTours = async () => {
     tours.value = await res.json()
     if (tours.value.length) selectedTour.value = tours.value[0]
   } catch { error.value = 'Server nije dostupan.' } finally { loading.value = false }
+}
+
+
+const addToCart = async () => {
+  if (!selectedTour.value) return
+  
+  addingToCart.value = true
+  cartMessage.value = ''
+  
+  try {
+    const res = await fetch(`${baseUrl}/tour-service/api/shopping-cart/add`, {
+      method: 'POST',
+      headers: {
+        ...getAuthHeader(),
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        tourId: selectedTour.value.id,
+        tourName: selectedTour.value.title,
+        price: selectedTour.value.price || 0
+      })
+    })
+    
+    if (!res.ok) {
+      const d = await res.json().catch(() => ({}))
+      cartMessage.value = `${d.message || 'Greška pri dodavanju u korpu'}`
+      return
+    }
+    
+    cartMessage.value = 'Tura je dodata u korpu!'
+    setTimeout(() => { cartMessage.value = '' }, 3000)
+  } catch (err) {
+    cartMessage.value = `${err.message}`
+  } finally {
+    addingToCart.value = false
+  }
 }
 
 onMounted(fetchTours)
@@ -114,6 +152,20 @@ onMounted(fetchTours)
             </div>
           </div>
         </div>
+
+        <div class="action-section">
+          <button 
+            class="btn-add-cart"
+            @click="addToCart"
+            :disabled="addingToCart"
+          >
+            {{ addingToCart ? 'Dodavanje...' : '🛒 Dodaj u korpu' }}
+          </button>
+          <div v-if="cartMessage" :class="['cart-message', { success: cartMessage.includes('✅') }]">
+            {{ cartMessage }}
+          </div>
+        </div>
+
       </section>
 
       <section v-else class="detail-panel empty">
@@ -224,6 +276,38 @@ onMounted(fetchTours)
 .kp-name { font-weight: 700; font-size: 15px; }
 .kp-desc { font-size: 13px; color: var(--muted); line-height: 1.55; }
 .kp-coords { font-size: 12px; color: var(--muted); margin-top: 4px; font-family: monospace; }
+
+
+.action-section {
+  display: flex; flex-direction: column; gap: 12px;
+  padding-top: 12px; border-top: 1px solid var(--border);
+}
+ 
+.btn-add-cart {
+  padding: 12px 20px; border-radius: 12px;
+  background: linear-gradient(135deg, #ff5a1e, #ff7a3f);
+  color: white; font-weight: 700; font-size: 14px;
+  border: none; cursor: pointer;
+  transition: transform .15s, box-shadow .2s;
+}
+.btn-add-cart:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(255,90,30,.3);
+}
+.btn-add-cart:disabled {
+  opacity: 0.6; cursor: not-allowed;
+}
+ 
+.cart-message {
+  padding: 10px 14px; border-radius: 10px; font-size: 13px;
+  background: rgba(255,100,100,.12); border: 1px solid rgba(255,100,100,.3);
+  color: #ff8888;
+}
+.cart-message.success {
+  background: rgba(100,200,100,.12); border-color: rgba(100,200,100,.3);
+  color: #90ee90;
+}
+
 
 @media (max-width: 760px) {
   .layout { grid-template-columns: 1fr; }
