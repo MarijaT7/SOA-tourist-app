@@ -17,6 +17,16 @@ scrape_configs:
         replacement: 'host-machine'              # Ovim sam samo preimenovala dashboard
 
  
+  # cAdvisor - per-container metrics (CPU, memory, network, disk)
+  - job_name: 'cadvisor'
+    static_configs:
+      - targets: ['cadvisor:8080']
+    metric_relabel_configs:
+      - source_labels: [container_label_com_docker_compose_service]
+        target_label: service
+      - source_labels: [name]
+        target_label: container_name
+
   # Ovde mu kazem da može da prati sam svoje metrike
  
   - job_name: 'prometheus'
