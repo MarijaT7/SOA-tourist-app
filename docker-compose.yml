@@ -3,7 +3,25 @@ x-logging: &fluent-bit
   options:
     fluentd-address: localhost:24224
 
+x-jaeger-env: &jaeger-env
+  JAEGER_ENDPOINT: http://jaeger:14268/api/traces
+
 services:
+
+  jaeger:
+    image: jaegertracing/all-in-one:1.57
+    container_name: jaeger
+    ports:
+      - "6831:6831/udp"   # Jaeger agent (thrift compact)
+      - "6832:6832/udp"   # Jaeger agent (thrift binary)
+      - "14268:14268"     # HTTP collector (ovo koriste servisi)
+      - "14250:14250"     # gRPC collector
+      - "16686:16686"     # Jaeger UI
+      - "4317:4317"       # OTLP gRPC (koriste Java/C# servisi)
+      - "4318:4318"       # OTLP HTTP
+    environment:
+      - COLLECTOR_OTLP_ENABLED=true
+    restart: unless-stopped
 
   api-gateway:
     build: api_gateway/
@@ -38,12 +56,17 @@ services:
     ports:
       - "8082:8082"
     environment:
+      SPRING_APPLICATION_NAME: follower-service
+      MANAGEMENT_TRACING_ENABLED: true
+      MANAGEMENT_TRACING_SAMPLING_PROBABILITY: 1.0
+      MANAGEMENT_OTLP_TRACING_ENDPOINT: http://jaeger:4318/v1/traces
       SPRING_NEO4J_URI: bolt://neo4j:7687
       SPRING_NEO4J_AUTHENTICATION_USERNAME: neo4j
       SPRING_NEO4J_AUTHENTICATION_PASSWORD: testtest
       JWT_SECRET: your-secure-secret-key-which-is-so-lovely
     depends_on:
       - neo4j
+      - jaeger
 
   rabbitmq:
     image: rabbitmq:3.13-management-alpine
@@ -132,6 +155,7 @@ services:
         condition: service_healthy
       rabbitmq:
         condition: service_healthy
+
 
   tour-db:
     image: postgres:16-alpine
