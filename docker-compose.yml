@@ -115,10 +115,13 @@ services:
       - Jwt__Key=your-secure-secret-key-which-is-so-lovely
       - Jwt__Issuer=AuthService
       - Jwt__Audience=BlogSrrvice
+      - JAEGER_ENDPOINT=http://jaeger:4318/v1/traces
     logging: *fluent-bit
     depends_on:
       blog-db:
         condition: service_healthy
+      jaeger:
+        condition: service_started
 
   stakeholder-service:
     build: stakeholders_service/

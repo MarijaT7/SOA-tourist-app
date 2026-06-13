@@ -1,10 +1,13 @@
+﻿using BlogService.Data;
 using BlogService.Repositories;
 using BlogService.Services;
-using BlogService.Data;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using System.Diagnostics;
 using System.Text;
+using OpenTelemetry.Resources;
+using OpenTelemetry.Trace;
 
 var builder = WebApplication.CreateBuilder(args);
 var jwtSettings = builder.Configuration.GetSection("Jwt");
@@ -31,6 +34,31 @@ builder.Services.AddAuthentication(options =>
     });
 
 // Add services to the container.
+var jaegerEndpoint = Environment.GetEnvironmentVariable("JAEGER_ENDPOINT");
+builder.Services.AddSingleton(new ActivitySource("blog-service"));
+builder.Services.AddOpenTelemetry()
+    .WithTracing(tracerBuilder =>
+    {
+        tracerBuilder
+            .SetResourceBuilder(ResourceBuilder.CreateDefault().AddService("blog-service"))
+            .AddAspNetCoreInstrumentation()
+            .AddSource("blog-service");
+
+        if (!string.IsNullOrEmpty(jaegerEndpoint))
+        {
+         
+            tracerBuilder.AddOtlpExporter(o => {
+                o.Endpoint = new Uri(jaegerEndpoint);
+                o.Protocol = OpenTelemetry.Exporter.OtlpExportProtocol.HttpProtobuf; 
+            });
+        }
+        else
+        {
+            // upisuje trace-ove u konzolu (može se preusmeriti u fajl preko Dockera)
+            tracerBuilder.AddConsoleExporter();
+        }
+    });
+
 
 builder.Services.AddControllers()
     .AddJsonOptions(options=>
