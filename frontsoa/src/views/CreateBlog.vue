@@ -59,7 +59,7 @@
         </div>
 
         <p v-if="serverError" class="server-error">{{ serverError }}</p>
-        <p v-if="success" class="success-msg">Blog uspješno objavljen! Preusmjeravanje...</p>
+        <p v-if="success" class="success-msg">Blog uspešno objavljen! Preusmeravanje...</p>
 
         <div class="actions">
           <RouterLink class="btn-cancel" to="/">Odustani</RouterLink>
@@ -141,7 +141,7 @@ export default {
         this.success = true
         setTimeout(() => this.$router.push('/'), 1200)
       } catch {
-        this.serverError = 'Mrežna greška — da li server radi?'
+        this.serverError = 'Mrežna greška'
       } finally {
         this.loading = false
       }

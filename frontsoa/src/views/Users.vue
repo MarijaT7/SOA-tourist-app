@@ -6,7 +6,7 @@
         <p class="page-sub">
           {{ showingAll
             ? 'Zaprati nekoga da bi video prilagođene preporuke'
-            : 'Korisnici preporučeni na osnovu tvoje mreže' }}
+            : 'Korisnici preporučeni na osnovu tvojih pratilaca' }}
         </p>
       </div>
     </div>
@@ -45,7 +45,7 @@
       </div>
     </div>
 
-    <!-- Profile modal -->
+  
     <Teleport to="body">
       <div v-if="activeUser" class="modal-overlay" @click.self="closeProfile">
         <div class="modal">
@@ -81,7 +81,7 @@
               <span v-else class="badge-following">✓ Pratiš</span>
             </div>
 
-            <!-- Blogs - only if following -->
+   
             <div v-if="followStatus[activeUser.userId]" class="blogs-section">
               <h3 class="blogs-title">Blogovi</h3>
 
@@ -141,7 +141,7 @@ export default {
       this.loading = true
       this.error = ''
       try {
-        // 1. Dohvati sistemske preporuke
+        
         const recRes = await fetch(`${BASE}/follower-service/followers/recommendations`, {
           headers: getAuthHeader(),
         })
@@ -149,18 +149,18 @@ export default {
         const recommended = await recRes.json()
 
         if (recommended.length > 0) {
-          // Korisnik prati nekoga → prikaži sistemske preporuke
+          
           this.users = recommended
           this.showingAll = false
         } else {
-          // Korisnik ne prati nikoga → prikaži sve turiste
+         
           const allRes = await fetch(`${BASE}/stakeholder-service/internal/users/tourists`, {
             headers: getAuthHeader(),
           })
           if (!allRes.ok) throw new Error(`Tourists ${allRes.status}`)
           const tourists = await allRes.json()
 
-          // Isključi trenutnog korisnika iz liste
+ 
           const myId = this.myUserId()
           this.users = tourists
             .filter(u => u.id !== myId)
@@ -176,7 +176,7 @@ export default {
           this.showingAll = true
         }
 
-        // Provjeri follow status za svakog
+      
         await this.loadFollowStatuses()
       } catch (e) {
         this.error = 'Nije moguće učitati korisnike. (' + e.message + ')'
