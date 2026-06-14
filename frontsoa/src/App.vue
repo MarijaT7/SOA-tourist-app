@@ -7,13 +7,31 @@ const router = useRouter()
 const route = useRoute()
 
 const authState = ref(getAuthState())
+const cartCount = ref(0)
 const isAuthRoute = computed(() => ['/login', '/register'].includes(route.path))
 
 const refreshAuth = () => {
   authState.value = getAuthState()
 }
 
-watch(() => route.fullPath, refreshAuth, { immediate: true })
+const fetchCartCount = async () => {
+  if (!authState.value.isTourist) return
+  try {
+    const response = await fetch('http://localhost:8078/tour-service/api/shopping-cart/my-cart', {
+      headers: {
+        'Authorization': `Bearer ${localStorage.getItem('authToken')}`
+      }
+    })
+    if (response.ok) {
+      const data = await response.json()
+      cartCount.value = data.items?.length || 0
+    }
+  } catch (err) {
+    console.error('Greška pri učitavanju korpe:', err)
+  }
+}
+
+watch(() => route.fullPath, refreshAuth, fetchCartCount() , { immediate: true })
 
 const logout = () => {
   clearToken()
@@ -32,8 +50,12 @@ const logout = () => {
           <RouterLink class="nav-link" to="/">Početna</RouterLink>
           <RouterLink v-if="authState.isLoggedIn" class="nav-link" to="/users">Preporučeni</RouterLink>
           <RouterLink v-if="authState.isGuide" class="nav-link" to="/tours">Ture</RouterLink>
+          <RouterLink v-if="authState.isTourist" class="nav-link" to="/browse-tours">Pregled tura</RouterLink>
           <RouterLink v-if="authState.isTourist" class="nav-link" to="/purchased-tours">Kupljene ture</RouterLink>
-          <RouterLink v-if="authState.isTourist" class="nav-link" to="/simulator">Simulator</RouterLink>
+          <RouterLink v-if="authState.isAdmin" class="nav-link" to="/admin/users">Administracija</RouterLink>
+          <RouterLink v-if="authState.isTourist" class="nav-link cart-link" to="/shopping-cart">
+            🛒 Korpa <span v-if="cartCount > 0" class="cart-badge">{{ cartCount }}</span>
+          </RouterLink>
         </nav>
       </div>
 
@@ -46,15 +68,6 @@ const logout = () => {
     </header>
 
     <main :class="['content', { 'content-auth': isAuthRoute }]">
-      <section v-if="route.path === '/'" class="hero">
-        <div>
-          <h1>Dobrodošli u TourApp</h1>
-          <p>
-            Otkrij destinacije, planiraj ture i uživaj u putovanjima.
-          </p>
-        </div>
-      </section>
-
       <router-view />
     </main>
   </div>
@@ -233,6 +246,30 @@ a {
   text-transform: uppercase;
   letter-spacing: 0.16em;
   color: var(--accent);
+}
+
+.cart-link {
+  position: relative;
+  background: var(--accent-soft);
+  color: var(--accent) !important;
+}
+
+.cart-link:hover {
+  background: rgba(255, 90, 30, 0.2);
+}
+
+.cart-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin-left: 6px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
 }
 
 @media (max-width: 960px) {

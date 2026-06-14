@@ -56,7 +56,7 @@ const formatDifficulty = (value) => {
 }
 
 const getKeypointId = (point) => point?.id ?? point?.keyPointId ?? point?.keypointId
-const getKeypointTitle = (point) => point?.name ?? point?.title ?? 'Kljucna tacka'
+const getKeypointTitle = (point) => point?.name ?? point?.title ?? 'Ključna tačka'
 const getKeypointCoords = (point) => {
   const latitude = Number(point?.latitude ?? point?.lat)
   const longitude = Number(point?.longitude ?? point?.lng)
@@ -96,6 +96,19 @@ const initMap = () => {
 const buildTooltipContent = (point) => {
   const container = document.createElement('div')
   container.className = 'keypoint-tooltip'
+
+  if (point.imageUrl) {
+    const image = document.createElement('img')
+    image.src = point.imageUrl
+    image.altt = getKeypointTitle(point)
+    container.appendChild(image)
+  } else {
+    const placeholder = document.createElement('div')
+    placeholder.className = 'keypoint-placeholder'
+    placeholder.textContent = 'Nema slike'
+    container.appendChild(placeholder)
+  }
+
   const title = document.createElement('div')
   title.className = 'keypoint-title'
   title.textContent = getKeypointTitle(point)
@@ -146,13 +159,13 @@ const fetchPurchasedTours = async () => {
     })
     if (!response.ok) {
       const data = await response.json().catch(() => ({}))
-      toursError.value = data.message || `Greska pri ucitavanju (${response.status}).`
+      toursError.value = data.message || `Greška pri učitavanju (${response.status}).`
       tours.value = []
       return
     }
     tours.value = await response.json()
   } catch {
-    toursError.value = 'Mrezna greska - server nije dostupan.'
+    toursError.value = 'Mrežna greška - server nije dostupan.'
   } finally {
     toursLoading.value = false
   }
@@ -169,13 +182,13 @@ const fetchKeypoints = async (tour) => {
     })
     if (!response.ok) {
       const data = await response.json().catch(() => ({}))
-      keypointsError.value = data.message || `Greska pri ucitavanju (${response.status}).`
+      keypointsError.value = data.message || `Greška pri učitavanju (${response.status}).`
       keypoints.value = []
       return
     }
     keypoints.value = await response.json()
   } catch {
-    keypointsError.value = 'Mrezna greska - server nije dostupan.'
+    keypointsError.value = 'Mrežna greška - server nije dostupan.'
   } finally {
     keypointsLoading.value = false
   }
@@ -213,7 +226,7 @@ onBeforeUnmount(() => {
     <header class="page-header">
       <div>
         <h1>Kupljene ture</h1>
-        <p>Izaberi turu da vidis detalje i kljucne tacke, zatim je pokreni.</p>
+        <p>Izaberi turu da vidiš detalje i ključne tačke, zatim je pokreni.</p>
       </div>
     </header>
 
@@ -222,10 +235,10 @@ onBeforeUnmount(() => {
       <aside class="panel">
         <div class="panel-title">Lista tura</div>
 
-        <div v-if="toursLoading" class="state">Ucitavanje tura...</div>
+        <div v-if="toursLoading" class="state">Učitavanje tura...</div>
         <p v-if="toursError" class="state error">{{ toursError }}</p>
         <div v-if="!toursLoading && !toursError && tours.length === 0" class="state">
-          Trenutno nemas kupljenih tura.
+          Trenutno nemaš kupljenih tura.
         </div>
 
         <div class="tour-list">
@@ -233,18 +246,18 @@ onBeforeUnmount(() => {
             v-for="tour in tours"
             :key="getTourId(tour)"
             type="button"
-            class="tour-card"
-            :class="{ selected: isSelectedTour(tour) }"
+            class="item"
+            :class="{ active: isSelectedTour(tour) }"
             @click="selectTour(tour)"
           >
-            <div class="tour-title">{{ getTourTitle(tour) }}</div>
-            <div class="tour-meta">
-              <span class="pill">{{ formatDifficulty(tour.difficulty) }}</span>
-              <span v-if="tour.lengthInKm" class="pill">{{ tour.lengthInKm }} km</span>
+            <div class="item-title">{{ getTourTitle(tour) }}</div>
+            <div class="tour-details">
+              <div class="item-meta">Opis: {{ getTourDescription(tour) }}</div>
+              <div class="item-meta">Težina: {{ formatDifficulty(tour.difficulty) }}</div>
+              <div class="item-meta" v-if="tour.lengthInKm">Dužina: {{ formatDifficulty(tour.lengthInKm)}} km</div>
             </div>
-            <p class="tour-desc">{{ getTourDescription(tour) }}</p>
-            <div v-if="getTourTags(tour).length" class="tour-tags">
-              <span v-for="tag in getTourTags(tour)" :key="tag" class="tag">#{{ tag }}</span>
+            <div v-if="getTourTags(tour).length" class="tag-row">
+              <span v-for="tag in getTourTags(tour)" :key="tag" class="tag-pill">{{ tag }}</span>
             </div>
           </button>
         </div>
@@ -254,9 +267,9 @@ onBeforeUnmount(() => {
       <section class="map-panel">
         <div ref="mapRef" class="map"></div>
         <div class="map-hint">
-          <span v-if="!selectedTour">Izaberi turu da vidis rutu kljucnih tacaka na mapi.</span>
-          <span v-else-if="keypointsLoading">Ucitavanje kljucnih tacaka...</span>
-          <span v-else-if="sortedKeypoints.length === 0">Ova tura nema kljucnih tacaka.</span>
+          <span v-if="!selectedTour">Izaberi turu da vidiš rutu ključnih tačaka na mapi.</span>
+          <span v-else-if="keypointsLoading">Učitavanje ključnih tačaka...</span>
+          <span v-else-if="sortedKeypoints.length === 0">Ova tura nema ključnih tačaka.</span>
           <span v-else>Ruta ture prikazana na mapi.</span>
         </div>
       </section>
@@ -270,24 +283,27 @@ onBeforeUnmount(() => {
 
           <div v-else class="execution-info">
             <div class="info-row">
-              <span>Naziv</span>
+              <span>Naziv: </span>
               <strong>{{ getTourTitle(selectedTour) }}</strong>
             </div>
             <div class="info-row" v-if="selectedTour.difficulty">
-              <span>Tezina</span>
+              <span>Težina: </span>
               <strong>{{ formatDifficulty(selectedTour.difficulty) }}</strong>
             </div>
             <div class="info-row" v-if="selectedTour.lengthInKm">
-              <span>Duzina</span>
+              <span>Dužina: </span>
               <strong>{{ selectedTour.lengthInKm }} km</strong>
             </div>
             <div class="info-row" v-if="selectedTour.price != null">
-              <span>Cena</span>
+              <span>Cena: </span>
               <strong>{{ selectedTour.price === 0 ? 'Besplatno' : selectedTour.price + ' RSD' }}</strong>
             </div>
-            <p class="tour-desc-detail">{{ getTourDescription(selectedTour) }}</p>
-            <div v-if="getTourTags(selectedTour).length" class="tour-tags">
-              <span v-for="tag in getTourTags(selectedTour)" :key="tag" class="tag">#{{ tag }}</span>
+            <div class="info-row" v-if="selectedTour.price != null">
+              <span>Opis: </span>
+              <strong>{{ getTourDescription(selectedTour) }}</strong>
+            </div>
+            <div v-if="getTourTags(selectedTour).length" class="tag-row">
+              <span v-for="tag in getTourTags(selectedTour)" :key="tag" class="tag-pill">{{ tag }}</span>
             </div>
           </div>
 
@@ -301,24 +317,24 @@ onBeforeUnmount(() => {
               :disabled="keypointsLoading"
               @click="fetchKeypoints(selectedTour)"
             >
-              Osvezi tacke
+              Osveži tačke
             </button>
           </div>
         </div>
 
         <div class="drawer">
-          <div class="drawer-title">Kljucne tacke</div>
+          <div class="drawer-title">Ključne tačke</div>
 
-          <div v-if="!selectedTour" class="state">Izaberi turu da vidis kljucne tacke.</div>
-          <div v-else-if="keypointsLoading" class="state">Ucitavanje kljucnih tacaka...</div>
+          <div v-if="!selectedTour" class="state">Izaberi turu da vidiš ključne tačke.</div>
+          <div v-else-if="keypointsLoading" class="state">Učitavanje ključnih tačaka...</div>
           <div v-else-if="keypointsError" class="state error">{{ keypointsError }}</div>
-          <div v-else-if="sortedKeypoints.length === 0" class="state">Kljucne tacke nisu dostupne.</div>
+          <div v-else-if="sortedKeypoints.length === 0" class="state">Ključne tačke nisu dostupne.</div>
           <div v-else>
-            <div class="progress">{{ sortedKeypoints.length }} kljucnih tacaka</div>
+            <div class="progress">{{ sortedKeypoints.length }} ključnih tačaka</div>
             <ul class="keypoint-list">
               <li v-for="point in sortedKeypoints" :key="getKeypointId(point)">
                 <span class="dot"></span>
-                <div>
+                <div style="flex: 1;">
                   <div class="kp-title">{{ getKeypointTitle(point) }}</div>
                   <div class="kp-coords" v-if="getKeypointCoords(point)">
                     {{ getKeypointCoords(point).latitude.toFixed(5) }},
@@ -394,67 +410,66 @@ onBeforeUnmount(() => {
   gap: 12px;
 }
 
-.tour-card {
-  background: rgba(255, 255, 255, 0.03);
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: 14px;
   border: 1px solid transparent;
-  border-radius: 16px;
-  padding: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
   text-align: left;
   cursor: pointer;
   transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
-  color: inherit;
+  width: 100%;
+  font-family: inherit;
+  font-size: inherit;
+  appearance: none;
+  -webkit-appearance: none;
 }
 
-.tour-card:hover {
+.item:hover {
   transform: translateY(-1px);
   border-color: rgba(255, 255, 255, 0.12);
 }
 
-.tour-card.selected {
-  border-color: rgba(255, 90, 30, 0.7);
-  box-shadow: 0 0 0 1px rgba(255, 90, 30, 0.3);
+.item.active {
+  border-color: var(--accent);
+  box-shadow: 0 10px 24px rgba(255, 90, 30, 0.18);
 }
 
-.tour-title {
+.item-title {
   font-weight: 600;
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 
-.tour-meta {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 8px;
-}
-
-.pill {
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.tour-desc {
-  font-size: 14px;
-  color: var(--muted);
-  margin-bottom: 8px;
-}
-
-.tour-desc-detail {
+.item-meta {
   font-size: 13px;
   color: var(--muted);
-  line-height: 1.5;
 }
 
-.tour-tags {
+
+.tour-details {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tag-row {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
 }
 
-.tag {
+.tag-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   font-size: 11px;
-  color: rgba(255, 255, 255, 0.45);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .map-panel {
@@ -471,14 +486,14 @@ onBeforeUnmount(() => {
 
 .map-hint {
   position: absolute;
-  left: 20px;
-  bottom: 18px;
-  background: rgba(13, 13, 13, 0.8);
+  top: 16px;
+  left: 16px;
+  background: rgba(20, 20, 20, 0.9);
   border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 8px 14px;
-  font-size: 12px;
   color: var(--muted);
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 13px;
 }
 
 .drawer-column {
@@ -494,6 +509,14 @@ onBeforeUnmount(() => {
 
 .state.error {
   color: #fca5a5;
+}
+
+.state.warning {
+  color: #facc15;
+}
+
+.state.success {
+  color: #86efac;
 }
 
 .execution-info {
@@ -536,6 +559,7 @@ onBeforeUnmount(() => {
   align-items: center;
   font-size: 14px;
   color: var(--muted);
+  width: 100%;
 }
 
 .keypoint-list .dot {
@@ -585,39 +609,15 @@ onBeforeUnmount(() => {
   border-color: var(--border);
 }
 
+.btn.danger {
+  border-color: rgba(248, 113, 113, 0.6);
+  color: #f87171;
+}
+
 .btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
   transform: none;
-}
-
-.keypoint-marker span {
-  display: block;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  border: 2px solid #ff5a1e;
-  background: rgba(255, 90, 30, 0.2);
-  box-shadow: 0 0 10px rgba(255, 90, 30, 0.3);
-}
-
-.keypoint-tooltip-wrapper {
-  background: rgba(15, 15, 15, 0.95);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  color: var(--text);
-  border-radius: 12px;
-  padding: 10px 12px;
-}
-
-.keypoint-tooltip {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.keypoint-title {
-  font-weight: 600;
-  font-size: 13px;
 }
 
 @media (max-width: 1100px) {
@@ -628,5 +628,72 @@ onBeforeUnmount(() => {
   .map {
     height: 420px;
   }
+}
+
+/* Leaflet markeri */
+:deep(.keypoint-marker) {
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+}
+
+:deep(.keypoint-marker span) {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ff5a1e;
+  box-shadow: 0 0 0 4px rgba(255, 90, 30, 0.25);
+}
+
+:deep(.location-marker) {
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+}
+
+:deep(.keypoint-tooltip-wrapper) {
+  background: rgba(12, 12, 12, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 8px 10px;
+  color: var(--text);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+}
+
+:deep(.keypoint-tooltip-wrapper .leaflet-tooltip-content) {
+  margin: 0;
+}
+
+:deep(.keypoint-tooltip) {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  text-align: center;
+}
+
+:deep(.keypoint-title) {
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+
+:deep(.keypoint-tooltip img) {
+  width: 150px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+:deep(.keypoint-placeholder) {
+  width: 150px;
+  height: 90px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  color: var(--muted);
 }
 </style>

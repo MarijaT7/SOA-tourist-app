@@ -1,4 +1,27 @@
+x-logging: &fluent-bit
+  driver: fluentd
+  options:
+    fluentd-address: localhost:24224
+
+x-jaeger-env: &jaeger-env
+  JAEGER_ENDPOINT: http://jaeger:14268/api/traces
+
 services:
+
+  jaeger:
+    image: jaegertracing/all-in-one:1.57
+    container_name: jaeger
+    ports:
+      - "6831:6831/udp"   # Jaeger agent (thrift compact)
+      - "6832:6832/udp"   # Jaeger agent (thrift binary)
+      - "14268:14268"     # HTTP collector (ovo koriste servisi)
+      - "14250:14250"     # gRPC collector
+      - "16686:16686"     # Jaeger UI
+      - "4317:4317"       # OTLP gRPC (koriste Java/C# servisi)
+      - "4318:4318"       # OTLP HTTP
+    environment:
+      - COLLECTOR_OTLP_ENABLED=true
+    restart: unless-stopped
 
   api-gateway:
     build: api_gateway/
@@ -33,12 +56,17 @@ services:
     ports:
       - "8082:8082"
     environment:
+      SPRING_APPLICATION_NAME: follower-service
+      MANAGEMENT_TRACING_ENABLED: true
+      MANAGEMENT_TRACING_SAMPLING_PROBABILITY: 1.0
+      MANAGEMENT_OTLP_TRACING_ENDPOINT: http://jaeger:4318/v1/traces
       SPRING_NEO4J_URI: bolt://neo4j:7687
       SPRING_NEO4J_AUTHENTICATION_USERNAME: neo4j
       SPRING_NEO4J_AUTHENTICATION_PASSWORD: testtest
       JWT_SECRET: your-secure-secret-key-which-is-so-lovely
     depends_on:
       - neo4j
+      - jaeger
 
   rabbitmq:
     image: rabbitmq:3.13-management-alpine
@@ -69,6 +97,7 @@ services:
       - DB_PASSWORD=admin
       - DB_NAME=soa_db
     restart: on-failure
+    logging: *fluent-bit
     depends_on:
       auth-db:
         condition: service_healthy
@@ -86,9 +115,13 @@ services:
       - Jwt__Key=your-secure-secret-key-which-is-so-lovely
       - Jwt__Issuer=AuthService
       - Jwt__Audience=BlogSrrvice
+      - JAEGER_ENDPOINT=http://jaeger:4318/v1/traces
+    logging: *fluent-bit
     depends_on:
       blog-db:
         condition: service_healthy
+      jaeger:
+        condition: service_started
 
   stakeholder-service:
     build: stakeholders_service/
@@ -100,6 +133,7 @@ services:
       - RABBITMQ_PORT=5672
       - RABBITMQ_USERNAME=guest
       - RABBITMQ_PASSWORD=guest
+    logging: *fluent-bit
     depends_on:
       stakeholder-db:
         condition: service_healthy
@@ -118,11 +152,13 @@ services:
       - RABBITMQ_PORT=5672
       - RABBITMQ_USERNAME=guest
       - RABBITMQ_PASSWORD=guest
+    logging: *fluent-bit
     depends_on:
       tour-db:
         condition: service_healthy
       rabbitmq:
         condition: service_healthy
+
 
   tour-db:
     image: postgres:16-alpine
@@ -139,6 +175,7 @@ services:
       timeout: 5s
       retries: 10
       start_period: 30s
+    logging: *fluent-bit
     ports:
       - "5436:5432"
 
@@ -157,6 +194,7 @@ services:
       timeout: 5s
       retries: 10
       start_period: 30s
+    logging: *fluent-bit
     ports:
       - "5434:5432"
 
@@ -174,6 +212,7 @@ services:
       timeout: 5s
       retries: 10
       start_period: 30s
+    logging: *fluent-bit
     ports:
       - "5433:5432"
 
@@ -210,6 +249,73 @@ services:
       - "8084:8081"
     volumes:
       - mongo_express_data:/data/db
+  
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor:latest
+    container_name: cadvisor
+    privileged: true
+    devices:
+      - /dev/kmsg:/dev/kmsg
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker:/var/lib/docker:ro
+      - /dev/disk/:/dev/disk:ro
+    ports:
+      - "8080:8080"
+    networks:
+      - soa_network
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus_data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+    networks:
+      - soa_network
+    restart: unless-stopped
+
+  node-exporter:
+    image: prom/node-exporter:latest
+    container_name: node-exporter
+    ports:
+      - "9100:9100"
+    volumes:
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+      - /:/rootfs:ro
+    command:
+      - '--path.procfs=/host/proc'
+      - '--path.sysfs=/host/sys'
+      - '--collector.filesystem.mount-points-exclude=^/(sys|proc|dev|host|etc)($$|/)'
+    networks:
+      - soa_network
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_SECURITY_ADMIN_USER=admin
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning
+    depends_on:
+      - prometheus
+    networks:
+      - soa_network
+    restart: unless-stopped
 
 volumes:
   rabbitmq_data:
@@ -220,3 +326,11 @@ volumes:
   tour-pgdata:
   mongo_store:
   mongo_express_data:
+  prometheus_data:
+  grafana_data:
+
+networks:
+  soa_network:
+    driver: bridge
+  monitoring-log:
+    external: true

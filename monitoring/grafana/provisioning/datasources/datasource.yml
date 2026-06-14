@@ -1,0 +1,12 @@
+apiVersion : 1
+
+# Ovo je potrebno da bi Grafana preuzimala podatke ~~~~
+# Njih preuzima od Prometheusa ~~~
+
+datasources:
+  - name: Prometheus
+    type: prometheus
+    access: proxy
+    url: http://prometheus:9090
+    isDefault: true
+    editable: true

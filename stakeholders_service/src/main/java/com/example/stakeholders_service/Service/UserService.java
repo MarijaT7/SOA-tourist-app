@@ -98,6 +98,39 @@ public class UserService {
         );
     }
 
+    public AdminUserProfileDTO unblockProfile(Long adminId, Long userId){
+        User adminUser = userRepository.findByUserId(adminId).orElseThrow(() -> new UserNotFoundException(adminId));
+        if(adminUser.getRole() != Role.ADMIN){
+            //samo admini mogu da blokiraju profile
+            throw new NonAdminProfileUnBlockingException();
+        }
+
+        User userToBlock = userRepository.findByUserId(userId).orElseThrow(() -> new UserNotFoundException(userId));
+        if(userToBlock.getRole() == Role.ADMIN){
+            //admini ne mogu da se odblokiraju medjusobno, dakle samo se odblokiraju obicni korisnici
+            throw new AdminBlocksOtherAdminException();
+        }
+        if(!userToBlock.isBlocked()){
+            //ako je vec odblokiran baci exception
+            throw new UnBlockedProfileUnBlockingException();
+        }
+
+        //menjanje samih podataka
+        userToBlock.setBlocked(false);
+        //cuvanje u bazi
+        userRepository.save(userToBlock);
+
+        return new AdminUserProfileDTO(
+                userToBlock.getUserId(),
+                userToBlock.getFirstName(),
+                userToBlock.getLastName(),
+                userToBlock.getProfileImage(),
+                userToBlock.getBiography(),
+                userToBlock.getMotto(),
+                userToBlock.isBlocked()
+        );
+    }
+
     // metoda za pregled profila korisnika
     public UserProfileDTO getProfile(Long id){
         User user = userRepository.findByUserId(id).orElseThrow(() -> new UserNotFoundException(id));
@@ -185,6 +218,7 @@ public class UserService {
         }
 
         return new InternalUserProfileDTO(
+            user.getUserId(),
                 user.getFirstName(),
                 user.getLastName(),
                 user.getUsername(),

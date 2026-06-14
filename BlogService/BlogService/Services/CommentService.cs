@@ -1,6 +1,7 @@
 ﻿using BlogService.Dto;
 using BlogService.Model;
 using BlogService.Repositories;
+using Microsoft.EntityFrameworkCore;
 
 namespace BlogService.Services
 {
@@ -36,5 +37,10 @@ namespace BlogService.Services
             return repoI.Update(existing);
 
         }
+        public List<Comment> GetByBlogPostId(int blogPostId)
+        {
+            return repoI.GetByBlogPostId(blogPostId);
+        }
+
     }
 }

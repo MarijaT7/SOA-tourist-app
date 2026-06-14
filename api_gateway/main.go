@@ -40,7 +40,7 @@ var services = map[string]Service{
 	"blog-service": {
 		Name:	"blog-service",
 		URL:	"blog-service",
-		Port:	5116,
+		Port:	8080,
 		Enabled:	true,
 	},
 	"stakeholder-service": {

@@ -112,9 +112,9 @@ const lastActivityLabel = computed(() => {
 })
 
 const mapHint = computed(() => {
-  if (keypointsLoading.value) return 'Ucitavanje kljucnih tacaka...'
-  if (positionSaving.value) return 'Azuriranje lokacije...'
-  if (!hasPosition.value) return 'Klikni na mapu da postavis lokaciju.'
+  if (keypointsLoading.value) return 'Učitavanje ključnih tačaka...'
+  if (positionSaving.value) return 'Ažuriranje lokacije...'
+  if (!hasPosition.value) return 'Klikni na mapu da postaviš lokaciju.'
   if (isActive.value) return 'Lokacija se proverava na svakih 10 sekundi.'
   return 'Klikni na mapu da promeniš lokaciju ili pokreni turu.'
 })
@@ -167,7 +167,7 @@ const formatDifficulty = (value) => {
 }
 
 const getKeypointId = (point) => point?.id ?? point?.keyPointId ?? point?.keypointId
-const getKeypointTitle = (point) => point?.name ?? point?.title ?? 'Kljucna tacka'
+const getKeypointTitle = (point) => point?.name ?? point?.title ?? 'Ključna tačka'
 const getKeypointCoords = (point) => {
   const latitude = Number(point?.latitude ?? point?.lat)
   const longitude = Number(point?.longitude ?? point?.lng)
@@ -392,7 +392,7 @@ const persistLocation = async (latitude, longitude) => {
     })
     if (!response.ok) {
       const data = await response.json().catch(() => ({}))
-      positionError.value = data.message || `Greska pri cuvanju (${response.status}).`
+      positionError.value = data.message || `Greška pri čuvanju (${response.status}).`
       return
     }
     const data = await response.json().catch(() => ({}))
@@ -401,7 +401,7 @@ const persistLocation = async (latitude, longitude) => {
     const nextLongitude = Number(data.currentLongitude ?? data.longitude ?? longitude)
     applyCurrentPosition(nextLatitude, nextLongitude)
   } catch {
-    positionError.value = 'Mrezna greska - server nije dostupan.'
+    positionError.value = 'Mrežna greška - server nije dostupan.'
   } finally {
     positionSaving.value = false
   }
@@ -417,7 +417,7 @@ const handleMapClick = async (event) => {
 const fetchCurrentPosition = async ({ silent = false, panMap = true } = {}) => {
   const storedId = ensurePositionId()
   if (!storedId) {
-    if (!silent) positionError.value = 'Klikni na mapu da postavis lokaciju pre starta.'
+    if (!silent) positionError.value = 'Klikni na mapu da postaviš lokaciju pre starta.'
     return null
   }
   positionLoading.value = true
@@ -430,7 +430,7 @@ const fetchCurrentPosition = async ({ silent = false, panMap = true } = {}) => {
       if (response.status === 404) clearStoredPositionId()
       if (!silent) {
         const data = await response.json().catch(() => ({}))
-        positionError.value = data.message || `Greska pri ucitavanju lokacije (${response.status}).`
+        positionError.value = data.message || `Greška pri učitavanju lokacije (${response.status}).`
       }
       return null
     }
@@ -444,7 +444,7 @@ const fetchCurrentPosition = async ({ silent = false, panMap = true } = {}) => {
     applyCurrentPosition(latitude, longitude, panMap)
     return { latitude, longitude }
   } catch {
-    if (!silent) positionError.value = 'Mrezna greska - server nije dostupan.'
+    if (!silent) positionError.value = 'Mrežna greška - server nije dostupan.'
     return null
   } finally {
     positionLoading.value = false
@@ -492,14 +492,14 @@ const startTour = async () => {
   try {
     const tourId = getTourId(selectedTour.value)
     if (!tourId) {
-      actionError.value = 'Tura nema validan ID. Pokusaj ponovo.'
+      actionError.value = 'Tura nema validan ID. Pokušaj ponovo.'
       executionState.value = 'idle'
       return
     }
 
     const startPosition = await resolveStartPosition()
     if (!startPosition) {
-      actionError.value = 'Nema pocetne lokacije. Klikni na mapu da je postavis.'
+      actionError.value = 'Nema početne lokacije. Klikni na mapu da je postaviš.'
       executionState.value = 'idle'
       return
     }
@@ -512,7 +512,7 @@ const startTour = async () => {
 
     if (!response.ok) {
       const data = await response.json().catch(() => ({}))
-      actionError.value = data.message || `Greska pri kreiranju sesije (${response.status}).`
+      actionError.value = data.message || `Greška pri kreiranju sesije (${response.status}).`
       executionState.value = 'idle'
       return
     }
@@ -525,7 +525,7 @@ const startTour = async () => {
     startPolling()
     await checkNearby()
   } catch {
-    actionError.value = 'Mrezna greska - server nije dostupan.'
+    actionError.value = 'Mrežna greška - server nije dostupan.'
     activeExecution.value = null
     activeTour.value = null
     completedKeypointIds.value = []
@@ -557,7 +557,7 @@ const checkNearby = async () => {
 
     if (!response.ok) {
       const data = await response.json().catch(() => ({}))
-      actionError.value = data.message || `Greska pri proveri (${response.status}).`
+      actionError.value = data.message || `Greška pri proveri (${response.status}).`
       return
     }
 
@@ -566,7 +566,7 @@ const checkNearby = async () => {
 
     const status = normalizeExecutionStatus(execution)
     if (status === 'completed') {
-      actionMessage.value = 'Tura je uspešno zavrsena.'
+      actionMessage.value = 'Tura je uspešno završena.'
       stopPolling()
       return
     }
@@ -579,7 +579,7 @@ const checkNearby = async () => {
       await completeTour()
     }
   } catch {
-    actionError.value = 'Mrezna greska - server nije dostupan.'
+    actionError.value = 'Mrežna greška - server nije dostupan.'
   } finally {
     checkingNearby.value = false
   }
@@ -597,16 +597,16 @@ const completeTour = async () => {
     )
     if (!response.ok) {
       const data = await response.json().catch(() => ({}))
-      actionError.value = data.message || `Greska pri kompletiranju (${response.status}).`
+      actionError.value = data.message || `Greška pri kompletiranju (${response.status}).`
       return
     }
     const data = await response.json().catch(() => ({}))
     executionState.value = 'completed'
-    actionMessage.value = 'Tura je uspesno zavrsena.'
+    actionMessage.value = 'Tura je uspešno završena.'
     activeExecution.value = { ...activeExecution.value, ...data }
     stopPolling()
   } catch {
-    actionError.value = 'Mrezna greska - server nije dostupan.'
+    actionError.value = 'Mrežna greška - server nije dostupan.'
   }
 }
 
@@ -623,7 +623,7 @@ const abandonTour = async (silent = false) => {
     if (!response.ok) {
       if (!silent) {
         const data = await response.json().catch(() => ({}))
-        actionError.value = data.message || `Greska pri napustanju (${response.status}).`
+        actionError.value = data.message || `Greška pri napuštanju (${response.status}).`
       }
       return
     }
@@ -633,7 +633,7 @@ const abandonTour = async (silent = false) => {
     activeExecution.value = { ...activeExecution.value, ...data }
     stopPolling()
   } catch {
-    if (!silent) actionError.value = 'Mrezna greska - server nije dostupan.'
+    if (!silent) actionError.value = 'Mrežna greška - server nije dostupan.'
   }
 }
 
@@ -658,13 +658,13 @@ const fetchKeypoints = async (tour) => {
     })
     if (!response.ok) {
       const data = await response.json().catch(() => ({}))
-      keypointsError.value = data.message || `Greska pri ucitavanju (${response.status}).`
+      keypointsError.value = data.message || `Greška pri učitavanju (${response.status}).`
       keypoints.value = []
       return
     }
     keypoints.value = await response.json()
   } catch {
-    keypointsError.value = 'Mrezna greska - server nije dostupan.'
+    keypointsError.value = 'Mrežna greška - server nije dostupan.'
   } finally {
     keypointsLoading.value = false
   }
@@ -687,18 +687,18 @@ const loadTour = async () => {
     })
     if (!response.ok) {
       const data = await response.json().catch(() => ({}))
-      tourError.value = data.message || `Greska pri ucitavanju ture (${response.status}).`
+      tourError.value = data.message || `Greška pri učitavanju ture (${response.status}).`
       return
     }
     const tours = await response.json()
     const found = tours.find((t) => String(getTourId(t)) === String(tourId))
     if (!found) {
-      tourError.value = 'Tura nije pronadjena medu kupljenim turama.'
+      tourError.value = 'Tura nije pronađena među kupljenim turama.'
       return
     }
     selectedTour.value = found
   } catch {
-    tourError.value = 'Mrezna greska - server nije dostupan.'
+    tourError.value = 'Mrežna greška - server nije dostupan.'
   } finally {
     tourLoading.value = false
   }
@@ -750,12 +750,12 @@ onBeforeUnmount(() => {
 })
 </script>
 
-<<template>
+<template>
   <div class="execution-page">
     <header class="page-header">
       <div>
         <h1>Izvršavanje ture</h1>
-        <p>{{ tourLoading ? 'Ucitavanje...' : activeTourTitle }}</p>
+        <p>{{ tourLoading ? 'Učitavanje...' : activeTourTitle }}</p>
       </div>
       <div class="status-pill" :class="statusClass">{{ statusLabel }}</div>
     </header>
@@ -765,7 +765,7 @@ onBeforeUnmount(() => {
       <aside class="panel">
         <div class="panel-title">Odabrana tura</div>
 
-        <div v-if="tourLoading" class="state">Ucitavanje ture...</div>
+        <div v-if="tourLoading" class="state">Učitavanje ture...</div>
         <p v-if="tourError" class="state error">{{ tourError }}</p>
 
         <div v-if="selectedTour" class="item active">
@@ -848,8 +848,8 @@ onBeforeUnmount(() => {
             <span>Koordinate: </span>
             <strong>{{ currentPositionLabel }}</strong>
           </div>
-          <div v-if="!hasPosition" class="state">Klikni na mapu da postavis lokaciju.</div>
-          <div v-else-if="positionSaving" class="state">Azuriranje lokacije...</div>
+          <div v-if="!hasPosition" class="state">Klikni na mapu da postaviš lokaciju.</div>
+          <div v-else-if="positionSaving" class="state">Ažuriranje lokacije...</div>
           <div v-if="positionError" class="state warning">{{ positionError }}</div>
           <div class="drawer-actions">
             <button
@@ -864,8 +864,8 @@ onBeforeUnmount(() => {
         </div>
 
         <div class="drawer">
-          <div class="drawer-title">Ključne tacke</div>
-          <div v-if="keypointsLoading" class="state">Učitavanje kljucnih tacaka...</div>
+          <div class="drawer-title">Ključne tačke</div>
+          <div v-if="keypointsLoading" class="state">Učitavanje ključnih tačaka...</div>
           <div v-else-if="keypointsError" class="state error">{{ keypointsError }}</div>
           <div v-else-if="sortedKeypoints.length === 0" class="state">
             Ključne tačke nisu dostupne.

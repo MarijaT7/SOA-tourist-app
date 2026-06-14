@@ -6,10 +6,13 @@ import Register from '../views/Register.vue'
 import Profile from '../views/Profile.vue'
 import Users from '../views/Users.vue'
 import Tours from '../views/Tours.vue'
-import PositionSimulator from '../views/PositionSimulator.vue'
 import PurchasedTours from '../views/PurchasedTours.vue'
-import { isGuide, isLoggedIn, isTourist } from '../utils/auth'
+import PublishedToursBrowse from '../views/PublishedToursBrowse.vue'
+import { isAdmin, isGuide, isLoggedIn, isTourist } from '../utils/auth'
 import TourExecution from '../views/TourExecution.vue'
+import AdminUsers from '../views/AdminUsers.vue'
+import CreateBlog from '../views/CreateBlog.vue'
+import ShoppingCart from '../views/ShoppingCart.vue'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -33,8 +36,8 @@ const router = createRouter({
       meta: { requiresAuth: true, requiresGuide: true },
     },
     {
-      path: '/simulator',
-      component: PositionSimulator,
+      path: '/browse-tours',
+      component: PublishedToursBrowse,
       meta: { requiresAuth: true, requiresTourist: true },
     },
     {
@@ -47,6 +50,21 @@ const router = createRouter({
       component: TourExecution,
       meta: { requiresAuth: true, requiresTourist: true },
     },
+    {
+      path: '/admin/users',
+      component: AdminUsers,
+      meta: { requiresAuth: true, requiresAdmin: true },
+    },
+    {
+      path: '/blog/create',
+      component: CreateBlog,
+      meta: { requiresAuth: true },
+    },
+    {
+    path: '/shopping-cart',
+    component: ShoppingCart,
+    meta: { requiresAuth: true }
+  }
   ],
 })
 
@@ -63,6 +81,11 @@ router.beforeEach((to) => {
   if (to.meta?.requiresTourist) {
     if (!isLoggedIn()) return '/login'
     if (!isTourist()) return '/'
+  }
+
+  if (to.meta?.requiresAdmin) {
+    if (!isLoggedIn()) return '/login'
+    if (!isAdmin()) return '/'
   }
 
   if (to.meta?.requiresAuth && !isLoggedIn()) {

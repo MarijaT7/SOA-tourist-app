@@ -55,6 +55,8 @@ export const isGuide = () => getUserRoles().includes('guide');
 
 export const isTourist = () => getUserRoles().includes('tourist');
 
+export const isAdmin = () => getUserRoles().includes('admin');
+
 export const getAuthState = () => {
   const token = getToken();
   const roles = getUserRoles(token);
@@ -65,6 +67,7 @@ export const getAuthState = () => {
     isLoggedIn: Boolean(token),
     isGuide: roles.includes('guide'),
     isTourist: roles.includes('tourist'),
+    isAdmin: roles.includes('admin'),
   };
 };
 

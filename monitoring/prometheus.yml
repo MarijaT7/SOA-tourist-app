@@ -1,0 +1,34 @@
+# Koristi se kako bi Prometheus pribavio podatke
+
+global:
+  scrape_interval: 15s      # Skuplja metrike na svakih 15 sekundi
+  evaluation_interval: 15s  # Evaluira pravila i upite svakih 15 sekundi
+
+scrape_configs:
+ 
+  # Ovde mu kazem da cita metrike iz node exportera 
+  # Node exporter je servis koji meri CPU, RAM, disk i mrežu
+  - job_name: 'node-exporter'
+    static_configs:
+      - targets: ['node-exporter:9100']          # Prometheusu ovde kažem da metrike može naci na ...
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: instance
+        replacement: 'host-machine'              # Ovim sam samo preimenovala dashboard
+
+ 
+  # cAdvisor - per-container metrics (CPU, memory, network, disk)
+  - job_name: 'cadvisor'
+    static_configs:
+      - targets: ['cadvisor:8080']
+    metric_relabel_configs:
+      - source_labels: [container_label_com_docker_compose_service]
+        target_label: service
+      - source_labels: [name]
+        target_label: container_name
+
+  # Ovde mu kazem da može da prati sam svoje metrike
+ 
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
